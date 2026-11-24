@@ -3689,7 +3689,7 @@ requires-dist = [
     { name = "safetensors", specifier = ">=0.7.0" },
     { name = "scikit-learn", specifier = ">=1.7.1" },
     { name = "scipy", specifier = ">=1.17.0" },
-    { name = "torch", specifier = ">=2.0.0" },
+    { name = "torch", specifier = ">=2.13.0" },
     { name = "torchdiffeq", specifier = ">=0.2.0" },
     { name = "torchode", marker = "extra == 'torchode'", specifier = ">=1.0.0" },
     { name = "triton", specifier = ">=3.7.1" },
