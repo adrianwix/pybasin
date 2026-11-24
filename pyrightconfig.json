@@ -4,6 +4,7 @@
     "packages/pybasin/tests",
     "tests",
     "packages/case_studies/src",
+    "packages/case_studies/tests",
     "packages/tstorch/src",
     "packages/tstorch/tests",
     "packages/test_support/src",
