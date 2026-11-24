@@ -1,0 +1,30 @@
+{
+  "histogram": {
+    "system": "henon",
+    "saved_states": 200,
+    "map_updates": 199,
+    "transient": 0,
+    "sample_bounds": [
+      -2,
+      2
+    ],
+    "sample_distribution": "uniform",
+    "num_rounds": 5
+  },
+  "pairwise": {
+    "system": "magnetic_pendulum",
+    "t_start": 0,
+    "t_end": 500,
+    "saved_states": 2,
+    "transient": 0,
+    "sample_bounds": [
+      -2,
+      2
+    ],
+    "sample_distribution": "uniform",
+    "zero_velocity": true,
+    "rtol": 1e-09,
+    "atol": 1e-09,
+    "num_rounds": 5
+  }
+}

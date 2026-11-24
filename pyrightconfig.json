@@ -2,6 +2,7 @@
   "include": [
     "packages/pybasin/src",
     "packages/pybasin/tests",
+    "packages/pybasin/benchmarks",
     "tests",
     "packages/case_studies/src",
     "packages/case_studies/tests",
