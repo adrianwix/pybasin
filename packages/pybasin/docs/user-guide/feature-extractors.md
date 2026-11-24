@@ -120,6 +120,8 @@ This fit-on-first-call behavior has an important consequence for supervised work
 | `TsfreshFeatureExtractor` | `sklearn.preprocessing.StandardScaler` | `reset_scaler()`    |
 | `NoldsFeatureExtractor`   | None                                   | N/A                 |
 
+Every extractor reports through the read-only property `rescales_features` whether it rescales its output with statistics fitted to the data. It is `True` for an extractor constructed with `normalize=True` and `False` otherwise, including for `NoldsFeatureExtractor` and for custom extractors that don't override it. Predictors whose parameters are given in feature units, such as [`HistogramClusterer`](predictors.md#histogramclusterer), need `rescales_features` to be `False`.
+
 ## Imputation
 
 Trajectories that diverge or contain numerical issues can produce `NaN` or `Inf` feature values. Each extractor handles this with an imputation step after extraction.

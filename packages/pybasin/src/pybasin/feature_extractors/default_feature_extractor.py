@@ -81,6 +81,11 @@ class DefaultFeatureExtractor(FeatureExtractor):
         self._feature_mean: torch.Tensor | None = None
         self._feature_std: torch.Tensor | None = None
 
+    @property
+    def rescales_features(self) -> bool:
+        """``True`` when ``normalize`` is set: features are z-scored with fitted mean/std."""
+        return self.normalize
+
     def reset_scaler(self) -> None:
         """Reset the normalization parameters, so the next call re-fits mean/std."""
         with self._fit_lock:

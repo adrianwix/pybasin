@@ -3,6 +3,8 @@
 Pybasin predictors with CPU (numpy) and GPU (cupy) code paths resolve their
 backend through :func:`resolve_array_backend` and cross the host/device
 boundary only through :func:`to_native`/:func:`from_native`/:func:`to_numpy`.
+Predictors that compute in torch on the input's own device return their
+results through :func:`mirror_tensor`.
 This module owns device resolution and array conversion only; it knows
 nothing about any particular estimator library. Domain-specific modules
 (e.g. ``pybasin.predictors._device_backend``) build their own richer backend
@@ -15,7 +17,7 @@ from __future__ import annotations
 import warnings
 from dataclasses import dataclass
 from types import ModuleType
-from typing import Any, Literal, Protocol, TypeVar, overload, runtime_checkable
+from typing import Any, Literal, Protocol, TypeVar, cast, overload, runtime_checkable
 
 import numpy as np
 import torch
@@ -188,3 +190,16 @@ def from_native(labels: Any, *, like: Any, backend: SupportsArrayBackend) -> Any
         return backend.xp.asarray(labels)
 
     return to_numpy(labels, backend=backend)
+
+
+def mirror_tensor[T: Array](value: torch.Tensor, *, like: T) -> T:
+    """Return a torch result as ``like``'s concrete type.
+
+    :param value: Result computed in torch.
+    :param like: The caller's input array or tensor.
+    :return: ``value`` on ``like``'s device when ``like`` is a tensor, otherwise a
+        host ``numpy`` array.
+    """
+    if isinstance(like, torch.Tensor):
+        return cast(T, value.to(device=like.device))
+    return cast(T, value.detach().cpu().numpy())

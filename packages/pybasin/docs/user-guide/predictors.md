@@ -25,6 +25,7 @@ TunedClusterer(
 | `HDBSCANClusterer`           | Unsupervised | **Default** (wrapped in `TunedClusterer`). Density-based, GPU-capable via cuML             |
 | `DBSCANClusterer`            | Unsupervised | Classic DBSCAN, GPU-capable via cuML                                                       |
 | `DynamicalSystemClusterer`   | Unsupervised | Physics-based two-stage hierarchical. See [guide](../guides/dynamics-based-clustering.md). |
+| `HistogramClusterer`         | Unsupervised | Fixed rectangular bins in feature space, as in Attractors.jl's `GroupViaHistogram`. See [below](#histogramclusterer). |
 | `KNeighborsClassifier`       | Supervised   | GPU-capable KNN classifier for use with `TemplateIntegrator`                                |
 | `TunedClusterer`             | Meta         | Auto-tunes `HDBSCANClusterer`/`DBSCANClusterer` hyperparameters via a search strategy       |
 | Any sklearn clusterer        | Unsupervised | `KMeans`, `GaussianMixture`, `AgglomerativeClustering`, etc.                               |
@@ -215,6 +216,50 @@ If no peak exceeds the threshold (i.e., $P = \emptyset$), the algorithm falls ba
 
 !!! tip "Performance consideration"
 When the dataset exceeds `tune_sample_size`, a random subsample is used for the search. This keeps tuning fast while still finding a good epsilon.
+
+---
+
+## HistogramClusterer
+
+`HistogramClusterer` puts each feature vector into a cell of a fixed rectangular grid and uses the cell's index as the label. It is the histogram grouping of Datseris, Rossi & Wagemakers (2023) as implemented by Attractors.jl's `GroupViaHistogram`. You give the bin edges for every feature axis up front, in the units of the features, and they never change. That makes labels comparable across runs and across the points of a parameter sweep, because the same cell always gets the same number.
+
+```python
+from pybasin.feature_extractors import DefaultFeatureExtractor
+from pybasin.predictors import HistogramClusterer
+
+predictor = HistogramClusterer(
+    bin_edges=[[-2.0, 0.0, 2.0], [0.0, 0.5, 1.0, 1.5]],  # 2 bins on axis 0, 3 on axis 1
+    feature_names=["x_mean", "x_std"],  # optional: reject a different column order
+)
+```
+
+How rows are labelled:
+
+- `m + 1` edges give `m` bins on an axis. Bins are left-closed and right-open, `[a, b)`, so the last edge itself is outside the grid.
+- A row's label is the zero-based linear index of its cell, first axis fastest: with 2 bins on axis 0 and 3 on axis 1, the cell `(i, j)` gets `i + 2 * j`. Empty cells keep their numbers, so labels are not renumbered to `0..k-1`.
+- A row outside the edges on any axis, or with `NaN`/`inf` in any feature, gets `-1`. `BasinStabilityEstimator` reports those rows as the basin `"-1"`.
+
+`boundary_mode` picks how a value is located on an axis:
+
+- `"searchsorted"` (default) does a binary search over the edges. It works with uneven edges, and on even edges it matches ComplexityMeasures.jl's `precise=true`.
+- `"arithmetic"` computes `floor((x - e_0) / width)`, the lookup ComplexityMeasures.jl uses with `precise=false`. It needs evenly spaced edges. For values within a few ulps of an edge it can choose the neighbouring bin, including putting a value equal to the last edge into the last bin.
+
+The edges only mean something if every run feeds the grouper the same feature columns in the same units. `HistogramClusterer` therefore declares fixed feature geometry, and `BasinStabilityEstimator` enforces it:
+
+- No feature selector is used unless you pass one, and passing one raises a `ValueError`.
+- A feature extractor that rescales features with statistics fitted to the data raises a `ValueError`. This is any extractor whose `rescales_features` is `True`, such as `DefaultFeatureExtractor()`, `TorchFeatureExtractorAdapter()` or `TsfreshFeatureExtractor()` with their default `normalize=True`. Construct them with `normalize=False` instead.
+- If you don't pass a feature extractor, the estimator uses `DefaultFeatureExtractor(normalize=False)`.
+
+```python
+bse = BasinStabilityEstimator(
+    ode_system=ode,
+    sampler=sampler,
+    feature_extractor=DefaultFeatureExtractor(normalize=False),
+    predictor=HistogramClusterer(bin_edges=edges),
+)
+```
+
+A custom predictor with the same requirement can opt in by setting the class variable `requires_fixed_feature_geometry = True` (see `pybasin.protocols.FixedFeatureGeometryPredictor`). The estimator also finds the declaration on the final step of an sklearn `Pipeline` and on the `estimator` of a meta-estimator such as `TunedClusterer`.
 
 ---
 
@@ -500,6 +545,7 @@ The `BasinStabilityEstimator` automatically calls `set_feature_names()` on predi
 | Unknown attractors, exploratory | `TunedClusterer(estimator=HDBSCANClusterer(), search=MinClusterSizeSearch())` |
 | Known attractors, labeled data  | `pybasin.predictors.KNeighborsClassifier` + `TemplateIntegrator`              |
 | Physics-aware classification    | `DynamicalSystemClusterer` ([guide](../guides/dynamics-based-clustering.md)) |
+| Labels that stay comparable across runs | `HistogramClusterer` with fixed bin edges                            |
 | Simple threshold-based logic    | Custom `ClusterMixin` class                                                  |
 | Need MATLAB bSTAB compatibility | `TunedClusterer(estimator=DBSCANClusterer(), search=EpsilonProminenceSearch())` |
 | Basin stability on a CUDA study | Any of the above -- backend is inferred automatically from the feature array's device |

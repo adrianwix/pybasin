@@ -72,12 +72,17 @@ class TorchFeatureExtractorAdapter(FeatureExtractor):
             features_per_state=features_per_state,
             use_compile=use_compile,
         )
-        self._normalize = normalize
+        self.normalize = normalize
         self._impute_method: Literal["extreme", "statistical"] = impute_method
         self._extreme_imputer = ExtremeImputer()
         self._statistical_imputer = StatisticalImputer()
         self._scaler = StandardScaler() if normalize else None
         self._scaler_fitted = False
+
+    @property
+    def rescales_features(self) -> bool:
+        """``True`` when ``normalize`` is set: features pass through a fitted ``StandardScaler``."""
+        return self.normalize
 
     def extract_features(self, solution: Solution) -> torch.Tensor:
         y_filtered = self.filter_time(solution)

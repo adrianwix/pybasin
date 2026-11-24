@@ -3,9 +3,13 @@
 import pytest
 import torch
 
+from pybasin.feature_extractors import DefaultFeatureExtractor
 from pybasin.feature_extractors.feature_extractor import (
     FeatureExtractor as BaseFeatureExtractor,
 )
+from pybasin.feature_extractors.nolds_feature_extractor import NoldsFeatureExtractor
+from pybasin.feature_extractors.tsfresh_feature_extractor import TsfreshFeatureExtractor
+from pybasin.feature_extractors.tstorch_feature_extractor import TorchFeatureExtractorAdapter
 from pybasin.feature_extractors.utils import to_snake_case
 from pybasin.solution import Solution
 
@@ -130,3 +134,21 @@ def test_snake_case_conversion() -> None:
     assert to_snake_case("FeatureExtractor") == "feature_extractor"
     assert to_snake_case("ABC") == "abc"
     assert to_snake_case("MyFEFeatureExtractor") == "my_fe_feature_extractor"
+
+
+class TestRescalesFeatures:
+    def test_base_class_reports_no_rescaling(self):
+        assert MeanFeatureExtractor().rescales_features is False
+
+    @pytest.mark.parametrize("normalize", [True, False])
+    def test_builtin_extractors_report_their_normalize_setting(self, normalize: bool):
+        extractors: list[BaseFeatureExtractor] = [
+            DefaultFeatureExtractor(normalize=normalize),
+            TsfreshFeatureExtractor(normalize=normalize),
+            TorchFeatureExtractorAdapter(normalize=normalize, use_compile=False),
+        ]
+        for extractor in extractors:
+            assert extractor.rescales_features is normalize, type(extractor).__name__
+
+    def test_nolds_extractor_reports_no_rescaling(self):
+        assert NoldsFeatureExtractor().rescales_features is False

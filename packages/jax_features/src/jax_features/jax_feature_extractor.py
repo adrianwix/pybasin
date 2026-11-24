@@ -269,6 +269,11 @@ class JaxFeatureExtractor(FeatureExtractor):
         # Convert back to PyTorch
         return jax_to_torch(features_jax)
 
+    @property
+    def rescales_features(self) -> bool:
+        """``True`` when ``normalize`` is set: features are z-scored with fitted mean/std."""
+        return self.normalize
+
     def reset_scaler(self) -> None:
         """Reset the normalization parameters."""
         with self._fit_lock:

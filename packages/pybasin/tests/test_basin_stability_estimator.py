@@ -6,10 +6,13 @@ import pytest
 import torch
 from sklearn.feature_selection import VarianceThreshold  # type: ignore[import-untyped]
 from sklearn.neighbors import KNeighborsClassifier
+from sklearn.pipeline import Pipeline  # type: ignore[import-untyped]
 
 from pybasin.basin_stability_estimator import BasinStabilityEstimator
+from pybasin.feature_extractors import DefaultFeatureExtractor
 from pybasin.feature_extractors.feature_extractor import FeatureExtractor
 from pybasin.feature_selector import DefaultFeatureSelector, SklearnFeatureSelectorAdapter
+from pybasin.predictors.histogram_clusterer import HistogramClusterer
 from pybasin.regions import BoxRegion
 from pybasin.samplers import UniformRandomSampler
 from pybasin.solution import Solution
@@ -238,3 +241,96 @@ class TestApplyFeatureFiltering:
         assert isinstance(filtered, torch.Tensor)
         assert filtered.device.type == "cuda"
         assert filtered.dtype == torch.float32
+
+
+class TestFixedFeatureGeometryPredictor:
+    """`HistogramClusterer` declares fixed feature geometry: its bin edges are in the units
+    of specific feature columns, so the estimator must not select columns or rescale
+    features with statistics fitted to the data.
+    """
+
+    def _make_estimator(self, **kwargs: Any) -> BasinStabilityEstimator:
+        params: LinearParams = {"k": -1.0}
+        kwargs.setdefault("predictor", HistogramClusterer(bin_edges=[[0.0, 1.0, 2.0]]))
+        return BasinStabilityEstimator(
+            n=10,
+            ode_system=LinearODE(params),
+            sampler=UniformRandomSampler(BoxRegion([0.5], [2.0]), device="cpu"),
+            **kwargs,
+        )
+
+    def test_defaults_resolve_to_no_selector_and_a_non_rescaling_extractor(self):
+        bse = self._make_estimator()
+        assert bse.feature_selector is None
+        assert isinstance(bse.feature_extractor, DefaultFeatureExtractor)
+        assert bse.feature_extractor.rescales_features is False
+
+    def test_non_rescaling_extractor_is_accepted(self):
+        bse = self._make_estimator(feature_extractor=FinalStateExtractor(time_steady=0))
+        assert bse.feature_selector is None
+
+    def test_explicit_feature_selector_raises(self):
+        with pytest.raises(ValueError, match="feature_selector must be None"):
+            self._make_estimator(feature_selector=DefaultFeatureSelector())
+
+    def test_explicit_none_feature_selector_is_accepted(self):
+        bse = self._make_estimator(feature_selector=None)
+        assert bse.feature_selector is None
+
+    def test_rescaling_extractor_raises_and_names_the_fix(self):
+        with pytest.raises(ValueError, match=r"rescales_features=True.*normalize=False"):
+            self._make_estimator(feature_extractor=DefaultFeatureExtractor(normalize=True))
+
+    def test_selector_assigned_after_construction_is_rejected_by_run(self):
+        bse = self._make_estimator(feature_extractor=FinalStateExtractor(time_steady=0))
+        bse.feature_selector = DefaultFeatureSelector()
+        with pytest.raises(ValueError, match="feature_selector must be None"):
+            bse.run()
+
+    def test_pipeline_final_step_declaration_is_honoured(self):
+        pipeline = Pipeline([("grouper", HistogramClusterer(bin_edges=[[0.0, 1.0, 2.0]]))])
+        bse = self._make_estimator(predictor=pipeline)
+        assert bse.feature_selector is None
+        with pytest.raises(ValueError, match="rescales_features=True"):
+            self._make_estimator(predictor=pipeline, feature_extractor=DefaultFeatureExtractor())
+
+    def test_predictors_without_the_declaration_keep_the_usual_defaults(self):
+        bse = self._make_estimator(predictor=None)
+        assert isinstance(bse.feature_selector, DefaultFeatureSelector)
+        assert isinstance(bse.feature_extractor, DefaultFeatureExtractor)
+        assert bse.feature_extractor.rescales_features is True
+
+    @staticmethod
+    def _fractions_for_sampling_range(upper: float) -> dict[str, float]:
+        # dy/dt = 0, so every feature of DefaultFeatureExtractor(normalize=False) is a
+        # fixed function of y0, and the median axis equals y0. Bins on that axis:
+        # [0, 1.25) -> "0", [1.25, 1.75) -> "1", y0 >= 1.75 -> "-1".
+        bin_edges = [[0.0, 1.25, 1.75]] + [[-1e3, 1e3]] * 9
+        bse = BasinStabilityEstimator(
+            n=4000,
+            ode_system=LinearODE({"k": 0.0}),
+            sampler=UniformRandomSampler(BoxRegion([0.5], [upper]), device="cpu"),
+            solver=TorchOdeSolver(t_span=(0, 1), t_steps=10, device="cpu", cache_dir=None),
+            feature_extractor=DefaultFeatureExtractor(normalize=False),
+            predictor=HistogramClusterer(bin_edges=bin_edges),
+            seed=0,
+        )
+        return bse.run()["basin_stability"]
+
+    @pytest.mark.parametrize(
+        ("upper", "expected"),
+        [
+            (2.0, {"0": 0.75 / 1.5, "1": 0.5 / 1.5, "-1": 0.25 / 1.5}),
+            (4.0, {"0": 0.75 / 3.5, "1": 0.5 / 3.5, "-1": 2.25 / 3.5}),
+        ],
+    )
+    def test_fractions_follow_the_sampling_range_in_feature_units(
+        self, upper: float, expected: dict[str, float]
+    ):
+        # Fixed bins in physical units: widening the sampling range must move mass into
+        # the out-of-grid "-1" basin. With n=4000 each fraction's standard error is at
+        # most 0.008, so 0.04 is a 5-sigma bound.
+        fractions = self._fractions_for_sampling_range(upper)
+        assert set(fractions) == set(expected)
+        for label, fraction in expected.items():
+            assert fractions[label] == pytest.approx(fraction, abs=0.04)
