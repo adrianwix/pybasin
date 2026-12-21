@@ -8,28 +8,104 @@
       "case_name": "k_sweep",
       "parameter_value": 0.119,
       "reference_name": "Stored pybasin reference",
-      "uncertainty_sigma_limit": null,
-      "classification_metrics": null,
-      "attractors": [],
+      "uncertainty_sigma_limit": 3.101861833740096,
+      "classification_metrics": {
+        "f1_per_class": {
+          "desynchronized": 1.0,
+          "synchronized": 1.0,
+          "unbounded": 1.0
+        },
+        "macro_f1": 1.0,
+        "matthews_corrcoef": 1.0,
+        "labels": [
+          "desynchronized",
+          "synchronized",
+          "unbounded"
+        ],
+        "confusion_matrix": [
+          [
+            48,
+            0,
+            0
+          ],
+          [
+            0,
+            50,
+            0
+          ],
+          [
+            0,
+            0,
+            402
+          ]
+        ],
+        "sample_count": 500,
+        "mismatch_count": 0,
+        "mismatch_rate": 0.0
+      },
+      "attractors": [
+        {
+          "label": "desynchronized",
+          "sample_count": 500,
+          "actual_count": 48,
+          "reference_count": 48,
+          "agreement_count": 48,
+          "actual_bs": 0.096,
+          "actual_e_abs": 0.013174520864152897,
+          "actual_e_rel": 0.14433756729740646,
+          "reference_bs": 0.096,
+          "reference_e_abs": 0.013174520864152897,
+          "reference_e_rel": 0.14433756729740646,
+          "sampling_uncertainty_z_score": 0.0
+        },
+        {
+          "label": "synchronized",
+          "sample_count": 500,
+          "actual_count": 50,
+          "reference_count": 50,
+          "agreement_count": 50,
+          "actual_bs": 0.1,
+          "actual_e_abs": 0.01341640786499874,
+          "actual_e_rel": 0.1414213562373095,
+          "reference_bs": 0.1,
+          "reference_e_abs": 0.01341640786499874,
+          "reference_e_rel": 0.1414213562373095,
+          "sampling_uncertainty_z_score": 0.0
+        },
+        {
+          "label": "unbounded",
+          "sample_count": 500,
+          "actual_count": 402,
+          "reference_count": 402,
+          "agreement_count": 402,
+          "actual_bs": 0.804,
+          "actual_e_abs": 0.01775297158224504,
+          "actual_e_rel": 0.049875466805381644,
+          "reference_bs": 0.804,
+          "reference_e_abs": 0.01775297158224504,
+          "reference_e_rel": 0.049875466805381644,
+          "sampling_uncertainty_z_score": 0.0
+        }
+      ],
       "published_reference_name": "Menck et al. (2013)",
       "published": [
         {
           "quantity": "synchronized",
           "sample_count": 500,
-          "actual_count": 55,
-          "actual_bs": 0.11,
-          "actual_e_abs": 0.013992855319769442,
+          "actual_count": 50,
+          "actual_bs": 0.1,
+          "actual_e_abs": 0.01341640786499874,
           "published_bs": 0.226,
-          "difference": -0.116
+          "difference": -0.126
         },
         {
           "quantity": "synchronized + desynchronized",
           "sample_count": 500,
-          "actual_count": 108,
-          "actual_bs": 0.216,
-          "actual_e_abs": 0.01840347793217358,
+          "actual_count": 98,
+          "actual_bs": 0.196,
+          "actual_e_abs": 0.01775297158224504,
           "published_bs": 0.226,
-          "difference": -0.010000000000000009
+          "difference": -0.03
         }
       ]
     },
@@ -38,28 +114,104 @@
       "case_name": "k_sweep",
       "parameter_value": 0.139,
       "reference_name": "Stored pybasin reference",
-      "uncertainty_sigma_limit": null,
-      "classification_metrics": null,
-      "attractors": [],
+      "uncertainty_sigma_limit": 3.101861833740096,
+      "classification_metrics": {
+        "f1_per_class": {
+          "desynchronized": 1.0,
+          "synchronized": 1.0,
+          "unbounded": 1.0
+        },
+        "macro_f1": 1.0,
+        "matthews_corrcoef": 1.0,
+        "labels": [
+          "desynchronized",
+          "synchronized",
+          "unbounded"
+        ],
+        "confusion_matrix": [
+          [
+            7,
+            0,
+            0
+          ],
+          [
+            0,
+            115,
+            0
+          ],
+          [
+            0,
+            0,
+            378
+          ]
+        ],
+        "sample_count": 500,
+        "mismatch_count": 0,
+        "mismatch_rate": 0.0
+      },
+      "attractors": [
+        {
+          "label": "desynchronized",
+          "sample_count": 500,
+          "actual_count": 7,
+          "reference_count": 7,
+          "agreement_count": 7,
+          "actual_bs": 0.014,
+          "actual_e_abs": 0.00525433154644813,
+          "actual_e_rel": 0.3779644730092272,
+          "reference_bs": 0.014,
+          "reference_e_abs": 0.00525433154644813,
+          "reference_e_rel": 0.3779644730092272,
+          "sampling_uncertainty_z_score": 0.0
+        },
+        {
+          "label": "synchronized",
+          "sample_count": 500,
+          "actual_count": 115,
+          "reference_count": 115,
+          "agreement_count": 115,
+          "actual_bs": 0.23,
+          "actual_e_abs": 0.01882020191177555,
+          "actual_e_rel": 0.09325048082403138,
+          "reference_bs": 0.23,
+          "reference_e_abs": 0.01882020191177555,
+          "reference_e_rel": 0.09325048082403138,
+          "sampling_uncertainty_z_score": 0.0
+        },
+        {
+          "label": "unbounded",
+          "sample_count": 500,
+          "actual_count": 378,
+          "reference_count": 378,
+          "agreement_count": 378,
+          "actual_bs": 0.756,
+          "actual_e_abs": 0.019207498535728174,
+          "actual_e_rel": 0.05143444998736397,
+          "reference_bs": 0.756,
+          "reference_e_abs": 0.019207498535728174,
+          "reference_e_rel": 0.05143444998736397,
+          "sampling_uncertainty_z_score": 0.0
+        }
+      ],
       "published_reference_name": "Menck et al. (2013)",
       "published": [
         {
           "quantity": "synchronized",
           "sample_count": 500,
-          "actual_count": 119,
-          "actual_bs": 0.238,
-          "actual_e_abs": 0.01904499934365974,
+          "actual_count": 115,
+          "actual_bs": 0.23,
+          "actual_e_abs": 0.01882020191177555,
           "published_bs": 0.274,
-          "difference": -0.03600000000000003
+          "difference": -0.04400000000000001
         },
         {
           "quantity": "synchronized + desynchronized",
           "sample_count": 500,
-          "actual_count": 142,
-          "actual_bs": 0.284,
-          "actual_e_abs": 0.020166506886419373,
+          "actual_count": 122,
+          "actual_bs": 0.244,
+          "actual_e_abs": 0.019207498535728174,
           "published_bs": 0.274,
-          "difference": 0.009999999999999953
+          "difference": -0.030000000000000027
         }
       ]
     },
@@ -68,28 +220,104 @@
       "case_name": "k_sweep",
       "parameter_value": 0.159,
       "reference_name": "Stored pybasin reference",
-      "uncertainty_sigma_limit": null,
-      "classification_metrics": null,
-      "attractors": [],
+      "uncertainty_sigma_limit": 3.101861833740096,
+      "classification_metrics": {
+        "f1_per_class": {
+          "desynchronized": 1.0,
+          "synchronized": 1.0,
+          "unbounded": 1.0
+        },
+        "macro_f1": 1.0,
+        "matthews_corrcoef": 1.0,
+        "labels": [
+          "desynchronized",
+          "synchronized",
+          "unbounded"
+        ],
+        "confusion_matrix": [
+          [
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            148,
+            0
+          ],
+          [
+            0,
+            0,
+            349
+          ]
+        ],
+        "sample_count": 500,
+        "mismatch_count": 0,
+        "mismatch_rate": 0.0
+      },
+      "attractors": [
+        {
+          "label": "desynchronized",
+          "sample_count": 500,
+          "actual_count": 3,
+          "reference_count": 3,
+          "agreement_count": 3,
+          "actual_bs": 0.006,
+          "actual_e_abs": 0.0034536936748935914,
+          "actual_e_rel": 0.5773502691896258,
+          "reference_bs": 0.006,
+          "reference_e_abs": 0.0034536936748935914,
+          "reference_e_rel": 0.5773502691896258,
+          "sampling_uncertainty_z_score": 0.0
+        },
+        {
+          "label": "synchronized",
+          "sample_count": 500,
+          "actual_count": 148,
+          "reference_count": 148,
+          "agreement_count": 148,
+          "actual_bs": 0.296,
+          "actual_e_abs": 0.02041489652190282,
+          "actual_e_rel": 0.08219949365267865,
+          "reference_bs": 0.296,
+          "reference_e_abs": 0.02041489652190282,
+          "reference_e_rel": 0.08219949365267865,
+          "sampling_uncertainty_z_score": 0.0
+        },
+        {
+          "label": "unbounded",
+          "sample_count": 500,
+          "actual_count": 349,
+          "reference_count": 349,
+          "agreement_count": 349,
+          "actual_bs": 0.698,
+          "actual_e_abs": 0.02053270561811083,
+          "actual_e_rel": 0.05352877275721892,
+          "reference_bs": 0.698,
+          "reference_e_abs": 0.02053270561811083,
+          "reference_e_rel": 0.05352877275721892,
+          "sampling_uncertainty_z_score": 0.0
+        }
+      ],
       "published_reference_name": "Menck et al. (2013)",
       "published": [
         {
           "quantity": "synchronized",
           "sample_count": 500,
-          "actual_count": 166,
-          "actual_bs": 0.332,
-          "actual_e_abs": 0.02106067425321421,
+          "actual_count": 148,
+          "actual_bs": 0.296,
+          "actual_e_abs": 0.02041489652190282,
           "published_bs": 0.33,
-          "difference": 0.0020000000000000018
+          "difference": -0.03400000000000003
         },
         {
           "quantity": "synchronized + desynchronized",
           "sample_count": 500,
-          "actual_count": 170,
-          "actual_bs": 0.34,
-          "actual_e_abs": 0.021184900282984576,
+          "actual_count": 151,
+          "actual_bs": 0.302,
+          "actual_e_abs": 0.020532705618110828,
           "published_bs": 0.33,
-          "difference": 0.010000000000000009
+          "difference": -0.028000000000000025
         }
       ]
     },
@@ -98,28 +326,81 @@
       "case_name": "k_sweep",
       "parameter_value": 0.179,
       "reference_name": "Stored pybasin reference",
-      "uncertainty_sigma_limit": null,
-      "classification_metrics": null,
-      "attractors": [],
+      "uncertainty_sigma_limit": 3.101861833740096,
+      "classification_metrics": {
+        "f1_per_class": {
+          "synchronized": 1.0,
+          "unbounded": 1.0
+        },
+        "macro_f1": 1.0,
+        "matthews_corrcoef": 1.0,
+        "labels": [
+          "synchronized",
+          "unbounded"
+        ],
+        "confusion_matrix": [
+          [
+            190,
+            0
+          ],
+          [
+            0,
+            310
+          ]
+        ],
+        "sample_count": 500,
+        "mismatch_count": 0,
+        "mismatch_rate": 0.0
+      },
+      "attractors": [
+        {
+          "label": "synchronized",
+          "sample_count": 500,
+          "actual_count": 190,
+          "reference_count": 190,
+          "agreement_count": 190,
+          "actual_bs": 0.38,
+          "actual_e_abs": 0.021707141681944216,
+          "actual_e_rel": 0.07254762501100116,
+          "reference_bs": 0.38,
+          "reference_e_abs": 0.021707141681944216,
+          "reference_e_rel": 0.07254762501100116,
+          "sampling_uncertainty_z_score": 0.0
+        },
+        {
+          "label": "unbounded",
+          "sample_count": 500,
+          "actual_count": 310,
+          "reference_count": 310,
+          "agreement_count": 310,
+          "actual_bs": 0.62,
+          "actual_e_abs": 0.021707141681944216,
+          "actual_e_rel": 0.05679618342470648,
+          "reference_bs": 0.62,
+          "reference_e_abs": 0.021707141681944216,
+          "reference_e_rel": 0.05679618342470648,
+          "sampling_uncertainty_z_score": 0.0
+        }
+      ],
       "published_reference_name": "Menck et al. (2013)",
       "published": [
         {
           "quantity": "synchronized",
           "sample_count": 500,
-          "actual_count": 204,
-          "actual_bs": 0.408,
-          "actual_e_abs": 0.021978898971513564,
+          "actual_count": 190,
+          "actual_bs": 0.38,
+          "actual_e_abs": 0.021707141681944216,
           "published_bs": 0.346,
-          "difference": 0.062
+          "difference": 0.03400000000000003
         },
         {
           "quantity": "synchronized + desynchronized",
           "sample_count": 500,
-          "actual_count": 207,
-          "actual_bs": 0.414,
-          "actual_e_abs": 0.0220274374360705,
+          "actual_count": 190,
+          "actual_bs": 0.38,
+          "actual_e_abs": 0.021707141681944216,
           "published_bs": 0.346,
-          "difference": 0.068
+          "difference": 0.03400000000000003
         }
       ]
     },
@@ -128,28 +409,81 @@
       "case_name": "k_sweep",
       "parameter_value": 0.198,
       "reference_name": "Stored pybasin reference",
-      "uncertainty_sigma_limit": null,
-      "classification_metrics": null,
-      "attractors": [],
+      "uncertainty_sigma_limit": 3.101861833740096,
+      "classification_metrics": {
+        "f1_per_class": {
+          "synchronized": 1.0,
+          "unbounded": 1.0
+        },
+        "macro_f1": 1.0,
+        "matthews_corrcoef": 1.0,
+        "labels": [
+          "synchronized",
+          "unbounded"
+        ],
+        "confusion_matrix": [
+          [
+            221,
+            0
+          ],
+          [
+            0,
+            279
+          ]
+        ],
+        "sample_count": 500,
+        "mismatch_count": 0,
+        "mismatch_rate": 0.0
+      },
+      "attractors": [
+        {
+          "label": "synchronized",
+          "sample_count": 500,
+          "actual_count": 221,
+          "reference_count": 221,
+          "agreement_count": 221,
+          "actual_bs": 0.442,
+          "actual_e_abs": 0.022209727598509622,
+          "actual_e_rel": 0.06726727939963124,
+          "reference_bs": 0.442,
+          "reference_e_abs": 0.022209727598509622,
+          "reference_e_rel": 0.06726727939963124,
+          "sampling_uncertainty_z_score": 0.0
+        },
+        {
+          "label": "unbounded",
+          "sample_count": 500,
+          "actual_count": 279,
+          "reference_count": 279,
+          "agreement_count": 279,
+          "actual_bs": 0.558,
+          "actual_e_abs": 0.022209727598509622,
+          "actual_e_rel": 0.05986843400892496,
+          "reference_bs": 0.558,
+          "reference_e_abs": 0.022209727598509622,
+          "reference_e_rel": 0.05986843400892496,
+          "sampling_uncertainty_z_score": 0.0
+        }
+      ],
       "published_reference_name": "Menck et al. (2013)",
       "published": [
         {
           "quantity": "synchronized",
           "sample_count": 500,
-          "actual_count": 240,
-          "actual_bs": 0.48,
-          "actual_e_abs": 0.022342784070030305,
+          "actual_count": 221,
+          "actual_bs": 0.442,
+          "actual_e_abs": 0.022209727598509622,
           "published_bs": 0.472,
-          "difference": 0.008000000000000007
+          "difference": -0.02999999999999997
         },
         {
           "quantity": "synchronized + desynchronized",
           "sample_count": 500,
-          "actual_count": 240,
-          "actual_bs": 0.48,
-          "actual_e_abs": 0.022342784070030305,
+          "actual_count": 221,
+          "actual_bs": 0.442,
+          "actual_e_abs": 0.022209727598509622,
           "published_bs": 0.472,
-          "difference": 0.008000000000000007
+          "difference": -0.02999999999999997
         }
       ]
     },
@@ -158,28 +492,81 @@
       "case_name": "k_sweep",
       "parameter_value": 0.218,
       "reference_name": "Stored pybasin reference",
-      "uncertainty_sigma_limit": null,
-      "classification_metrics": null,
-      "attractors": [],
+      "uncertainty_sigma_limit": 3.101861833740096,
+      "classification_metrics": {
+        "f1_per_class": {
+          "synchronized": 1.0,
+          "unbounded": 1.0
+        },
+        "macro_f1": 1.0,
+        "matthews_corrcoef": 1.0,
+        "labels": [
+          "synchronized",
+          "unbounded"
+        ],
+        "confusion_matrix": [
+          [
+            251,
+            0
+          ],
+          [
+            0,
+            249
+          ]
+        ],
+        "sample_count": 500,
+        "mismatch_count": 0,
+        "mismatch_rate": 0.0
+      },
+      "attractors": [
+        {
+          "label": "synchronized",
+          "sample_count": 500,
+          "actual_count": 251,
+          "reference_count": 251,
+          "agreement_count": 251,
+          "actual_bs": 0.502,
+          "actual_e_abs": 0.02236050088884415,
+          "actual_e_rel": 0.06311944030978031,
+          "reference_bs": 0.502,
+          "reference_e_abs": 0.02236050088884415,
+          "reference_e_rel": 0.06311944030978031,
+          "sampling_uncertainty_z_score": 0.0
+        },
+        {
+          "label": "unbounded",
+          "sample_count": 500,
+          "actual_count": 249,
+          "reference_count": 249,
+          "agreement_count": 249,
+          "actual_bs": 0.498,
+          "actual_e_abs": 0.02236050088884415,
+          "actual_e_rel": 0.06337242505244779,
+          "reference_bs": 0.498,
+          "reference_e_abs": 0.02236050088884415,
+          "reference_e_rel": 0.06337242505244779,
+          "sampling_uncertainty_z_score": 0.0
+        }
+      ],
       "published_reference_name": "Menck et al. (2013)",
       "published": [
         {
           "quantity": "synchronized",
           "sample_count": 500,
-          "actual_count": 269,
-          "actual_bs": 0.538,
-          "actual_e_abs": 0.022296008611408454,
+          "actual_count": 251,
+          "actual_bs": 0.502,
+          "actual_e_abs": 0.02236050088884415,
           "published_bs": 0.496,
-          "difference": 0.04200000000000004
+          "difference": 0.006000000000000005
         },
         {
           "quantity": "synchronized + desynchronized",
           "sample_count": 500,
-          "actual_count": 269,
-          "actual_bs": 0.538,
-          "actual_e_abs": 0.022296008611408454,
+          "actual_count": 251,
+          "actual_bs": 0.502,
+          "actual_e_abs": 0.02236050088884415,
           "published_bs": 0.496,
-          "difference": 0.04200000000000004
+          "difference": 0.006000000000000005
         }
       ]
     },
@@ -188,28 +575,81 @@
       "case_name": "k_sweep",
       "parameter_value": 0.238,
       "reference_name": "Stored pybasin reference",
-      "uncertainty_sigma_limit": null,
-      "classification_metrics": null,
-      "attractors": [],
+      "uncertainty_sigma_limit": 3.101861833740096,
+      "classification_metrics": {
+        "f1_per_class": {
+          "synchronized": 1.0,
+          "unbounded": 1.0
+        },
+        "macro_f1": 1.0,
+        "matthews_corrcoef": 1.0,
+        "labels": [
+          "synchronized",
+          "unbounded"
+        ],
+        "confusion_matrix": [
+          [
+            288,
+            0
+          ],
+          [
+            0,
+            212
+          ]
+        ],
+        "sample_count": 500,
+        "mismatch_count": 0,
+        "mismatch_rate": 0.0
+      },
+      "attractors": [
+        {
+          "label": "synchronized",
+          "sample_count": 500,
+          "actual_count": 288,
+          "reference_count": 288,
+          "agreement_count": 288,
+          "actual_bs": 0.576,
+          "actual_e_abs": 0.022100859711784968,
+          "actual_e_rel": 0.05892556509887897,
+          "reference_bs": 0.576,
+          "reference_e_abs": 0.022100859711784968,
+          "reference_e_rel": 0.05892556509887897,
+          "sampling_uncertainty_z_score": 0.0
+        },
+        {
+          "label": "unbounded",
+          "sample_count": 500,
+          "actual_count": 212,
+          "reference_count": 212,
+          "agreement_count": 212,
+          "actual_bs": 0.424,
+          "actual_e_abs": 0.02210085971178497,
+          "actual_e_rel": 0.06868028197434452,
+          "reference_bs": 0.424,
+          "reference_e_abs": 0.02210085971178497,
+          "reference_e_rel": 0.06868028197434452,
+          "sampling_uncertainty_z_score": 0.0
+        }
+      ],
       "published_reference_name": "Menck et al. (2013)",
       "published": [
         {
           "quantity": "synchronized",
           "sample_count": 500,
-          "actual_count": 293,
-          "actual_bs": 0.586,
-          "actual_e_abs": 0.0220274374360705,
+          "actual_count": 288,
+          "actual_bs": 0.576,
+          "actual_e_abs": 0.022100859711784968,
           "published_bs": 0.594,
-          "difference": -0.008000000000000007
+          "difference": -0.018000000000000016
         },
         {
           "quantity": "synchronized + desynchronized",
           "sample_count": 500,
-          "actual_count": 293,
-          "actual_bs": 0.586,
-          "actual_e_abs": 0.0220274374360705,
+          "actual_count": 288,
+          "actual_bs": 0.576,
+          "actual_e_abs": 0.022100859711784968,
           "published_bs": 0.594,
-          "difference": -0.008000000000000007
+          "difference": -0.018000000000000016
         }
       ]
     },
@@ -218,28 +658,81 @@
       "case_name": "k_sweep",
       "parameter_value": 0.258,
       "reference_name": "Stored pybasin reference",
-      "uncertainty_sigma_limit": null,
-      "classification_metrics": null,
-      "attractors": [],
+      "uncertainty_sigma_limit": 3.101861833740096,
+      "classification_metrics": {
+        "f1_per_class": {
+          "synchronized": 1.0,
+          "unbounded": 1.0
+        },
+        "macro_f1": 1.0,
+        "matthews_corrcoef": 1.0,
+        "labels": [
+          "synchronized",
+          "unbounded"
+        ],
+        "confusion_matrix": [
+          [
+            318,
+            0
+          ],
+          [
+            0,
+            182
+          ]
+        ],
+        "sample_count": 500,
+        "mismatch_count": 0,
+        "mismatch_rate": 0.0
+      },
+      "attractors": [
+        {
+          "label": "synchronized",
+          "sample_count": 500,
+          "actual_count": 318,
+          "reference_count": 318,
+          "agreement_count": 318,
+          "actual_bs": 0.636,
+          "actual_e_abs": 0.02151762068631195,
+          "actual_e_rel": 0.056077215409204434,
+          "reference_bs": 0.636,
+          "reference_e_abs": 0.02151762068631195,
+          "reference_e_rel": 0.056077215409204434,
+          "sampling_uncertainty_z_score": 0.0
+        },
+        {
+          "label": "unbounded",
+          "sample_count": 500,
+          "actual_count": 182,
+          "reference_count": 182,
+          "agreement_count": 182,
+          "actual_bs": 0.364,
+          "actual_e_abs": 0.02151762068631195,
+          "actual_e_rel": 0.07412493166611012,
+          "reference_bs": 0.364,
+          "reference_e_abs": 0.02151762068631195,
+          "reference_e_rel": 0.07412493166611012,
+          "sampling_uncertainty_z_score": 0.0
+        }
+      ],
       "published_reference_name": "Menck et al. (2013)",
       "published": [
         {
           "quantity": "synchronized",
           "sample_count": 500,
-          "actual_count": 325,
-          "actual_bs": 0.65,
-          "actual_e_abs": 0.02133072900770154,
+          "actual_count": 318,
+          "actual_bs": 0.636,
+          "actual_e_abs": 0.02151762068631195,
           "published_bs": 0.628,
-          "difference": 0.02200000000000002
+          "difference": 0.008000000000000007
         },
         {
           "quantity": "synchronized + desynchronized",
           "sample_count": 500,
-          "actual_count": 325,
-          "actual_bs": 0.65,
-          "actual_e_abs": 0.02133072900770154,
+          "actual_count": 318,
+          "actual_bs": 0.636,
+          "actual_e_abs": 0.02151762068631195,
           "published_bs": 0.628,
-          "difference": 0.02200000000000002
+          "difference": 0.008000000000000007
         }
       ]
     },
@@ -248,28 +741,81 @@
       "case_name": "k_sweep",
       "parameter_value": 0.278,
       "reference_name": "Stored pybasin reference",
-      "uncertainty_sigma_limit": null,
-      "classification_metrics": null,
-      "attractors": [],
+      "uncertainty_sigma_limit": 3.101861833740096,
+      "classification_metrics": {
+        "f1_per_class": {
+          "synchronized": 1.0,
+          "unbounded": 1.0
+        },
+        "macro_f1": 1.0,
+        "matthews_corrcoef": 1.0,
+        "labels": [
+          "synchronized",
+          "unbounded"
+        ],
+        "confusion_matrix": [
+          [
+            337,
+            0
+          ],
+          [
+            0,
+            163
+          ]
+        ],
+        "sample_count": 500,
+        "mismatch_count": 0,
+        "mismatch_rate": 0.0
+      },
+      "attractors": [
+        {
+          "label": "synchronized",
+          "sample_count": 500,
+          "actual_count": 337,
+          "reference_count": 337,
+          "agreement_count": 337,
+          "actual_bs": 0.674,
+          "actual_e_abs": 0.020963015050321363,
+          "actual_e_rel": 0.05447347107028433,
+          "reference_bs": 0.674,
+          "reference_e_abs": 0.020963015050321363,
+          "reference_e_rel": 0.05447347107028433,
+          "sampling_uncertainty_z_score": 0.0
+        },
+        {
+          "label": "unbounded",
+          "sample_count": 500,
+          "actual_count": 163,
+          "reference_count": 163,
+          "agreement_count": 163,
+          "actual_bs": 0.326,
+          "actual_e_abs": 0.020963015050321363,
+          "actual_e_rel": 0.07832604499879574,
+          "reference_bs": 0.326,
+          "reference_e_abs": 0.020963015050321363,
+          "reference_e_rel": 0.07832604499879574,
+          "sampling_uncertainty_z_score": 0.0
+        }
+      ],
       "published_reference_name": "Menck et al. (2013)",
       "published": [
         {
           "quantity": "synchronized",
           "sample_count": 500,
-          "actual_count": 352,
-          "actual_bs": 0.704,
-          "actual_e_abs": 0.020414896521902825,
+          "actual_count": 337,
+          "actual_bs": 0.674,
+          "actual_e_abs": 0.020963015050321363,
           "published_bs": 0.656,
-          "difference": 0.04799999999999993
+          "difference": 0.018000000000000016
         },
         {
           "quantity": "synchronized + desynchronized",
           "sample_count": 500,
-          "actual_count": 352,
-          "actual_bs": 0.704,
-          "actual_e_abs": 0.020414896521902825,
+          "actual_count": 337,
+          "actual_bs": 0.674,
+          "actual_e_abs": 0.020963015050321363,
           "published_bs": 0.656,
-          "difference": 0.04799999999999993
+          "difference": 0.018000000000000016
         }
       ]
     },
@@ -278,28 +824,81 @@
       "case_name": "k_sweep",
       "parameter_value": 0.297,
       "reference_name": "Stored pybasin reference",
-      "uncertainty_sigma_limit": null,
-      "classification_metrics": null,
-      "attractors": [],
+      "uncertainty_sigma_limit": 3.101861833740096,
+      "classification_metrics": {
+        "f1_per_class": {
+          "synchronized": 1.0,
+          "unbounded": 1.0
+        },
+        "macro_f1": 1.0,
+        "matthews_corrcoef": 1.0,
+        "labels": [
+          "synchronized",
+          "unbounded"
+        ],
+        "confusion_matrix": [
+          [
+            365,
+            0
+          ],
+          [
+            0,
+            135
+          ]
+        ],
+        "sample_count": 500,
+        "mismatch_count": 0,
+        "mismatch_rate": 0.0
+      },
+      "attractors": [
+        {
+          "label": "synchronized",
+          "sample_count": 500,
+          "actual_count": 365,
+          "reference_count": 365,
+          "agreement_count": 365,
+          "actual_bs": 0.73,
+          "actual_e_abs": 0.019854470529329156,
+          "actual_e_rel": 0.052342392259021375,
+          "reference_bs": 0.73,
+          "reference_e_abs": 0.019854470529329156,
+          "reference_e_rel": 0.052342392259021375,
+          "sampling_uncertainty_z_score": 0.0
+        },
+        {
+          "label": "unbounded",
+          "sample_count": 500,
+          "actual_count": 135,
+          "reference_count": 135,
+          "agreement_count": 135,
+          "actual_bs": 0.27,
+          "actual_e_abs": 0.019854470529329156,
+          "actual_e_rel": 0.08606629658238704,
+          "reference_bs": 0.27,
+          "reference_e_abs": 0.019854470529329156,
+          "reference_e_rel": 0.08606629658238704,
+          "sampling_uncertainty_z_score": 0.0
+        }
+      ],
       "published_reference_name": "Menck et al. (2013)",
       "published": [
         {
           "quantity": "synchronized",
           "sample_count": 500,
-          "actual_count": 379,
-          "actual_bs": 0.758,
-          "actual_e_abs": 0.019153902996517445,
+          "actual_count": 365,
+          "actual_bs": 0.73,
+          "actual_e_abs": 0.019854470529329156,
           "published_bs": 0.694,
-          "difference": 0.06400000000000006
+          "difference": 0.03600000000000003
         },
         {
           "quantity": "synchronized + desynchronized",
           "sample_count": 500,
-          "actual_count": 379,
-          "actual_bs": 0.758,
-          "actual_e_abs": 0.019153902996517445,
+          "actual_count": 365,
+          "actual_bs": 0.73,
+          "actual_e_abs": 0.019854470529329156,
           "published_bs": 0.694,
-          "difference": 0.06400000000000006
+          "difference": 0.03600000000000003
         }
       ]
     },
@@ -308,28 +907,104 @@
       "case_name": "k_sweep",
       "parameter_value": 0.317,
       "reference_name": "Stored pybasin reference",
-      "uncertainty_sigma_limit": null,
-      "classification_metrics": null,
-      "attractors": [],
+      "uncertainty_sigma_limit": 3.101861833740096,
+      "classification_metrics": {
+        "f1_per_class": {
+          "desynchronized": 1.0,
+          "synchronized": 1.0,
+          "unbounded": 1.0
+        },
+        "macro_f1": 1.0,
+        "matthews_corrcoef": 1.0,
+        "labels": [
+          "desynchronized",
+          "synchronized",
+          "unbounded"
+        ],
+        "confusion_matrix": [
+          [
+            30,
+            0,
+            0
+          ],
+          [
+            0,
+            336,
+            0
+          ],
+          [
+            0,
+            0,
+            134
+          ]
+        ],
+        "sample_count": 500,
+        "mismatch_count": 0,
+        "mismatch_rate": 0.0
+      },
+      "attractors": [
+        {
+          "label": "desynchronized",
+          "sample_count": 500,
+          "actual_count": 30,
+          "reference_count": 30,
+          "agreement_count": 30,
+          "actual_bs": 0.06,
+          "actual_e_abs": 0.010620734437881401,
+          "actual_e_rel": 0.18257418583505536,
+          "reference_bs": 0.06,
+          "reference_e_abs": 0.010620734437881401,
+          "reference_e_rel": 0.18257418583505536,
+          "sampling_uncertainty_z_score": 0.0
+        },
+        {
+          "label": "synchronized",
+          "sample_count": 500,
+          "actual_count": 336,
+          "reference_count": 336,
+          "agreement_count": 336,
+          "actual_bs": 0.672,
+          "actual_e_abs": 0.02099599961897504,
+          "actual_e_rel": 0.0545544725589981,
+          "reference_bs": 0.672,
+          "reference_e_abs": 0.02099599961897504,
+          "reference_e_rel": 0.0545544725589981,
+          "sampling_uncertainty_z_score": 0.0
+        },
+        {
+          "label": "unbounded",
+          "sample_count": 500,
+          "actual_count": 134,
+          "reference_count": 134,
+          "agreement_count": 134,
+          "actual_bs": 0.268,
+          "actual_e_abs": 0.0198078772209442,
+          "actual_e_rel": 0.08638684255813601,
+          "reference_bs": 0.268,
+          "reference_e_abs": 0.0198078772209442,
+          "reference_e_rel": 0.08638684255813601,
+          "sampling_uncertainty_z_score": 0.0
+        }
+      ],
       "published_reference_name": "Menck et al. (2013)",
       "published": [
         {
           "quantity": "synchronized",
           "sample_count": 500,
-          "actual_count": 369,
-          "actual_bs": 0.738,
-          "actual_e_abs": 0.01966499427917537,
+          "actual_count": 336,
+          "actual_bs": 0.672,
+          "actual_e_abs": 0.02099599961897504,
           "published_bs": 0.69,
-          "difference": 0.04800000000000004
+          "difference": -0.017999999999999905
         },
         {
           "quantity": "synchronized + desynchronized",
           "sample_count": 500,
-          "actual_count": 386,
-          "actual_bs": 0.772,
-          "actual_e_abs": 0.018762515822778138,
+          "actual_count": 366,
+          "actual_bs": 0.732,
+          "actual_e_abs": 0.0198078772209442,
           "published_bs": 0.69,
-          "difference": 0.08200000000000007
+          "difference": 0.04200000000000004
         }
       ]
     }
@@ -337,7 +1012,7 @@
   "provenance": {
     "execution_target": "cpu",
     "device": "Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz",
-    "source_commit": "a41b15c4d22e2521113aa2cd1efcf9f901225283",
+    "source_commit": "194afe470140cfcea6394bd8e0983f59ea7504d5",
     "source_tree_modified": false,
     "generated": "2026-12-21"
   }

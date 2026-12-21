@@ -15,9 +15,10 @@ originally matched to the MATLAB bSTAB implementation. Since
 on the CPU with seed 42. A passing test shows that pybasin still produces the stored
 labels; it does not compare pybasin with bSTAB.
 
-The [Rössler network](rossler-network.md) is an example: pybasin's fractions are shown next
-to the basin stability that Menck et al. (2013) report for the same network, without a
-pass/fail check.
+The [Rössler network](rossler-network.md) test is a regression test of the same kind, on
+500 stored initial conditions with stored pybasin labels. Its page also shows pybasin's
+fractions next to the basin stability that Menck et al. (2013) report for the same network,
+as an example without a pass/fail check.
 
 ## Classification Quality Metrics
 
@@ -119,6 +120,11 @@ asserted" together with the reason:
   At the loosest tolerance the integration error decides which attractor a trajectory
   reaches; on an RTX 2080 Ti the GPU rerun moved 129 of 2000 labels (MCC 0.31). See the
   [Lorenz page](lorenz.md#case-3-solver-rtol-convergence-study).
+- **Rössler network, coupling-strength sweep.** The case is an example use case next to
+  the values of Menck et al. (2013), not a validation, and near the edges of the
+  synchronization window the network's GPU labels differ even between two GPU runs. The
+  baseline point is checked on the GPU. See the
+  [Rössler network page](rossler-network.md).
 
 Each basin fraction also reports $e_{abs}=\sqrt{S_B(1-S_B)/N}$ and $e_{rel}=1/\sqrt{NS_B}$,
 the sampling errors of the estimate itself.
@@ -212,7 +218,7 @@ A mechanical oscillator subject to dry friction, resulting in non-smooth dynamic
 
 ### [Rössler Network](rossler-network.md)
 
-A network of coupled Rössler oscillators, used to study synchronization and its basin stability. This case is an example next to published values, not a regression or validation test.
+A network of coupled Rössler oscillators, used to study synchronization and its basin stability. Its regression test uses stored pybasin labels; the comparison with the published values is an example, not a validation.
 
 **Key Features:**
 

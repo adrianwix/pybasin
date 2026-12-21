@@ -3,34 +3,87 @@
   "case_name": "baseline",
   "parameter_value": 0.218,
   "reference_name": "Stored pybasin reference",
-  "uncertainty_sigma_limit": null,
-  "classification_metrics": null,
-  "attractors": [],
+  "uncertainty_sigma_limit": 2.2414027276049464,
+  "classification_metrics": {
+    "f1_per_class": {
+      "synchronized": 1.0,
+      "unbounded": 1.0
+    },
+    "macro_f1": 1.0,
+    "matthews_corrcoef": 1.0,
+    "labels": [
+      "synchronized",
+      "unbounded"
+    ],
+    "confusion_matrix": [
+      [
+        251,
+        0
+      ],
+      [
+        0,
+        249
+      ]
+    ],
+    "sample_count": 500,
+    "mismatch_count": 0,
+    "mismatch_rate": 0.0
+  },
+  "attractors": [
+    {
+      "label": "synchronized",
+      "sample_count": 500,
+      "actual_count": 251,
+      "reference_count": 251,
+      "agreement_count": 251,
+      "actual_bs": 0.502,
+      "actual_e_abs": 0.02236050088884415,
+      "actual_e_rel": 0.06311944030978031,
+      "reference_bs": 0.502,
+      "reference_e_abs": 0.02236050088884415,
+      "reference_e_rel": 0.06311944030978031,
+      "sampling_uncertainty_z_score": 0.0
+    },
+    {
+      "label": "unbounded",
+      "sample_count": 500,
+      "actual_count": 249,
+      "reference_count": 249,
+      "agreement_count": 249,
+      "actual_bs": 0.498,
+      "actual_e_abs": 0.02236050088884415,
+      "actual_e_rel": 0.06337242505244779,
+      "reference_bs": 0.498,
+      "reference_e_abs": 0.02236050088884415,
+      "reference_e_rel": 0.06337242505244779,
+      "sampling_uncertainty_z_score": 0.0
+    }
+  ],
   "published_reference_name": "Menck et al. (2013)",
   "published": [
     {
       "quantity": "synchronized",
       "sample_count": 500,
-      "actual_count": 239,
-      "actual_bs": 0.478,
-      "actual_e_abs": 0.0223390241505756,
+      "actual_count": 251,
+      "actual_bs": 0.502,
+      "actual_e_abs": 0.02236050088884415,
       "published_bs": 0.496,
-      "difference": -0.018000000000000016
+      "difference": 0.006000000000000005
     },
     {
       "quantity": "synchronized + desynchronized",
       "sample_count": 500,
-      "actual_count": 239,
-      "actual_bs": 0.478,
-      "actual_e_abs": 0.0223390241505756,
+      "actual_count": 251,
+      "actual_bs": 0.502,
+      "actual_e_abs": 0.02236050088884415,
       "published_bs": 0.496,
-      "difference": -0.018000000000000016
+      "difference": 0.006000000000000005
     }
   ],
   "provenance": {
     "execution_target": "cpu",
     "device": "Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz",
-    "source_commit": "a41b15c4d22e2521113aa2cd1efcf9f901225283",
+    "source_commit": "194afe470140cfcea6394bd8e0983f59ea7504d5",
     "source_tree_modified": false,
     "generated": "2026-12-21"
   }
