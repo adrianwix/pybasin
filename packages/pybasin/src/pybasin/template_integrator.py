@@ -59,6 +59,7 @@ class TemplateIntegrator:
         self,
         solver: SolverProtocol | None,
         ode_system: ODESystemProtocol,
+        dtype: torch.dtype = torch.float32,
     ) -> Solution:
         """Integrate ODE for template initial conditions.
 
@@ -72,6 +73,9 @@ class TemplateIntegrator:
         :param solver: Fallback solver if none was provided at init. Can be None
             if a solver was provided during initialization.
         :param ode_system: ODE system to integrate.
+        :param dtype: Floating-point dtype of the template initial conditions, and with it
+            of the integration. Pass the dtype of the sampled initial conditions so templates
+            and samples are integrated at the same precision.
         :raises ValueError: If no solver is available.
         """
         template_ode_system = deepcopy(ode_system)
@@ -101,7 +105,7 @@ class TemplateIntegrator:
         logger.debug("[TemplateIntegrator] Using solver: %s", type(effective_solver).__name__)
 
         template_tensor = torch.tensor(
-            self.template_y0, dtype=torch.float32, device=effective_solver.device
+            self.template_y0, dtype=dtype, device=effective_solver.device
         )
 
         t, y = effective_solver.integrate(template_ode_system, template_tensor)

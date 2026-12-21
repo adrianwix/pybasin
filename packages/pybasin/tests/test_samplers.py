@@ -411,6 +411,23 @@ class TestCsvSampler:
         )
         assert torch.allclose(samples, expected)
 
+    def test_csv_sampler_dtype(self, csv_file: Path) -> None:
+        sampler = CsvSampler(
+            csv_file, coordinate_columns=["x1", "x2"], device="cpu", dtype=torch.float64
+        )
+
+        assert sampler.dtype == torch.float64
+        assert sampler.sample().dtype == torch.float64
+        assert sampler.region.dtype == torch.float64
+
+    def test_csv_sampler_float64_keeps_csv_precision(self, tmp_path: Path) -> None:
+        csv_path = tmp_path / "precise.csv"
+        csv_path.write_text("x1\n0.123456789012345\n")
+
+        sampler = CsvSampler(csv_path, coordinate_columns=["x1"], device="cpu", dtype=torch.float64)
+
+        assert sampler.sample()[0, 0].item() == 0.123456789012345
+
     def test_csv_sampler_labels(self, csv_file: Path) -> None:
         sampler = CsvSampler(
             csv_file, coordinate_columns=["x1", "x2"], label_column="label", device="cpu"

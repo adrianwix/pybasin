@@ -350,6 +350,7 @@ def run_basin_stability_test(
             coordinate_columns=coordinate_columns,
             label_column="label",
             device=str(props["sampler"].device),
+            dtype=props["sampler"].dtype,
         )
     expected_n = sum(int(result["absNumMembers"]) for result in expected_results)
     assert expected_n == n, (
@@ -576,7 +577,11 @@ def run_parameter_study_test(
         device = str(props["sampler"].device)
         csv_samplers = [
             CsvSampler(
-                p, coordinate_columns=coordinate_columns, label_column="label", device=device
+                p,
+                coordinate_columns=coordinate_columns,
+                label_column="label",
+                device=device,
+                dtype=props["sampler"].dtype,
             )
             for p in gt_csv_paths
         ]

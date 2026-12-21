@@ -13,8 +13,10 @@ from pybasin.feature_selector import DefaultFeatureSelector, SklearnFeatureSelec
 from pybasin.regions import BoxRegion
 from pybasin.samplers import UniformRandomSampler
 from pybasin.solution import Solution
-from pybasin.solvers import TorchOdeSolver
+from pybasin.solvers import JaxSolver, TorchOdeSolver
+from pybasin.solvers.jax_ode_system import JaxODESystem
 from pybasin.solvers.torch_ode_system import ODESystem
+from pybasin.study_params import SweepStudyParams
 from pybasin.template_integrator import TemplateIntegrator
 
 
@@ -28,6 +30,18 @@ class LinearODE(ODESystem[LinearParams]):
 
     def get_str(self) -> str:
         return f"dy/dt = {self.params['k']} * y"
+
+
+class DriftParams(TypedDict):
+    rate: float
+
+
+class DriftJaxODE(JaxODESystem[DriftParams]):
+    def ode(self, t: Any, y: Any, p: Any) -> Any:
+        return p[0] * y**0
+
+    def get_str(self) -> str:
+        return f"dy/dt = {self.params['rate']}"
 
 
 class FinalStateExtractor(FeatureExtractor):
@@ -238,3 +252,57 @@ class TestApplyFeatureFiltering:
         assert isinstance(filtered, torch.Tensor)
         assert filtered.device.type == "cuda"
         assert filtered.dtype == torch.float32
+
+
+@pytest.mark.parametrize("parallel_integration", [True, False])
+def test_float64_sampler_runs_whole_pipeline_in_float64(parallel_integration: bool):
+    params: DriftParams = {"rate": 0.1}
+    ode_system = DriftJaxODE(params)
+    sampler = UniformRandomSampler(BoxRegion([0.0], [1.0]), device="cpu", dtype=torch.float64)
+    solver = JaxSolver(t_span=(0, 1), t_steps=5, device="cpu", cache_dir=None)
+    template_integrator = TemplateIntegrator(
+        template_y0=[[0.0], [1.0]], labels=["low", "high"], ode_params=params
+    )
+    bse = BasinStabilityEstimator(
+        n=20,
+        ode_system=ode_system,
+        sampler=sampler,
+        solver=solver,
+        feature_extractor=FinalStateExtractor(time_steady=0),
+        predictor=KNeighborsClassifier(n_neighbors=1),
+        template_integrator=template_integrator,
+        feature_selector=None,
+    )
+
+    bse.run(parallel_integration=parallel_integration)
+
+    assert bse.solution is not None
+    assert bse.solution.y.dtype == torch.float64
+    assert template_integrator.solution is not None
+    assert template_integrator.solution.y.dtype == torch.float64
+
+
+def test_parameter_study_passes_parameters_in_sampler_dtype():
+    rates = [0.1, 0.3]
+    ode_system = DriftJaxODE({"rate": 0.0})
+    sampler = UniformRandomSampler(BoxRegion([0.0], [1.0]), device="cpu", dtype=torch.float64)
+    solver = JaxSolver(t_span=(0, 1), t_steps=5, device="cpu", cache_dir=None)
+    bse = BasinStabilityEstimator(
+        n=4,
+        ode_system=ode_system,
+        sampler=sampler,
+        solver=solver,
+        feature_extractor=FinalStateExtractor(time_steady=0),
+        predictor=KNeighborsClassifier(n_neighbors=1),
+        template_integrator=TemplateIntegrator(
+            template_y0=[[0.0], [1.0]], labels=["low", "high"], ode_params={"rate": 0.0}
+        ),
+        feature_selector=None,
+    )
+
+    bse.run_parameter_study(SweepStudyParams(**{'ode_system.params["rate"]': rates}))
+
+    assert bse.solutions is not None
+    for rate, solution in zip(rates, bse.solutions, strict=True):
+        drift = solution.y[:, 0, -1] - solution.y[:, 0, 0]
+        torch.testing.assert_close(drift, torch.full_like(drift, rate), rtol=0, atol=1e-12)

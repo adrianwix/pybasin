@@ -32,14 +32,21 @@ def main(csv_path: Path | None = None) -> tuple[BasinStabilityEstimator, StudyRe
 
     ode_system = FrictionJaxODE(params)
 
+    # Double precision for the reason given in setup_friction_system.
     if csv_path is not None:
         sampler = CsvSampler(
-            csv_path, coordinate_columns=["x1", "x2"], label_column="label", device=device
+            csv_path,
+            coordinate_columns=["x1", "x2"],
+            label_column="label",
+            device=device,
+            dtype=torch.float64,
         )
         n = sampler.n_samples
     else:
         n = 5000
-        sampler = UniformRandomSampler(BoxRegion([-2.0, 0.0], [2.0, 2.0]), device=device)
+        sampler = UniformRandomSampler(
+            BoxRegion([-2.0, 0.0], [2.0, 2.0]), device=device, dtype=torch.float64
+        )
 
     solver = JaxSolver(
         t_span=(0, 500),

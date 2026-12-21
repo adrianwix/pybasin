@@ -8,6 +8,7 @@ defined using pure JAX operations. This is the fastest solver option when
 using JAX-native ODE systems.
 """
 
+import contextlib
 import logging
 from collections.abc import Callable
 from typing import Any, cast, overload
@@ -312,7 +313,10 @@ class JaxSolver(SolverProtocol, DisplayNameMixin):
         Solve the ODE system and return the evaluation time points and solution.
 
         :param ode_system: An instance of JaxODESystem.
-        :param y0: Initial conditions as PyTorch tensor with shape (batch, n_dims).
+        :param y0: Initial conditions as PyTorch tensor with shape (batch, n_dims). The
+            integration runs in ``y0``'s dtype: a float64 ``y0`` is solved in double
+            precision (inside a scoped ``jax.enable_x64``, so the process-wide JAX setting
+            is left untouched), and the returned time points and trajectories are float64.
         :param params: Optional 2-D tensor of shape ``(P, n_params)`` with P parameter
             combinations. The solver runs every IC against every combination, producing
             ``B*P`` output trajectories in IC-major order: trajectory ``ic*P + p`` carries
@@ -327,6 +331,18 @@ class JaxSolver(SolverProtocol, DisplayNameMixin):
                 f"For single initial condition, use y0.unsqueeze(0) or y0.reshape(1, -1)."
             )
 
+        # JAX only creates float64 arrays while x64 mode is on. The context is
+        # thread-local, so concurrent float32 integrations are unaffected.
+        precision = jax.enable_x64(True) if y0.dtype == torch.float64 else contextlib.nullcontext()
+        with precision:
+            return self._integrate_in_precision(ode_system, y0, params)
+
+    def _integrate_in_precision(
+        self,
+        ode_system: ODESystemProtocol,
+        y0: torch.Tensor,
+        params: torch.Tensor | None,
+    ) -> tuple[torch.Tensor, torch.Tensor]:
         y0_jax = torch_to_jax(y0, self.jax_device)
 
         if self.solver_args is not None:
