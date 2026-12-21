@@ -1,0 +1,5791 @@
+{
+  "reference": {
+    "repository": "adrianwix/bSTAB-matlab-fork",
+    "branch": "adrian/calculation-results",
+    "commit": "55f7c07da96ac315551995fad2f02b7e25a92088"
+  },
+  "criterion": "A point agrees when the Matthews correlation coefficient of the paired labels is at least 0.98. The MCC is 1 when both tools label every sample alike, also where bSTAB finds a single attractor, and undefined when the labelings differ and one of them has a single class; an undefined MCC counts as disagreeing. A point where pybasin's integration fails counts as disagreeing. Informational cases are reported in full but do not count toward the result.",
+  "cases": {
+    "duffing_supervised": {
+      "title": "Duffing oscillator, supervised",
+      "reference_path": "bSTAB-M/case_duffing/main_duffing_results/results.mat",
+      "sweep": null,
+      "bstab_settings": {
+        "ode_params": [
+          0.08,
+          1.0,
+          0.2
+        ],
+        "n_samples": 10000.0,
+        "sampling_min": [
+          -1.0,
+          -0.5
+        ],
+        "sampling_max": [
+          1.0,
+          1.0
+        ],
+        "sampling_pdf": "uniform",
+        "time_span": [
+          0.0,
+          1000.0
+        ],
+        "steady_state_start": 900.0,
+        "sampling_frequency": 50.0,
+        "time_stepper": "ode45",
+        "rtol": 1e-08,
+        "atol": 1e-06,
+        "classification_mode": "supervised",
+        "classification_method": "kNN"
+      },
+      "pybasin_settings": {
+        "solver": "JaxSolver(Dopri5)",
+        "time_span": [
+          0,
+          1000
+        ],
+        "saved_window": [
+          900.0,
+          1000.0
+        ],
+        "saved_steps": 5000,
+        "rtol": 1e-08,
+        "atol": 1e-06,
+        "initial_condition_dtype": "float32"
+      },
+      "points": [
+        {
+          "parameter": null,
+          "n_samples": 10000,
+          "matthews_corrcoef": 0.99831023180057,
+          "macro_f1": 0.9979739465889598,
+          "mismatch_count": 11,
+          "mismatch_rate": 0.0011,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "y1",
+              "bstab": 0.2027,
+              "bstab_se": 0.004020108331873657,
+              "pybasin": 0.2027,
+              "pybasin_se": 0.004020108331873657,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "y2",
+              "bstab": 0.495,
+              "bstab_se": 0.004999749993749687,
+              "pybasin": 0.495,
+              "pybasin_se": 0.004999749993749687,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "y3",
+              "bstab": 0.0288,
+              "bstab_se": 0.0016724401334576972,
+              "pybasin": 0.0288,
+              "pybasin_se": 0.0016724401334576972,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "y4",
+              "bstab": 0.0257,
+              "bstab_se": 0.0015823877527331915,
+              "pybasin": 0.0256,
+              "pybasin_se": 0.0015793872229443926,
+              "difference": -9.99999999999994e-05,
+              "paired_z": 0.5773598919346816
+            },
+            {
+              "label": "y5",
+              "bstab": 0.2478,
+              "bstab_se": 0.004317350576453109,
+              "pybasin": 0.2479,
+              "pybasin_se": 0.004317934575697043,
+              "difference": 0.00010000000000001674,
+              "paired_z": 0.3333351852006174
+            }
+          ]
+        }
+      ],
+      "passed": true,
+      "informational": null,
+      "runtime_seconds": 30.383199730000342,
+      "environment": {
+        "pybasin_source_commit": "b7ba2b5a101bbbdec022ec27ff25df5767ddd1e5",
+        "pybasin_source_modified": false,
+        "date": "2026-12-21T17:23:15+00:00",
+        "device": "cpu",
+        "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+        "python": "3.12.13",
+        "jax": "0.11.0",
+        "torch": "2.13.0+cu130",
+        "numpy": "2.4.6",
+        "scipy": "1.18.0"
+      }
+    },
+    "duffing_unsupervised": {
+      "title": "Duffing oscillator, unsupervised",
+      "reference_path": "bSTAB-M/case_duffing_unsupervised/main_duffing_unsupervised_results/results.mat",
+      "sweep": null,
+      "bstab_settings": {
+        "ode_params": [
+          0.08,
+          1.0,
+          0.2
+        ],
+        "n_samples": 2000.0,
+        "sampling_min": [
+          -1.0,
+          -0.5
+        ],
+        "sampling_max": [
+          1.0,
+          1.0
+        ],
+        "sampling_pdf": "uniform",
+        "time_span": [
+          0.0,
+          1000.0
+        ],
+        "steady_state_start": 900.0,
+        "sampling_frequency": 50.0,
+        "time_stepper": "ode45",
+        "rtol": 1e-08,
+        "atol": 1e-06,
+        "classification_mode": "unsupervised",
+        "classification_method": "kNN"
+      },
+      "pybasin_settings": {
+        "solver": "JaxSolver(Dopri5)",
+        "time_span": [
+          0,
+          1000
+        ],
+        "saved_window": [
+          900.0,
+          1000.0
+        ],
+        "saved_steps": 5000,
+        "rtol": 1e-08,
+        "atol": 1e-06,
+        "initial_condition_dtype": "float32"
+      },
+      "points": [
+        {
+          "parameter": null,
+          "adjusted_rand_index": 0.9990248837169329,
+          "cluster_matching": {
+            "0": "y1",
+            "1": "y2",
+            "2": "y3",
+            "3": "y4",
+            "4": "y5"
+          },
+          "n_samples": 2000,
+          "matthews_corrcoef": 0.9992316895698742,
+          "macro_f1": 0.999542255565375,
+          "mismatch_count": 1,
+          "mismatch_rate": 0.0005,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "y1",
+              "bstab": 0.498,
+              "bstab_se": 0.011180250444422075,
+              "pybasin": 0.498,
+              "pybasin_se": 0.011180250444422075,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "y2",
+              "bstab": 0.249,
+              "bstab_se": 0.009669513948487793,
+              "pybasin": 0.2485,
+              "pybasin_se": 0.00966301583357908,
+              "difference": -0.0005000000000000004,
+              "paired_z": 1.0002500937890795
+            },
+            {
+              "label": "y3",
+              "bstab": 0.1945,
+              "bstab_se": 0.00885069912492793,
+              "pybasin": 0.195,
+              "pybasin_se": 0.008859317129440622,
+              "difference": 0.0005000000000000004,
+              "paired_z": 1.0002500937890795
+            },
+            {
+              "label": "y4",
+              "bstab": 0.0255,
+              "bstab_se": 0.003524893615415932,
+              "pybasin": 0.0255,
+              "pybasin_se": 0.003524893615415932,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "y5",
+              "bstab": 0.033,
+              "bstab_se": 0.003994433626936364,
+              "pybasin": 0.033,
+              "pybasin_se": 0.003994433626936364,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        }
+      ],
+      "passed": true,
+      "informational": null,
+      "runtime_seconds": 14.255486210000527,
+      "environment": {
+        "pybasin_source_commit": "b7ba2b5a101bbbdec022ec27ff25df5767ddd1e5",
+        "pybasin_source_modified": false,
+        "date": "2026-12-21T17:23:34+00:00",
+        "device": "cpu",
+        "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+        "python": "3.12.13",
+        "jax": "0.11.0",
+        "torch": "2.13.0+cu130",
+        "numpy": "2.4.6",
+        "scipy": "1.18.0"
+      }
+    },
+    "friction": {
+      "title": "Friction oscillator",
+      "reference_path": "bSTAB-M/case_friction/main_friction_results/results.mat",
+      "sweep": null,
+      "bstab_settings": {
+        "ode_params": 1.5,
+        "n_samples": 5000.0,
+        "sampling_min": [
+          -2.0,
+          0.0
+        ],
+        "sampling_max": [
+          2.0,
+          2.0
+        ],
+        "sampling_pdf": "uniform",
+        "time_span": [
+          0.0,
+          500.0
+        ],
+        "steady_state_start": 400.0,
+        "sampling_frequency": 100.0,
+        "time_stepper": "ode45",
+        "rtol": 1e-06,
+        "atol": 1e-08,
+        "classification_mode": "supervised",
+        "classification_method": "kNN"
+      },
+      "pybasin_settings": {
+        "solver": "JaxSolver(Dopri5)",
+        "time_span": [
+          0,
+          500
+        ],
+        "saved_window": [
+          400.0,
+          500.0
+        ],
+        "saved_steps": 500,
+        "rtol": 1e-08,
+        "atol": 1e-06,
+        "initial_condition_dtype": "float32"
+      },
+      "points": [
+        {
+          "parameter": null,
+          "n_samples": 5000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.312,
+              "bstab_se": 0.006552190473421846,
+              "pybasin": 0.312,
+              "pybasin_se": 0.006552190473421846,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.688,
+              "bstab_se": 0.006552190473421846,
+              "pybasin": 0.688,
+              "pybasin_se": 0.006552190473421846,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        }
+      ],
+      "passed": true,
+      "informational": null,
+      "runtime_seconds": 4.348800462001236,
+      "environment": {
+        "pybasin_source_commit": "b7ba2b5a101bbbdec022ec27ff25df5767ddd1e5",
+        "pybasin_source_modified": false,
+        "date": "2026-12-21T17:23:44+00:00",
+        "device": "cpu",
+        "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+        "python": "3.12.13",
+        "jax": "0.11.0",
+        "torch": "2.13.0+cu130",
+        "numpy": "2.4.6",
+        "scipy": "1.18.0"
+      }
+    },
+    "friction_v_d_sweep": {
+      "title": "Friction oscillator, driving velocity sweep",
+      "reference_path": "bSTAB-M/case_friction/main_friction_vStudy_results/results.mat",
+      "sweep": {
+        "kind": "ode_parameter",
+        "name": "v_d"
+      },
+      "bstab_settings": {
+        "ode_params": 1.5,
+        "n_samples": 5000.0,
+        "sampling_min": [
+          -2.0,
+          0.0
+        ],
+        "sampling_max": [
+          2.0,
+          2.0
+        ],
+        "sampling_pdf": "uniform",
+        "time_span": [
+          0.0,
+          500.0
+        ],
+        "steady_state_start": 400.0,
+        "sampling_frequency": 100.0,
+        "time_stepper": "ode45",
+        "rtol": 1e-06,
+        "atol": 1e-08,
+        "classification_mode": "supervised",
+        "classification_method": "kNN",
+        "study_mode": "model_parameter",
+        "study_parameter": 1.0,
+        "study_parameter_name": "$v_{\\mathrm{d}}$"
+      },
+      "pybasin_settings": {
+        "solver": "JaxSolver(Dopri5)",
+        "time_span": [
+          0,
+          500
+        ],
+        "saved_window": [
+          400.0,
+          500.0
+        ],
+        "saved_steps": 500,
+        "rtol": 1e-08,
+        "atol": 1e-06,
+        "initial_condition_dtype": "float32"
+      },
+      "points": [
+        {
+          "parameter": 0.8,
+          "n_samples": 5000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": true,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "LC",
+              "bstab": 1.0,
+              "bstab_se": 0.0,
+              "pybasin": 1.0,
+              "pybasin_se": 0.0,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.875,
+          "n_samples": 5000,
+          "error": "equinox.EquinoxRuntimeError: The maximum number of solver steps was reached. Try increasing `max_steps`.",
+          "passed": false
+        },
+        {
+          "parameter": 0.9500000000000001,
+          "n_samples": 5000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": true,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "LC",
+              "bstab": 1.0,
+              "bstab_se": 0.0,
+              "pybasin": 1.0,
+              "pybasin_se": 0.0,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 1.0250000000000001,
+          "n_samples": 5000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": true,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "LC",
+              "bstab": 1.0,
+              "bstab_se": 0.0,
+              "pybasin": 1.0,
+              "pybasin_se": 0.0,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 1.1,
+          "n_samples": 5000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": true,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "LC",
+              "bstab": 1.0,
+              "bstab_se": 0.0,
+              "pybasin": 1.0,
+              "pybasin_se": 0.0,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 1.175,
+          "n_samples": 5000,
+          "matthews_corrcoef": 0.9920562548163665,
+          "macro_f1": 0.9960123489577477,
+          "mismatch_count": 1,
+          "mismatch_rate": 0.0002,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.0126,
+              "bstab_se": 0.0015774181436765586,
+              "pybasin": 0.0128,
+              "pybasin_se": 0.0015897270205919003,
+              "difference": 0.00020000000000000052,
+              "paired_z": 1.0001000150025003
+            },
+            {
+              "label": "LC",
+              "bstab": 0.9874,
+              "bstab_se": 0.0015774181436765552,
+              "pybasin": 0.9872,
+              "pybasin_se": 0.0015897270205919023,
+              "difference": -0.000200000000000089,
+              "paired_z": 1.0001000150025003
+            }
+          ]
+        },
+        {
+          "parameter": 1.25,
+          "n_samples": 5000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.0838,
+              "bstab_se": 0.003918610978395278,
+              "pybasin": 0.0838,
+              "pybasin_se": 0.003918610978395278,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.9162,
+              "bstab_se": 0.003918610978395278,
+              "pybasin": 0.9162,
+              "pybasin_se": 0.003918610978395278,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 1.3250000000000002,
+          "n_samples": 5000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.1378,
+              "bstab_se": 0.00487465198757819,
+              "pybasin": 0.1378,
+              "pybasin_se": 0.00487465198757819,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.8622,
+              "bstab_se": 0.004874651987578191,
+              "pybasin": 0.8622,
+              "pybasin_se": 0.004874651987578191,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 1.4,
+          "n_samples": 5000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.211,
+              "bstab_se": 0.005770251294354519,
+              "pybasin": 0.211,
+              "pybasin_se": 0.005770251294354519,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.789,
+              "bstab_se": 0.005770251294354519,
+              "pybasin": 0.789,
+              "pybasin_se": 0.005770251294354519,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 1.475,
+          "n_samples": 5000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.2824,
+              "bstab_se": 0.0063663213867978736,
+              "pybasin": 0.2824,
+              "pybasin_se": 0.0063663213867978736,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.7176,
+              "bstab_se": 0.0063663213867978736,
+              "pybasin": 0.7176,
+              "pybasin_se": 0.0063663213867978736,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 1.55,
+          "n_samples": 5000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.3636,
+              "bstab_se": 0.006802867630639303,
+              "pybasin": 0.3636,
+              "pybasin_se": 0.006802867630639303,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.6364,
+              "bstab_se": 0.006802867630639303,
+              "pybasin": 0.6364,
+              "pybasin_se": 0.006802867630639303,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 1.625,
+          "n_samples": 5000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.4336,
+              "bstab_se": 0.007008438342455472,
+              "pybasin": 0.4336,
+              "pybasin_se": 0.007008438342455472,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.5664,
+              "bstab_se": 0.007008438342455472,
+              "pybasin": 0.5664,
+              "pybasin_se": 0.007008438342455472,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 1.7000000000000002,
+          "n_samples": 5000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.4912,
+              "bstab_se": 0.007069972560059904,
+              "pybasin": 0.4912,
+              "pybasin_se": 0.007069972560059904,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.5088,
+              "bstab_se": 0.007069972560059904,
+              "pybasin": 0.5088,
+              "pybasin_se": 0.007069972560059904,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 1.7750000000000001,
+          "n_samples": 5000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.5552,
+              "bstab_se": 0.007027844050631744,
+              "pybasin": 0.5552,
+              "pybasin_se": 0.007027844050631744,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.4448,
+              "bstab_se": 0.007027844050631744,
+              "pybasin": 0.4448,
+              "pybasin_se": 0.007027844050631744,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 1.85,
+          "n_samples": 5000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": true,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 1.0,
+              "bstab_se": 0.0,
+              "pybasin": 1.0,
+              "pybasin_se": 0.0,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 1.925,
+          "n_samples": 5000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": true,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 1.0,
+              "bstab_se": 0.0,
+              "pybasin": 1.0,
+              "pybasin_se": 0.0,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 2.0,
+          "n_samples": 5000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": true,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 1.0,
+              "bstab_se": 0.0,
+              "pybasin": 1.0,
+              "pybasin_se": 0.0,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 2.075,
+          "n_samples": 5000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": true,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 1.0,
+              "bstab_se": 0.0,
+              "pybasin": 1.0,
+              "pybasin_se": 0.0,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 2.1500000000000004,
+          "n_samples": 5000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": true,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 1.0,
+              "bstab_se": 0.0,
+              "pybasin": 1.0,
+              "pybasin_se": 0.0,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 2.225,
+          "n_samples": 5000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": true,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 1.0,
+              "bstab_se": 0.0,
+              "pybasin": 1.0,
+              "pybasin_se": 0.0,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        }
+      ],
+      "passed": false,
+      "informational": null,
+      "runtime_seconds": 575.7758974179997,
+      "environment": {
+        "pybasin_source_commit": "b7ba2b5a101bbbdec022ec27ff25df5767ddd1e5",
+        "pybasin_source_modified": false,
+        "date": "2026-12-21T17:33:25+00:00",
+        "device": "cpu",
+        "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+        "python": "3.12.13",
+        "jax": "0.11.0",
+        "torch": "2.13.0+cu130",
+        "numpy": "2.4.6",
+        "scipy": "1.18.0"
+      }
+    },
+    "lorenz": {
+      "title": "Lorenz system",
+      "reference_path": "bSTAB-M/case_lorenz/main_lorenz_results/results.mat",
+      "sweep": null,
+      "bstab_settings": {
+        "ode_params": [
+          0.12,
+          0.0,
+          -0.6
+        ],
+        "n_samples": 20000.0,
+        "sampling_min": [
+          -10.0,
+          -20.0,
+          0.0
+        ],
+        "sampling_max": [
+          10.0,
+          20.0,
+          0.0
+        ],
+        "sampling_pdf": "uniform",
+        "time_span": [
+          0.0,
+          1000.0
+        ],
+        "steady_state_start": 900.0,
+        "sampling_frequency": 25.0,
+        "time_stepper": "ode45",
+        "rtol": 1e-08,
+        "atol": 1e-06,
+        "classification_mode": "supervised",
+        "classification_method": "kNN"
+      },
+      "pybasin_settings": {
+        "solver": "JaxSolver(Dopri5)",
+        "time_span": [
+          0,
+          1000
+        ],
+        "saved_window": [
+          900.0,
+          1000.0
+        ],
+        "saved_steps": 4000,
+        "rtol": 1e-08,
+        "atol": 1e-06,
+        "initial_condition_dtype": "float32"
+      },
+      "points": [
+        {
+          "parameter": null,
+          "n_samples": 20000,
+          "matthews_corrcoef": 0.998696151951625,
+          "macro_f1": 0.9991649840358936,
+          "mismatch_count": 8,
+          "mismatch_rate": 0.0004,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.0894,
+              "bstab_se": 0.002017518773146857,
+              "pybasin": 0.0894,
+              "pybasin_se": 0.002017518773146857,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.08745,
+              "bstab_se": 0.0019975296931460116,
+              "pybasin": 0.08745,
+              "pybasin_se": 0.0019975296931460116,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.82315,
+              "bstab_se": 0.002697907314012103,
+              "pybasin": 0.82315,
+              "pybasin_se": 0.002697907314012103,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        }
+      ],
+      "passed": true,
+      "informational": null,
+      "runtime_seconds": 33.623523618000036,
+      "environment": {
+        "pybasin_source_commit": "b7ba2b5a101bbbdec022ec27ff25df5767ddd1e5",
+        "pybasin_source_modified": false,
+        "date": "2026-12-21T17:34:03+00:00",
+        "device": "cpu",
+        "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+        "python": "3.12.13",
+        "jax": "0.11.0",
+        "torch": "2.13.0+cu130",
+        "numpy": "2.4.6",
+        "scipy": "1.18.0"
+      }
+    },
+    "lorenz_sigma_sweep": {
+      "title": "Lorenz system, sigma sweep",
+      "reference_path": "bSTAB-M/case_lorenz/main_lorenz_sigmaStudy_results/results.mat",
+      "sweep": {
+        "kind": "ode_parameter",
+        "name": "sigma"
+      },
+      "bstab_settings": {
+        "ode_params": [
+          0.12,
+          0.0,
+          -0.6
+        ],
+        "n_samples": 20000.0,
+        "sampling_min": [
+          -10.0,
+          -20.0,
+          0.0
+        ],
+        "sampling_max": [
+          10.0,
+          20.0,
+          0.0
+        ],
+        "sampling_pdf": "uniform",
+        "time_span": [
+          0.0,
+          1000.0
+        ],
+        "steady_state_start": 900.0,
+        "sampling_frequency": 25.0,
+        "time_stepper": "ode45",
+        "rtol": 1e-08,
+        "atol": 1e-06,
+        "classification_mode": "supervised",
+        "classification_method": "kNN",
+        "study_mode": "model_parameter",
+        "study_parameter": 1.0,
+        "study_parameter_name": "$\\sigma$"
+      },
+      "pybasin_settings": {
+        "solver": "JaxSolver(Dopri5)",
+        "time_span": [
+          0,
+          1000
+        ],
+        "saved_window": [
+          900.0,
+          1000.0
+        ],
+        "saved_steps": 4000,
+        "rtol": 1e-08,
+        "atol": 1e-06,
+        "initial_condition_dtype": "float32"
+      },
+      "points": [
+        {
+          "parameter": 0.12,
+          "n_samples": 20000,
+          "matthews_corrcoef": 0.9983180440587912,
+          "macro_f1": 0.9989271060680261,
+          "mismatch_count": 10,
+          "mismatch_rate": 0.0005,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.0843,
+              "bstab_se": 0.0019646056856275256,
+              "pybasin": 0.0843,
+              "pybasin_se": 0.0019646056856275256,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.0859,
+              "bstab_se": 0.0019814286512514147,
+              "pybasin": 0.0862,
+              "pybasin_se": 0.0019845599008344395,
+              "difference": 0.0002999999999999947,
+              "paired_z": 2.1215590323777866
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8298,
+              "bstab_se": 0.002657366741720081,
+              "pybasin": 0.8295,
+              "pybasin_se": 0.002659226861326427,
+              "difference": -0.00029999999999996696,
+              "paired_z": 1.8975373821511394
+            }
+          ]
+        },
+        {
+          "parameter": 0.1225,
+          "n_samples": 20000,
+          "matthews_corrcoef": 0.9998568298334611,
+          "macro_f1": 0.9999098848540816,
+          "mismatch_count": 1,
+          "mismatch_rate": 5e-05,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.10195,
+              "bstab_se": 0.002139581705614441,
+              "pybasin": 0.10195,
+              "pybasin_se": 0.002139581705614441,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.1047,
+              "bstab_se": 0.002164923901664906,
+              "pybasin": 0.10465,
+              "pybasin_se": 0.0021644673420959716,
+              "difference": -4.999999999999449e-05,
+              "paired_z": 1.000025000937539
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.79335,
+              "bstab_se": 0.0028630907905618365,
+              "pybasin": 0.7934,
+              "pybasin_se": 0.0028628346092640423,
+              "difference": 4.999999999999449e-05,
+              "paired_z": 1.000025000937539
+            }
+          ]
+        },
+        {
+          "parameter": 0.125,
+          "n_samples": 20000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.1122,
+              "bstab_se": 0.0022317163798296594,
+              "pybasin": 0.1122,
+              "pybasin_se": 0.0022317163798296594,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.11385,
+              "bstab_se": 0.002245976151921476,
+              "pybasin": 0.11385,
+              "pybasin_se": 0.002245976151921476,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.77395,
+              "bstab_se": 0.002957629096928822,
+              "pybasin": 0.77395,
+              "pybasin_se": 0.002957629096928822,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.1275,
+          "n_samples": 20000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.11405,
+              "bstab_se": 0.0022476943464359205,
+              "pybasin": 0.11405,
+              "pybasin_se": 0.0022476943464359205,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.11625,
+              "bstab_se": 0.0022664502807253463,
+              "pybasin": 0.11625,
+              "pybasin_se": 0.0022664502807253463,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.7697,
+              "bstab_se": 0.0029770951445998494,
+              "pybasin": 0.7697,
+              "pybasin_se": 0.0029770951445998494,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.13,
+          "n_samples": 20000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.1148,
+              "bstab_se": 0.0022541180093331404,
+              "pybasin": 0.1148,
+              "pybasin_se": 0.0022541180093331404,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.11375,
+              "bstab_se": 0.0022451162275036007,
+              "pybasin": 0.11375,
+              "pybasin_se": 0.0022451162275036007,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.77145,
+              "bstab_se": 0.002969132007001373,
+              "pybasin": 0.77145,
+              "pybasin_se": 0.002969132007001373,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.1325,
+          "n_samples": 20000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.10795,
+              "bstab_se": 0.0021942743390469662,
+              "pybasin": 0.10795,
+              "pybasin_se": 0.0021942743390469662,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.11265,
+              "bstab_se": 0.0022356204675659953,
+              "pybasin": 0.11265,
+              "pybasin_se": 0.0022356204675659953,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.7794,
+              "bstab_se": 0.002932026943941682,
+              "pybasin": 0.7794,
+              "pybasin_se": 0.002932026943941682,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.135,
+          "n_samples": 20000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.1105,
+              "bstab_se": 0.002216864339557114,
+              "pybasin": 0.1105,
+              "pybasin_se": 0.002216864339557114,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.1106,
+              "bstab_se": 0.0022177425459236695,
+              "pybasin": 0.1106,
+              "pybasin_se": 0.0022177425459236695,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.7789,
+              "bstab_se": 0.002934406157981543,
+              "pybasin": 0.7789,
+              "pybasin_se": 0.002934406157981543,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.1375,
+          "n_samples": 20000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.11175,
+              "bstab_se": 0.002227800905601755,
+              "pybasin": 0.11175,
+              "pybasin_se": 0.002227800905601755,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.1126,
+              "bstab_se": 0.0022351872404789714,
+              "pybasin": 0.1126,
+              "pybasin_se": 0.0022351872404789714,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.77565,
+              "bstab_se": 0.0029497209825676734,
+              "pybasin": 0.77565,
+              "pybasin_se": 0.0029497209825676734,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.13999999999999999,
+          "n_samples": 20000,
+          "matthews_corrcoef": 0.9998651570198088,
+          "macro_f1": 0.9999137128876208,
+          "mismatch_count": 1,
+          "mismatch_rate": 5e-05,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.11225,
+              "bstab_se": 0.00223215072855755,
+              "pybasin": 0.11225,
+              "pybasin_se": 0.00223215072855755,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.11025,
+              "bstab_se": 0.0022146663123369173,
+              "pybasin": 0.1103,
+              "pybasin_se": 0.0022151062051287743,
+              "difference": 4.999999999999449e-05,
+              "paired_z": 1.000025000937539
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.7775,
+              "bstab_se": 0.00294103510689689,
+              "pybasin": 0.77745,
+              "pybasin_se": 0.0029412709625262342,
+              "difference": -4.999999999999449e-05,
+              "paired_z": 1.000025000937539
+            }
+          ]
+        },
+        {
+          "parameter": 0.1425,
+          "n_samples": 20000,
+          "matthews_corrcoef": 0.9998644734693778,
+          "macro_f1": 0.9999148461878798,
+          "mismatch_count": 1,
+          "mismatch_rate": 5e-05,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.1119,
+              "bstab_se": 0.00222910733254368,
+              "pybasin": 0.11195,
+              "pybasin_se": 0.0022295425259456253,
+              "difference": 4.999999999999449e-05,
+              "paired_z": 1.000025000937539
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.1092,
+              "bstab_se": 0.0022053952026791024,
+              "pybasin": 0.1092,
+              "pybasin_se": 0.0022053952026791024,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.7789,
+              "bstab_se": 0.002934406157981543,
+              "pybasin": 0.77885,
+              "pybasin_se": 0.0029346437390252327,
+              "difference": -4.999999999999449e-05,
+              "paired_z": 1.000025000937539
+            }
+          ]
+        },
+        {
+          "parameter": 0.145,
+          "n_samples": 20000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.1143,
+              "bstab_se": 0.0022498389942393654,
+              "pybasin": 0.1143,
+              "pybasin_se": 0.0022498389942393654,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.1093,
+              "bstab_se": 0.0022062809204632127,
+              "pybasin": 0.1093,
+              "pybasin_se": 0.0022062809204632127,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.7764,
+              "bstab_se": 0.0029462097684991814,
+              "pybasin": 0.7764,
+              "pybasin_se": 0.0029462097684991814,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.1475,
+          "n_samples": 20000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.11345,
+              "bstab_se": 0.0022425331379937285,
+              "pybasin": 0.11345,
+              "pybasin_se": 0.0022425331379937285,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.1122,
+              "bstab_se": 0.0022317163798296594,
+              "pybasin": 0.1122,
+              "pybasin_se": 0.0022317163798296594,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.77435,
+              "bstab_se": 0.0029557746658025203,
+              "pybasin": 0.77435,
+              "pybasin_se": 0.0029557746658025203,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.15,
+          "n_samples": 20000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.11385,
+              "bstab_se": 0.002245976151921476,
+              "pybasin": 0.11385,
+              "pybasin_se": 0.002245976151921476,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.10815,
+              "bstab_se": 0.002196059852326434,
+              "pybasin": 0.10815,
+              "pybasin_se": 0.002196059852326434,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.778,
+              "bstab_se": 0.0029386731699867544,
+              "pybasin": 0.778,
+              "pybasin_se": 0.0029386731699867544,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.1525,
+          "n_samples": 20000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.1155,
+              "bstab_se": 0.002260085728462529,
+              "pybasin": 0.1155,
+              "pybasin_se": 0.002260085728462529,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.11165,
+              "bstab_se": 0.002226929247865769,
+              "pybasin": 0.11165,
+              "pybasin_se": 0.002226929247865769,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.77285,
+              "bstab_se": 0.002962708874493071,
+              "pybasin": 0.77285,
+              "pybasin_se": 0.002962708874493071,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.155,
+          "n_samples": 20000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.1112,
+              "bstab_se": 0.002222999775078711,
+              "pybasin": 0.1112,
+              "pybasin_se": 0.002222999775078711,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.11635,
+              "bstab_se": 0.002267296600579642,
+              "pybasin": 0.11635,
+              "pybasin_se": 0.002267296600579642,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.77245,
+              "bstab_se": 0.0029645488484759367,
+              "pybasin": 0.77245,
+              "pybasin_se": 0.0029645488484759367,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.1575,
+          "n_samples": 20000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.1116,
+              "bstab_se": 0.0022264932068164953,
+              "pybasin": 0.1116,
+              "pybasin_se": 0.0022264932068164953,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.1092,
+              "bstab_se": 0.0022053952026791024,
+              "pybasin": 0.1092,
+              "pybasin_se": 0.0022053952026791024,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.7792,
+              "bstab_se": 0.0029329793725834485,
+              "pybasin": 0.7792,
+              "pybasin_se": 0.0029329793725834485,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.16,
+          "n_samples": 20000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.11415,
+              "bstab_se": 0.002248552617796613,
+              "pybasin": 0.11415,
+              "pybasin_se": 0.002248552617796613,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.1114,
+              "bstab_se": 0.002224747626136502,
+              "pybasin": 0.1114,
+              "pybasin_se": 0.002224747626136502,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.77445,
+              "bstab_se": 0.00295531045323499,
+              "pybasin": 0.77445,
+              "pybasin_se": 0.00295531045323499,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.16249999999999998,
+          "n_samples": 20000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.1131,
+              "bstab_se": 0.0022395132283601275,
+              "pybasin": 0.1131,
+              "pybasin_se": 0.0022395132283601275,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.11565,
+              "bstab_se": 0.0022613610669240773,
+              "pybasin": 0.11565,
+              "pybasin_se": 0.0022613610669240773,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.77125,
+              "bstab_se": 0.0029700457698493467,
+              "pybasin": 0.77125,
+              "pybasin_se": 0.0029700457698493467,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.16499999999999998,
+          "n_samples": 20000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.11135,
+              "bstab_se": 0.0022243108764289222,
+              "pybasin": 0.11135,
+              "pybasin_se": 0.0022243108764289222,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.1121,
+              "bstab_se": 0.002230847260571642,
+              "pybasin": 0.1121,
+              "pybasin_se": 0.002230847260571642,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.77655,
+              "bstab_se": 0.002945505877604049,
+              "pybasin": 0.77655,
+              "pybasin_se": 0.002945505877604049,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.16749999999999998,
+          "n_samples": 20000,
+          "matthews_corrcoef": 0.9998693987345904,
+          "macro_f1": 0.9999193458674552,
+          "mismatch_count": 1,
+          "mismatch_rate": 5e-05,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.1123,
+              "bstab_se": 0.002232584936794119,
+              "pybasin": 0.1123,
+              "pybasin_se": 0.002232584936794119,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.1194,
+              "bstab_se": 0.0022928545527355197,
+              "pybasin": 0.11935,
+              "pybasin_se": 0.0022924395030185637,
+              "difference": -5.000000000000837e-05,
+              "paired_z": 1.000025000937539
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.7683,
+              "bstab_se": 0.0029834133974358966,
+              "pybasin": 0.76835,
+              "pybasin_se": 0.0029831885416446613,
+              "difference": 4.999999999999449e-05,
+              "paired_z": 1.000025000937539
+            }
+          ]
+        },
+        {
+          "parameter": 0.16999999999999998,
+          "n_samples": 20000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.1136,
+              "bstab_se": 0.002243825305142983,
+              "pybasin": 0.1136,
+              "pybasin_se": 0.002243825305142983,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.11815,
+              "bstab_se": 0.0022824392379645073,
+              "pybasin": 0.11815,
+              "pybasin_se": 0.0022824392379645073,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.76825,
+              "bstab_se": 0.002983638194386176,
+              "pybasin": 0.76825,
+              "pybasin_se": 0.002983638194386176,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.1725,
+          "n_samples": 20000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.12005,
+              "bstab_se": 0.002298238428666617,
+              "pybasin": 0.12005,
+              "pybasin_se": 0.002298238428666617,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.1171,
+              "bstab_se": 0.0022736269482920893,
+              "pybasin": 0.1171,
+              "pybasin_se": 0.0022736269482920893,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.76285,
+              "bstab_se": 0.003007572754730964,
+              "pybasin": 0.76285,
+              "pybasin_se": 0.003007572754730964,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.175,
+          "n_samples": 20000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.11795,
+              "bstab_se": 0.00228076519506064,
+              "pybasin": 0.11795,
+              "pybasin_se": 0.00228076519506064,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.1118,
+              "bstab_se": 0.0022282365224544722,
+              "pybasin": 0.1118,
+              "pybasin_se": 0.0022282365224544722,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.77025,
+              "bstab_se": 0.0029746002882740396,
+              "pybasin": 0.77025,
+              "pybasin_se": 0.0029746002882740396,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.1775,
+          "n_samples": 20000,
+          "matthews_corrcoef": 0.9998705722080556,
+          "macro_f1": 0.9999174163498571,
+          "mismatch_count": 1,
+          "mismatch_rate": 5e-05,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.1162,
+              "bstab_se": 0.002266026919522361,
+              "pybasin": 0.11625,
+              "pybasin_se": 0.0022664502807253463,
+              "difference": 5.000000000000837e-05,
+              "paired_z": 1.000025000937539
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.1181,
+              "bstab_se": 0.002282020924531587,
+              "pybasin": 0.1181,
+              "pybasin_se": 0.002282020924531587,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.7657,
+              "bstab_se": 0.0029950251251032933,
+              "pybasin": 0.76565,
+              "pybasin_se": 0.0029952468804757978,
+              "difference": -4.999999999999449e-05,
+              "paired_z": 1.000025000937539
+            }
+          ]
+        },
+        {
+          "parameter": 0.18,
+          "n_samples": 20000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.1172,
+              "bstab_se": 0.0022744687291761123,
+              "pybasin": 0.1172,
+              "pybasin_se": 0.0022744687291761123,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.12195,
+              "bstab_se": 0.002313851740064605,
+              "pybasin": 0.12195,
+              "pybasin_se": 0.002313851740064605,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.76085,
+              "bstab_se": 0.0030162665457482366,
+              "pybasin": 0.76085,
+              "pybasin_se": 0.0030162665457482366,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        }
+      ],
+      "passed": true,
+      "informational": null,
+      "runtime_seconds": 898.3568048349989,
+      "environment": {
+        "pybasin_source_commit": "b7ba2b5a101bbbdec022ec27ff25df5767ddd1e5",
+        "pybasin_source_modified": false,
+        "date": "2026-12-21T17:49:12+00:00",
+        "device": "cpu",
+        "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+        "python": "3.12.13",
+        "jax": "0.11.0",
+        "torch": "2.13.0+cu130",
+        "numpy": "2.4.6",
+        "scipy": "1.18.0"
+      }
+    },
+    "lorenz_rtol_sweep": {
+      "title": "Lorenz system, relative tolerance sweep",
+      "reference_path": "bSTAB-M/case_lorenz/main_lorenz_hyperpTol_results/results.mat",
+      "sweep": {
+        "kind": "solver_rtol",
+        "name": "rtol"
+      },
+      "bstab_settings": {
+        "ode_params": [
+          0.12,
+          0.0,
+          -0.6
+        ],
+        "n_samples": 20000.0,
+        "sampling_min": [
+          -10.0,
+          -20.0,
+          0.0
+        ],
+        "sampling_max": [
+          10.0,
+          20.0,
+          0.0
+        ],
+        "sampling_pdf": "uniform",
+        "time_span": [
+          0.0,
+          1000.0
+        ],
+        "steady_state_start": 900.0,
+        "sampling_frequency": 25.0,
+        "time_stepper": "ode45",
+        "rtol": 1e-08,
+        "atol": 1e-06,
+        "classification_mode": "supervised",
+        "classification_method": "kNN",
+        "study_mode": "hyper_parameter",
+        "study_parameter": "ti.options.RelTol",
+        "study_parameter_name": "$RelTol$"
+      },
+      "pybasin_settings": {
+        "solver": "JaxSolver(Dopri5)",
+        "time_span": [
+          0,
+          1000
+        ],
+        "saved_window": [
+          900.0,
+          1000.0
+        ],
+        "saved_steps": 4000,
+        "rtol": 1e-08,
+        "atol": 1e-06,
+        "initial_condition_dtype": "float32"
+      },
+      "points": [
+        {
+          "parameter": 0.001,
+          "n_samples": 20000,
+          "matthews_corrcoef": 0.4417123402725814,
+          "macro_f1": 0.5595350255449277,
+          "mismatch_count": 2733,
+          "mismatch_rate": 0.13665,
+          "single_attractor": false,
+          "passed": false,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.0895,
+              "bstab_se": 0.0020185359793672246,
+              "pybasin": 0.0232,
+              "pybasin_se": 0.0010644660633387989,
+              "difference": -0.0663,
+              "paired_z": 36.803723358824726
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.08585,
+              "bstab_se": 0.001980906074249862,
+              "pybasin": 0.0211,
+              "pybasin_se": 0.0010162379150572961,
+              "difference": -0.06475,
+              "paired_z": 36.43699223771574
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.82465,
+              "bstab_se": 0.002688888036902987,
+              "pybasin": 0.9557,
+              "pybasin_se": 0.0014549486245225296,
+              "difference": 0.13105,
+              "paired_z": 53.61815579887692
+            }
+          ]
+        },
+        {
+          "parameter": 0.0001,
+          "n_samples": 20000,
+          "matthews_corrcoef": 0.9774422151981994,
+          "macro_f1": 0.9855328583719235,
+          "mismatch_count": 136,
+          "mismatch_rate": 0.0068,
+          "single_attractor": false,
+          "passed": false,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.08745,
+              "bstab_se": 0.0019975296931460116,
+              "pybasin": 0.08705,
+              "pybasin_se": 0.0019933928049935368,
+              "difference": -0.0003999999999999976,
+              "paired_z": 1.0160272363975695
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.08615,
+              "bstab_se": 0.0019840385265916588,
+              "pybasin": 0.08575,
+              "pybasin_se": 0.001979860317042594,
+              "difference": -0.0003999999999999976,
+              "paired_z": 0.9300012183023939
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8264,
+              "bstab_se": 0.0026782740711137087,
+              "pybasin": 0.8272,
+              "pybasin_se": 0.0026733888606037095,
+              "difference": 0.0008000000000000229,
+              "paired_z": 1.3720532498711293
+            }
+          ]
+        },
+        {
+          "parameter": 1e-05,
+          "n_samples": 20000,
+          "matthews_corrcoef": 0.9948350253518237,
+          "macro_f1": 0.9966852006565357,
+          "mismatch_count": 31,
+          "mismatch_rate": 0.00155,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.08705,
+              "bstab_se": 0.0019933928049935368,
+              "pybasin": 0.08715,
+              "pybasin_se": 0.001994428207532174,
+              "difference": 0.00010000000000000286,
+              "paired_z": 0.5345263018834981
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.085,
+              "bstab_se": 0.001971991379291502,
+              "pybasin": 0.08535,
+              "pybasin_se": 0.0019756692220612234,
+              "difference": 0.0003499999999999892,
+              "paired_z": 1.697871726301827
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.82795,
+              "bstab_se": 0.0026687899645719596,
+              "pybasin": 0.8275,
+              "pybasin_se": 0.00267155151550555,
+              "difference": -0.00044999999999995044,
+              "paired_z": 1.6165533191247037
+            }
+          ]
+        },
+        {
+          "parameter": 1e-06,
+          "n_samples": 20000,
+          "matthews_corrcoef": 0.9975453753486558,
+          "macro_f1": 0.998433831518994,
+          "mismatch_count": 15,
+          "mismatch_rate": 0.00075,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.08715,
+              "bstab_se": 0.001994428207532174,
+              "pybasin": 0.08715,
+              "pybasin_se": 0.001994428207532174,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.0887,
+              "bstab_se": 0.0020103769547027742,
+              "pybasin": 0.08895,
+              "pybasin_se": 0.002012931910174808,
+              "difference": 0.0002500000000000002,
+              "paired_z": 1.507642386821773
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.82415,
+              "bstab_se": 0.002691902463871973,
+              "pybasin": 0.8239,
+              "pybasin_se": 0.0026934066718562943,
+              "difference": -0.0002500000000000835,
+              "paired_z": 1.291048243533368
+            }
+          ]
+        },
+        {
+          "parameter": 1e-07,
+          "n_samples": 20000,
+          "matthews_corrcoef": 0.9975260026868558,
+          "macro_f1": 0.998422667403854,
+          "mismatch_count": 15,
+          "mismatch_rate": 0.00075,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.0862,
+              "bstab_se": 0.0019845599008344395,
+              "pybasin": 0.0861,
+              "pybasin_se": 0.0019835169522845024,
+              "difference": -0.00010000000000000286,
+              "paired_z": 1.000025000937539
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.08825,
+              "bstab_se": 0.0020057659073281706,
+              "pybasin": 0.0882,
+              "pybasin_se": 0.002005252602541635,
+              "difference": -4.999999999999449e-05,
+              "paired_z": 0.3015120298331556
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.82555,
+              "bstab_se": 0.002683441796462148,
+              "pybasin": 0.8257,
+              "pybasin_se": 0.002682531546878806,
+              "difference": 0.00014999999999998348,
+              "paired_z": 0.7746082884529549
+            }
+          ]
+        },
+        {
+          "parameter": 1e-08,
+          "n_samples": 20000,
+          "matthews_corrcoef": 0.9991759655911854,
+          "macro_f1": 0.9994722672234732,
+          "mismatch_count": 5,
+          "mismatch_rate": 0.00025,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.0874,
+              "bstab_se": 0.001997013269860769,
+              "pybasin": 0.08755,
+              "pybasin_se": 0.0019985619517543106,
+              "difference": 0.00014999999999999736,
+              "paired_z": 1.7321807259954507
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.0871,
+              "bstab_se": 0.001993910604816575,
+              "pybasin": 0.087,
+              "pybasin_se": 0.001992874807909418,
+              "difference": -0.00010000000000000286,
+              "paired_z": 1.4142842783549565
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8255,
+              "bstab_se": 0.0026837450512297175,
+              "pybasin": 0.82545,
+              "pybasin_se": 0.002684048225162879,
+              "difference": -4.999999999999449e-05,
+              "paired_z": 0.4472158315847061
+            }
+          ]
+        }
+      ],
+      "passed": false,
+      "informational": "Reproduces the integration-tolerance study of Stender and Hoffmann (2022), which shows how attractor detection degrades as the tolerance is loosened; disagreement at loose tolerances is expected.",
+      "runtime_seconds": 137.2312969529994,
+      "environment": {
+        "pybasin_source_commit": "b7ba2b5a101bbbdec022ec27ff25df5767ddd1e5",
+        "pybasin_source_modified": false,
+        "date": "2026-12-21T17:51:38+00:00",
+        "device": "cpu",
+        "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+        "python": "3.12.13",
+        "jax": "0.11.0",
+        "torch": "2.13.0+cu130",
+        "numpy": "2.4.6",
+        "scipy": "1.18.0"
+      }
+    },
+    "lorenz_n_sweep": {
+      "title": "Lorenz system, sample count sweep",
+      "reference_path": "bSTAB-M/case_lorenz/main_lorenz_hyperpN_results/results.mat",
+      "sweep": {
+        "kind": "sample_count",
+        "name": "N"
+      },
+      "bstab_settings": {
+        "ode_params": [
+          0.12,
+          0.0,
+          -0.6
+        ],
+        "n_samples": 20000.0,
+        "sampling_min": [
+          -10.0,
+          -20.0,
+          0.0
+        ],
+        "sampling_max": [
+          10.0,
+          20.0,
+          0.0
+        ],
+        "sampling_pdf": "uniform",
+        "time_span": [
+          0.0,
+          1000.0
+        ],
+        "steady_state_start": 900.0,
+        "sampling_frequency": 25.0,
+        "time_stepper": "ode45",
+        "rtol": 1e-08,
+        "atol": 1e-06,
+        "classification_mode": "supervised",
+        "classification_method": "kNN",
+        "study_mode": "hyper_parameter",
+        "study_parameter": "roi.N",
+        "study_parameter_name": "$N$"
+      },
+      "pybasin_settings": {
+        "solver": "JaxSolver(Dopri5)",
+        "time_span": [
+          0,
+          1000
+        ],
+        "saved_window": [
+          900.0,
+          1000.0
+        ],
+        "saved_steps": 4000,
+        "rtol": 1e-08,
+        "atol": 1e-06,
+        "initial_condition_dtype": "float32"
+      },
+      "points": [
+        {
+          "parameter": 200.0,
+          "n_samples": 200,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.1,
+              "bstab_se": 0.021213203435596427,
+              "pybasin": 0.1,
+              "pybasin_se": 0.021213203435596427,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.075,
+              "bstab_se": 0.018624580532189176,
+              "pybasin": 0.075,
+              "pybasin_se": 0.018624580532189176,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.825,
+              "bstab_se": 0.02686773157525585,
+              "pybasin": 0.825,
+              "pybasin_se": 0.02686773157525585,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 219.70822839751168,
+          "n_samples": 220,
+          "matthews_corrcoef": 0.9844017677660369,
+          "macro_f1": 0.9922890136981223,
+          "mismatch_count": 1,
+          "mismatch_rate": 0.004545454545454545,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.10909090909090909,
+              "bstab_se": 0.021018399152412336,
+              "pybasin": 0.11363636363636363,
+              "pybasin_se": 0.021397019811165267,
+              "difference": 0.004545454545454547,
+              "paired_z": 1.0022805046720515
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.05454545454545454,
+              "bstab_se": 0.01531046106037608,
+              "pybasin": 0.05454545454545454,
+              "pybasin_se": 0.01531046106037608,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8363636363636363,
+              "bstab_se": 0.024941705137109343,
+              "pybasin": 0.8318181818181818,
+              "pybasin_se": 0.02521694003270565,
+              "difference": -0.004545454545454519,
+              "paired_z": 1.0022805046720515
+            }
+          ]
+        },
+        {
+          "parameter": 241.35852812786578,
+          "n_samples": 242,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.05371900826446281,
+              "bstab_se": 0.014493269514545775,
+              "pybasin": 0.05371900826446281,
+              "pybasin_se": 0.014493269514545775,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.07851239669421488,
+              "bstab_se": 0.017290445488903166,
+              "pybasin": 0.07851239669421488,
+              "pybasin_se": 0.017290445488903166,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8677685950413223,
+              "bstab_se": 0.021775171669706144,
+              "pybasin": 0.8677685950413223,
+              "pybasin_se": 0.021775171669706144,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 265.1422731180219,
+          "n_samples": 266,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.06390977443609022,
+              "bstab_se": 0.01499690634358514,
+              "pybasin": 0.06390977443609022,
+              "pybasin_se": 0.01499690634358514,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.10526315789473684,
+              "bstab_se": 0.018816768386179246,
+              "pybasin": 0.10526315789473684,
+              "pybasin_se": 0.018816768386179246,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8308270676691729,
+              "bstab_se": 0.022986875243254226,
+              "pybasin": 0.8308270676691729,
+              "pybasin_se": 0.022986875243254226,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 291.2696955002489,
+          "n_samples": 292,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.07876712328767123,
+              "bstab_se": 0.015763976574909692,
+              "pybasin": 0.07876712328767123,
+              "pybasin_se": 0.015763976574909692,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.0821917808219178,
+              "bstab_se": 0.01607306646877704,
+              "pybasin": 0.0821917808219178,
+              "pybasin_se": 0.01607306646877704,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.839041095890411,
+              "bstab_se": 0.02150590356169427,
+              "pybasin": 0.839041095890411,
+              "pybasin_se": 0.02150590356169427,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 319.97174392121144,
+          "n_samples": 320,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.1,
+              "bstab_se": 0.016770509831248424,
+              "pybasin": 0.1,
+              "pybasin_se": 0.016770509831248424,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.096875,
+              "bstab_se": 0.016535022903578785,
+              "pybasin": 0.096875,
+              "pybasin_se": 0.016535022903578785,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.803125,
+              "bstab_se": 0.022228587616442818,
+              "pybasin": 0.803125,
+              "pybasin_se": 0.022228587616442818,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 351.5021249709582,
+          "n_samples": 352,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.09375,
+              "bstab_se": 0.015535967936241022,
+              "pybasin": 0.09375,
+              "pybasin_se": 0.015535967936241022,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.09090909090909091,
+              "bstab_se": 0.015322724146891866,
+              "pybasin": 0.09090909090909091,
+              "pybasin_se": 0.015322724146891866,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8153409090909091,
+              "bstab_se": 0.02068157605746701,
+              "pybasin": 0.8153409090909091,
+              "pybasin_se": 0.02068157605746701,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 386.1395457766499,
+          "n_samples": 387,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.08785529715762273,
+              "bstab_se": 0.014389985744019935,
+              "pybasin": 0.08785529715762273,
+              "pybasin_se": 0.014389985744019935,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.08010335917312661,
+              "bstab_se": 0.013798738943833657,
+              "pybasin": 0.08010335917312661,
+              "pybasin_se": 0.013798738943833657,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8320413436692506,
+              "bstab_se": 0.01900282490181092,
+              "pybasin": 0.8320413436692506,
+              "pybasin_se": 0.01900282490181092,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 424.1901775840381,
+          "n_samples": 425,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.09176470588235294,
+              "bstab_se": 0.014003692339705453,
+              "pybasin": 0.09176470588235294,
+              "pybasin_se": 0.014003692339705453,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.08705882352941176,
+              "bstab_se": 0.013675188763087912,
+              "pybasin": 0.08705882352941176,
+              "pybasin_se": 0.013675188763087912,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8211764705882353,
+              "bstab_se": 0.01858814769371851,
+              "pybasin": 0.8211764705882353,
+              "pybasin_se": 0.01858814769371851,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 465.9903621030744,
+          "n_samples": 466,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.09012875536480687,
+              "bstab_se": 0.01326565500156686,
+              "pybasin": 0.09012875536480687,
+              "pybasin_se": 0.01326565500156686,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.09656652360515021,
+              "bstab_se": 0.013682593663656546,
+              "pybasin": 0.09656652360515021,
+              "pybasin_se": 0.013682593663656546,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8133047210300429,
+              "bstab_se": 0.01805096217878745,
+              "pybasin": 0.8133047210300429,
+              "pybasin_se": 0.01805096217878745,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 511.90958453990714,
+          "n_samples": 512,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.0859375,
+              "bstab_se": 0.012386377826138498,
+              "pybasin": 0.0859375,
+              "pybasin_se": 0.012386377826138498,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.078125,
+              "bstab_se": 0.01186031035301867,
+              "pybasin": 0.078125,
+              "pybasin_se": 0.01186031035301867,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8359375,
+              "bstab_se": 0.016366529064545284,
+              "pybasin": 0.8359375,
+              "pybasin_se": 0.016366529064545284,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 562.3537395948462,
+          "n_samples": 563,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.0763765541740675,
+              "bstab_se": 0.01119369082529516,
+              "pybasin": 0.0763765541740675,
+              "pybasin_se": 0.01119369082529516,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.0763765541740675,
+              "bstab_se": 0.01119369082529516,
+              "pybasin": 0.0763765541740675,
+              "pybasin_se": 0.01119369082529516,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8472468916518651,
+              "bstab_se": 0.015161627515315617,
+              "pybasin": 0.8472468916518651,
+              "pybasin_se": 0.015161627515315617,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 617.7687192954963,
+          "n_samples": 618,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.0970873786407767,
+              "bstab_se": 0.0119099520234021,
+              "pybasin": 0.0970873786407767,
+              "pybasin_se": 0.0119099520234021,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.07605177993527508,
+              "bstab_se": 0.01066311935634637,
+              "pybasin": 0.07605177993527508,
+              "pybasin_se": 0.01066311935634637,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8268608414239482,
+              "bstab_se": 0.015220174311014032,
+              "pybasin": 0.8268608414239482,
+              "pybasin_se": 0.015220174311014032,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 678.6443543790659,
+          "n_samples": 679,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.0780559646539028,
+              "bstab_se": 0.010294859880757734,
+              "pybasin": 0.0780559646539028,
+              "pybasin_se": 0.010294859880757734,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.08100147275405008,
+              "bstab_se": 0.010470537539018778,
+              "pybasin": 0.08100147275405008,
+              "pybasin_se": 0.010470537539018778,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8409425625920471,
+              "bstab_se": 0.014035415389099724,
+              "pybasin": 0.8409425625920471,
+              "pybasin_se": 0.014035415389099724,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 745.5187440629876,
+          "n_samples": 746,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.09785522788203753,
+              "bstab_se": 0.01087829222042528,
+              "pybasin": 0.09785522788203753,
+              "pybasin_se": 0.01087829222042528,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.10455764075067024,
+              "bstab_se": 0.011202818279997381,
+              "pybasin": 0.10455764075067024,
+              "pybasin_se": 0.011202818279997381,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.7975871313672922,
+              "bstab_se": 0.014710882115178668,
+              "pybasin": 0.7975871313672922,
+              "pybasin_se": 0.014710882115178668,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 818.9830124760855,
+          "n_samples": 819,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.0695970695970696,
+              "bstab_se": 0.008891787206859823,
+              "pybasin": 0.0695970695970696,
+              "pybasin_se": 0.008891787206859823,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.08913308913308914,
+              "bstab_se": 0.009956460867666765,
+              "pybasin": 0.08913308913308914,
+              "pybasin_se": 0.009956460867666765,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8412698412698413,
+              "bstab_se": 0.01276895729408208,
+              "pybasin": 0.8412698412698413,
+              "pybasin_se": 0.01276895729408208,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 899.6865337938888,
+          "n_samples": 900,
+          "matthews_corrcoef": 0.9962933490097837,
+          "macro_f1": 0.9975689308773908,
+          "mismatch_count": 1,
+          "mismatch_rate": 0.0011111111111111111,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.08777777777777777,
+              "bstab_se": 0.009432381548343206,
+              "pybasin": 0.08777777777777777,
+              "pybasin_se": 0.009432381548343206,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.08444444444444445,
+              "bstab_se": 0.009268439893106401,
+              "pybasin": 0.08333333333333333,
+              "pybasin_se": 0.00921284663987611,
+              "difference": -0.0011111111111111183,
+              "paired_z": 1.000556018947605
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8277777777777777,
+              "bstab_se": 0.012585782472256444,
+              "pybasin": 0.8288888888888889,
+              "pybasin_se": 0.012553534197606669,
+              "difference": 0.0011111111111111738,
+              "paired_z": 1.000556018947605
+            }
+          ]
+        },
+        {
+          "parameter": 988.3426722647666,
+          "n_samples": 989,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.08897876643073811,
+              "bstab_se": 0.009053349661659,
+              "pybasin": 0.08897876643073811,
+              "pybasin_se": 0.009053349661659,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.0839231547017189,
+              "bstab_se": 0.008816753677295137,
+              "pybasin": 0.0839231547017189,
+              "pybasin_se": 0.008816753677295137,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8270980788675429,
+              "bstab_se": 0.012024866668849277,
+              "pybasin": 0.8270980788675429,
+              "pybasin_se": 0.012024866668849277,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 1085.735087864772,
+          "n_samples": 1086,
+          "matthews_corrcoef": 0.9912124907503819,
+          "macro_f1": 0.9944803683748781,
+          "mismatch_count": 3,
+          "mismatch_rate": 0.0027624309392265192,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.08379373848987108,
+              "bstab_se": 0.008407899243372598,
+              "pybasin": 0.08287292817679558,
+              "pybasin_se": 0.008365775118071865,
+              "difference": -0.0009208103130755041,
+              "paired_z": 1.0004607233600804
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.09760589318600368,
+              "bstab_se": 0.009005777908026496,
+              "pybasin": 0.09944751381215469,
+              "pybasin_se": 0.009081060462526736,
+              "difference": 0.0018416206261510082,
+              "paired_z": 1.4155175862208031
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8186003683241252,
+              "bstab_se": 0.01169335825806695,
+              "pybasin": 0.8176795580110497,
+              "pybasin_se": 0.011716404046339286,
+              "difference": -0.0009208103130754486,
+              "paired_z": 0.5774388946056347
+            }
+          ]
+        },
+        {
+          "parameter": 1192.7246633189286,
+          "n_samples": 1193,
+          "matthews_corrcoef": 0.9944243008435747,
+          "macro_f1": 0.996408779933998,
+          "mismatch_count": 2,
+          "mismatch_rate": 0.0016764459346186086,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.09220452640402348,
+              "bstab_se": 0.008376255293177886,
+              "pybasin": 0.09304274937133278,
+              "pybasin_se": 0.008410357451180486,
+              "difference": 0.0008382229673093017,
+              "paired_z": 1.0004193751494903
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.08046940486169321,
+              "bstab_se": 0.007875502338607572,
+              "pybasin": 0.07963118189438391,
+              "pybasin_se": 0.007837946724455074,
+              "difference": -0.0008382229673093017,
+              "paired_z": 1.0004193751494903
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8273260687342833,
+              "bstab_se": 0.010942877083557605,
+              "pybasin": 0.8273260687342833,
+              "pybasin_se": 0.010942877083557605,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 1310.2571137191019,
+          "n_samples": 1311,
+          "matthews_corrcoef": 0.9975228049689039,
+          "macro_f1": 0.9984737222670567,
+          "mismatch_count": 1,
+          "mismatch_rate": 0.0007627765064836003,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.08466819221967964,
+              "bstab_se": 0.0076886142973769936,
+              "pybasin": 0.08466819221967964,
+              "pybasin_se": 0.0076886142973769936,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.09305873379099924,
+              "bstab_se": 0.0080235544668427,
+              "pybasin": 0.09229595728451563,
+              "pybasin_se": 0.00799396289912161,
+              "difference": -0.0007627765064836117,
+              "paired_z": 1.0003816065775228
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8222730739893211,
+              "bstab_se": 0.010558040009115135,
+              "pybasin": 0.8230358504958047,
+              "pybasin_se": 0.01054024430617749,
+              "difference": 0.0007627765064835978,
+              "paired_z": 1.0003816065775228
+            }
+          ]
+        },
+        {
+          "parameter": 1439.371346002304,
+          "n_samples": 1440,
+          "matthews_corrcoef": 0.9975828487466147,
+          "macro_f1": 0.9983395599833956,
+          "mismatch_count": 1,
+          "mismatch_rate": 0.0006944444444444445,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.0763888888888889,
+              "bstab_se": 0.006999683849170633,
+              "pybasin": 0.07569444444444444,
+              "pybasin_se": 0.0069704134424590225,
+              "difference": -0.0006944444444444559,
+              "paired_z": 1.000347403171849
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.0875,
+              "bstab_se": 0.007446277500275631,
+              "pybasin": 0.0875,
+              "pybasin_se": 0.007446277500275631,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8361111111111111,
+              "bstab_se": 0.009754960311855248,
+              "pybasin": 0.8368055555555556,
+              "pybasin_se": 0.009738312715582087,
+              "difference": 0.000694444444444442,
+              "paired_z": 1.000347403171849
+            }
+          ]
+        },
+        {
+          "parameter": 1581.2086421815402,
+          "n_samples": 1582,
+          "matthews_corrcoef": 0.9958652505509846,
+          "macro_f1": 0.9973447733347207,
+          "mismatch_count": 2,
+          "mismatch_rate": 0.0012642225031605564,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.08533501896333755,
+              "bstab_se": 0.007024112052608554,
+              "pybasin": 0.08596713021491782,
+              "pybasin_se": 0.007047642760623666,
+              "difference": 0.0006321112515802751,
+              "paired_z": 1.0003162055414996
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.0897597977243995,
+              "bstab_se": 0.007186471365931033,
+              "pybasin": 0.09039190897597978,
+              "pybasin_se": 0.007209226940310685,
+              "difference": 0.0006321112515802751,
+              "paired_z": 1.0003162055414996
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8249051833122629,
+              "bstab_se": 0.009555104071434539,
+              "pybasin": 0.8236409608091024,
+              "pybasin_se": 0.009582185868675604,
+              "difference": -0.0012642225031604948,
+              "paired_z": 1.415108351176552
+            }
+          ]
+        },
+        {
+          "parameter": 1737.022747502706,
+          "n_samples": 1738,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.08285385500575373,
+              "bstab_se": 0.006612272550593839,
+              "pybasin": 0.08285385500575373,
+              "pybasin_se": 0.006612272550593839,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.07479861910241657,
+              "bstab_se": 0.006310155188712229,
+              "pybasin": 0.07479861910241657,
+              "pybasin_se": 0.006310155188712229,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8423475258918297,
+              "bstab_se": 0.008741202103875401,
+              "pybasin": 0.8423475258918297,
+              "pybasin_se": 0.008741202103875401,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 1908.1909526999889,
+          "n_samples": 1909,
+          "matthews_corrcoef": 0.9981471090259617,
+          "macro_f1": 0.9988575742406643,
+          "mismatch_count": 1,
+          "mismatch_rate": 0.0005238344683080147,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.08381351492928235,
+              "bstab_se": 0.006342288646231912,
+              "pybasin": 0.08433734939759036,
+              "pybasin_se": 0.006360258390688402,
+              "difference": 0.0005238344683080043,
+              "paired_z": 1.00026202018005
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.07647983237297014,
+              "bstab_se": 0.00608266209939253,
+              "pybasin": 0.07647983237297014,
+              "pybasin_se": 0.00608266209939253,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8397066526977475,
+              "bstab_se": 0.008396892279550204,
+              "pybasin": 0.8391828182294395,
+              "pybasin_se": 0.00840797769719257,
+              "difference": -0.0005238344683079488,
+              "paired_z": 1.00026202018005
+            }
+          ]
+        },
+        {
+          "parameter": 2096.2262683093704,
+          "n_samples": 2097,
+          "matthews_corrcoef": 0.9969798338919391,
+          "macro_f1": 0.9980961214333443,
+          "mismatch_count": 2,
+          "mismatch_rate": 0.0009537434430138292,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.09251311397234144,
+              "bstab_se": 0.006327361001359646,
+              "pybasin": 0.09346685741535526,
+              "pybasin_se": 0.006356549721250369,
+              "difference": 0.000953743443013827,
+              "paired_z": 1.4148884436152185
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.08965188364329996,
+              "bstab_se": 0.006238558374155706,
+              "pybasin": 0.08965188364329996,
+              "pybasin_se": 0.006238558374155706,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8178350023843586,
+              "bstab_se": 0.008428806773435243,
+              "pybasin": 0.8168812589413448,
+              "pybasin_se": 0.008445913864528403,
+              "difference": -0.0009537434430137992,
+              "paired_z": 1.4148884436152185
+            }
+          ]
+        },
+        {
+          "parameter": 2302.7907986528962,
+          "n_samples": 2303,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.08206686930091185,
+              "bstab_se": 0.005719294851004864,
+              "pybasin": 0.08206686930091185,
+              "pybasin_se": 0.005719294851004864,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.09205384281372124,
+              "bstab_se": 0.006024264614853999,
+              "pybasin": 0.09205384281372124,
+              "pybasin_se": 0.006024264614853999,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8258792878853669,
+              "bstab_se": 0.007901991090246073,
+              "pybasin": 0.8258792878853669,
+              "pybasin_se": 0.007901991090246073,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 2529.7104337105916,
+          "n_samples": 2530,
+          "matthews_corrcoef": 0.9986480662442746,
+          "macro_f1": 0.99909787209115,
+          "mismatch_count": 1,
+          "mismatch_rate": 0.0003952569169960474,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.08695652173913043,
+              "bstab_se": 0.005601915435624707,
+              "pybasin": 0.08695652173913043,
+              "pybasin_se": 0.005601915435624707,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.08023715415019762,
+              "bstab_se": 0.005400891203141567,
+              "pybasin": 0.07984189723320158,
+              "pybasin_se": 0.0053887295898616015,
+              "difference": -0.00039525691699604515,
+              "paired_z": 1.0001976870633131
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8328063241106719,
+              "bstab_se": 0.007418595123705256,
+              "pybasin": 0.833201581027668,
+              "pybasin_se": 0.007411579083177261,
+              "difference": 0.00039525691699604515,
+              "paired_z": 1.0001976870633131
+            }
+          ]
+        },
+        {
+          "parameter": 2778.990988746275,
+          "n_samples": 2779,
+          "matthews_corrcoef": 0.9976012533363829,
+          "macro_f1": 0.998405860086037,
+          "mismatch_count": 2,
+          "mismatch_rate": 0.0007196833393306944,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.08312342569269521,
+              "bstab_se": 0.005236883125488616,
+              "pybasin": 0.08240374235336452,
+              "pybasin_se": 0.0052162093253961105,
+              "difference": -0.0007196833393306873,
+              "paired_z": 1.4147227301888265
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.08924073407700611,
+              "bstab_se": 0.005408030008982089,
+              "pybasin": 0.08924073407700611,
+              "pybasin_se": 0.005408030008982089,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8276358402302987,
+              "bstab_se": 0.007164713926981496,
+              "pybasin": 0.8283555235696294,
+              "pybasin_se": 0.007152848539169172,
+              "difference": 0.0007196833393307012,
+              "paired_z": 1.4147227301888265
+            }
+          ]
+        },
+        {
+          "parameter": 3052.8359343504667,
+          "n_samples": 3053,
+          "matthews_corrcoef": 0.9977686134954737,
+          "macro_f1": 0.99860619178801,
+          "mismatch_count": 2,
+          "mismatch_rate": 0.0006550933508024893,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.08679986898132984,
+              "bstab_se": 0.005095409767272364,
+              "pybasin": 0.08614477563052735,
+              "pybasin_se": 0.005077965774872271,
+              "difference": -0.0006550933508024936,
+              "paired_z": 1.4146770110377962
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.08123157549950868,
+              "bstab_se": 0.0049442687225293306,
+              "pybasin": 0.08123157549950868,
+              "pybasin_se": 0.0049442687225293306,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8319685555191615,
+              "bstab_se": 0.006766831065451982,
+              "pybasin": 0.832623648869964,
+              "pybasin_se": 0.0067562858653172015,
+              "difference": 0.0006550933508024936,
+              "paired_z": 1.4146770110377962
+            }
+          ]
+        },
+        {
+          "parameter": 3353.6658736220165,
+          "n_samples": 3354,
+          "matthews_corrcoef": 0.9979703436778882,
+          "macro_f1": 0.9986900923034926,
+          "mismatch_count": 2,
+          "mismatch_rate": 0.0005963029218843172,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.08318425760286226,
+              "bstab_se": 0.004768481194987955,
+              "pybasin": 0.08378056052474657,
+              "pybasin_se": 0.0047839854781478956,
+              "difference": 0.0005963029218843119,
+              "paired_z": 1.414635400879829
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.0843768634466309,
+              "bstab_se": 0.004799417586707573,
+              "pybasin": 0.0843768634466309,
+              "pybasin_se": 0.004799417586707573,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8324388789505068,
+              "bstab_se": 0.0064488351802870205,
+              "pybasin": 0.8318425760286225,
+              "pybasin_se": 0.006457985509737051,
+              "difference": -0.0005963029218842841,
+              "paired_z": 1.414635400879829
+            }
+          ]
+        },
+        {
+          "parameter": 3684.1399386534326,
+          "n_samples": 3685,
+          "matthews_corrcoef": 0.9973066876719575,
+          "macro_f1": 0.9983055700529446,
+          "mismatch_count": 3,
+          "mismatch_rate": 0.0008141112618724559,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.09362279511533243,
+              "bstab_se": 0.004798732514419376,
+              "pybasin": 0.09362279511533243,
+              "pybasin_se": 0.004798732514419376,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.08032564450474898,
+              "bstab_se": 0.004477394914575968,
+              "pybasin": 0.08005427408412483,
+              "pybasin_se": 0.004470484761034318,
+              "difference": -0.0002713704206241535,
+              "paired_z": 1.0001357128322732
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8260515603799186,
+              "bstab_se": 0.006244463055630952,
+              "pybasin": 0.8263229308005428,
+              "pybasin_se": 0.00624061509410027,
+              "difference": 0.00027137042062419514,
+              "paired_z": 0.5773763835922078
+            }
+          ]
+        },
+        {
+          "parameter": 4047.179295450311,
+          "n_samples": 4048,
+          "matthews_corrcoef": 0.9984042851175371,
+          "macro_f1": 0.9989391345799657,
+          "mismatch_count": 2,
+          "mismatch_rate": 0.0004940711462450593,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.08547430830039526,
+              "bstab_se": 0.004394358664624536,
+              "pybasin": 0.08596837944664032,
+              "pybasin_se": 0.004405850213325749,
+              "difference": 0.0004940711462450564,
+              "paired_z": 1.4145630529412312
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.09288537549407115,
+              "bstab_se": 0.004562306970127401,
+              "pybasin": 0.09288537549407115,
+              "pybasin_se": 0.004562306970127401,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8216403162055336,
+              "bstab_se": 0.0060168469632565945,
+              "pybasin": 0.8211462450592886,
+              "pybasin_se": 0.006023362972878467,
+              "difference": -0.0004940711462450009,
+              "paired_z": 1.4145630529412312
+            }
+          ]
+        },
+        {
+          "parameter": 4445.992965052391,
+          "n_samples": 4446,
+          "matthews_corrcoef": 0.9969857407781508,
+          "macro_f1": 0.9980323541983855,
+          "mismatch_count": 4,
+          "mismatch_rate": 0.000899685110211426,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.08232118758434548,
+              "bstab_se": 0.004122080194815421,
+              "pybasin": 0.08254610886189834,
+              "pybasin_se": 0.00412720173315067,
+              "difference": 0.00022492127755285862,
+              "paired_z": 0.5773719134667216
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.08861898335582546,
+              "bstab_se": 0.004262149133623574,
+              "pybasin": 0.08884390463337832,
+              "pybasin_se": 0.004267027893649246,
+              "difference": 0.00022492127755285862,
+              "paired_z": 1.000112479613426
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8290598290598291,
+              "bstab_se": 0.005645862200435457,
+              "pybasin": 0.8286099865047234,
+              "pybasin_se": 0.00565175215904269,
+              "difference": -0.00044984255510571725,
+              "paired_z": 1.000112479613426
+            }
+          ]
+        },
+        {
+          "parameter": 4884.1061890973,
+          "n_samples": 4885,
+          "matthews_corrcoef": 0.9973080218112909,
+          "macro_f1": 0.9982394613218987,
+          "mismatch_count": 4,
+          "mismatch_rate": 0.0008188331627430911,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.09109518935516889,
+              "bstab_se": 0.004116940955542811,
+              "pybasin": 0.09129989764585465,
+              "pybasin_se": 0.004121099969820072,
+              "difference": 0.00020470829068576502,
+              "paired_z": 1.0001023698625808
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.08372569089048107,
+              "bstab_se": 0.0039628701377716,
+              "pybasin": 0.08393039918116683,
+              "pybasin_se": 0.003967268519204517,
+              "difference": 0.00020470829068576502,
+              "paired_z": 0.5773699682622279
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8251791197543501,
+              "bstab_se": 0.005434235839171797,
+              "pybasin": 0.8247697031729785,
+              "pybasin_se": 0.005439245535558891,
+              "difference": -0.0004094165813716133,
+              "paired_z": 1.0001023698625808
+            }
+          ]
+        },
+        {
+          "parameter": 5365.391590559455,
+          "n_samples": 5366,
+          "matthews_corrcoef": 0.9975445865667204,
+          "macro_f1": 0.9984496854885778,
+          "mismatch_count": 4,
+          "mismatch_rate": 0.0007454342154304882,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.08386134923592993,
+              "bstab_se": 0.0037838698630585426,
+              "pybasin": 0.08404770778978755,
+              "pybasin_se": 0.0037876865302956977,
+              "difference": 0.000186358553857624,
+              "paired_z": 1.0000931923025183
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.09019754006708908,
+              "bstab_se": 0.00391061953908216,
+              "pybasin": 0.09075661572866195,
+              "pybasin_se": 0.003921515059696397,
+              "difference": 0.000559075661572872,
+              "paired_z": 1.7325351844063779
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.825941110696981,
+              "bstab_se": 0.005176036276812386,
+              "pybasin": 0.8251956764815505,
+              "pybasin_se": 0.00518476674370956,
+              "difference": -0.000745434215430496,
+              "paired_z": 2.0007458512286123
+            }
+          ]
+        },
+        {
+          "parameter": 5894.1034051036195,
+          "n_samples": 5895,
+          "matthews_corrcoef": 0.9983439828396271,
+          "macro_f1": 0.998935565080228,
+          "mismatch_count": 3,
+          "mismatch_rate": 0.0005089058524173028,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.08753180661577609,
+              "bstab_se": 0.0036808651637786644,
+              "pybasin": 0.08753180661577609,
+              "pybasin_se": 0.0036808651637786644,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.08973706530958439,
+              "bstab_se": 0.00372243785476169,
+              "pybasin": 0.08956743002544529,
+              "pybasin_se": 0.003719264328108175,
+              "difference": -0.00016963528413910245,
+              "paired_z": 1.0000848284346437
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8227311280746396,
+              "bstab_se": 0.0049739715901297886,
+              "pybasin": 0.8229007633587786,
+              "pybasin_se": 0.004972103638543788,
+              "difference": 0.00016963528413904694,
+              "paired_z": 0.5773665930447315
+            }
+          ]
+        },
+        {
+          "parameter": 6474.915085635286,
+          "n_samples": 6475,
+          "matthews_corrcoef": 0.9979212507265999,
+          "macro_f1": 0.9986659753883486,
+          "mismatch_count": 4,
+          "mismatch_rate": 0.0006177606177606178,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.08540540540540541,
+              "bstab_se": 0.0034732585066096773,
+              "pybasin": 0.08525096525096525,
+              "pybasin_se": 0.0034704096800595176,
+              "difference": -0.0001544401544401608,
+              "paired_z": 1.0000772290227817
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.08494208494208494,
+              "bstab_se": 0.0034647018100929326,
+              "pybasin": 0.0850965250965251,
+              "pybasin_se": 0.0034675574506885572,
+              "difference": 0.0001544401544401608,
+              "paired_z": 0.5773651307742245
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8296525096525097,
+              "bstab_se": 0.004671927547433033,
+              "pybasin": 0.8296525096525097,
+              "pybasin_se": 0.004671927547433033,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 7112.960612446257,
+          "n_samples": 7113,
+          "matthews_corrcoef": 0.9981239154794223,
+          "macro_f1": 0.9987868469153086,
+          "mismatch_count": 4,
+          "mismatch_rate": 0.000562350625615071,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.08449318149866442,
+              "bstab_se": 0.0032977309398639545,
+              "pybasin": 0.08435259384226065,
+              "pybasin_se": 0.003295239244824737,
+              "difference": -0.00014058765640376225,
+              "paired_z": 0.5773637977186585
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.08758610993954731,
+              "bstab_se": 0.003351869939911443,
+              "pybasin": 0.08772669759595107,
+              "pybasin_se": 0.0033543005150121073,
+              "difference": 0.00014058765640376225,
+              "paired_z": 1.0000703012409038
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8279207085617882,
+              "bstab_se": 0.004475404281542265,
+              "pybasin": 0.8279207085617882,
+              "pybasin_se": 0.004475404281542265,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 7813.879874109234,
+          "n_samples": 7814,
+          "matthews_corrcoef": 0.9971301678212514,
+          "macro_f1": 0.9981624240512191,
+          "mismatch_count": 7,
+          "mismatch_rate": 0.0008958280010238034,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.08983875095981572,
+              "bstab_se": 0.0032348512846988387,
+              "pybasin": 0.08983875095981572,
+              "pybasin_se": 0.0032348512846988387,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.09060660353212183,
+              "bstab_se": 0.0032472753818771545,
+              "pybasin": 0.09073457896083952,
+              "pybasin_se": 0.003249339188625667,
+              "difference": 0.00012797542871768874,
+              "paired_z": 0.5773625840249962
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8195546455080625,
+              "bstab_se": 0.004350359103856586,
+              "pybasin": 0.8194266700793448,
+              "pybasin_se": 0.004351561717753424,
+              "difference": -0.00012797542871767487,
+              "paired_z": 0.3779679280684214
+            }
+          ]
+        },
+        {
+          "parameter": 8583.868520257556,
+          "n_samples": 8584,
+          "matthews_corrcoef": 0.9988442476734324,
+          "macro_f1": 0.9992864062383457,
+          "mismatch_count": 3,
+          "mismatch_rate": 0.0003494874184529357,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.09063373718546132,
+              "bstab_se": 0.0030986284821390947,
+              "pybasin": 0.09051724137931035,
+              "pybasin_se": 0.003096834778742668,
+              "difference": -0.00011649580615097355,
+              "paired_z": 0.5773614793302838
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.08329450139794968,
+              "bstab_se": 0.002982484739006769,
+              "pybasin": 0.08329450139794968,
+              "pybasin_se": 0.002982484739006769,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.826071761416589,
+              "bstab_se": 0.004091184667778648,
+              "pybasin": 0.82618825722274,
+              "pybasin_se": 0.004090102686630799,
+              "difference": 0.00011649580615102906,
+              "paired_z": 0.5773614793302838
+            }
+          ]
+        },
+        {
+          "parameter": 9429.73272691479,
+          "n_samples": 9430,
+          "matthews_corrcoef": 0.998583611105155,
+          "macro_f1": 0.9990970406922365,
+          "mismatch_count": 4,
+          "mismatch_rate": 0.0004241781548250265,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.08706256627783669,
+              "bstab_se": 0.0029032229837944673,
+              "pybasin": 0.08695652173913043,
+              "pybasin_se": 0.002901622851334269,
+              "difference": -0.00010604453870625974,
+              "paired_z": 0.5773604736006517
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.08483563096500531,
+              "bstab_se": 0.002869345547142251,
+              "pybasin": 0.08494167550371155,
+              "pybasin_se": 0.002870971976852083,
+              "difference": 0.00010604453870624586,
+              "paired_z": 1.0000530264867673
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8281018027571581,
+              "bstab_se": 0.003885274249577882,
+              "pybasin": 0.8281018027571581,
+              "pybasin_se": 0.003885274249577882,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 10358.949358462425,
+          "n_samples": 10359,
+          "matthews_corrcoef": 0.9974267058369782,
+          "macro_f1": 0.9983457293752217,
+          "mismatch_count": 8,
+          "mismatch_rate": 0.0007722753161502076,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.08514335360556038,
+              "bstab_se": 0.0027421612110136496,
+              "pybasin": 0.08504681919104161,
+              "pybasin_se": 0.0027407508456704054,
+              "difference": -9.653441451877576e-05,
+              "paired_z": 0.44721791271273265
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.08726711072497345,
+              "bstab_se": 0.0027729256956978217,
+              "pybasin": 0.08717057631045468,
+              "pybasin_se": 0.00277153812653695,
+              "difference": -9.653441451877576e-05,
+              "paired_z": 0.5773595584421776
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8275895356694661,
+              "bstab_se": 0.003711336984765234,
+              "pybasin": 0.8277826044985037,
+              "pybasin_se": 0.0037096910287169544,
+              "difference": 0.00019306882903757927,
+              "paired_z": 0.7071238468391146
+            }
+          ]
+        },
+        {
+          "parameter": 11379.732058036587,
+          "n_samples": 11380,
+          "matthews_corrcoef": 0.9970059001814928,
+          "macro_f1": 0.9980838579386123,
+          "mismatch_count": 10,
+          "mismatch_rate": 0.0008787346221441124,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.08532513181019333,
+              "bstab_se": 0.0026187903151200314,
+              "pybasin": 0.0851493848857645,
+              "pybasin_se": 0.002616343239229229,
+              "difference": -0.00017574692442882955,
+              "paired_z": 0.8165204981057246
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.08268892794376098,
+              "bstab_se": 0.002581730273928212,
+              "pybasin": 0.08251318101933217,
+              "pybasin_se": 0.002579232252789879,
+              "difference": -0.00017574692442881568,
+              "paired_z": 1.0000439396269738
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8319859402460457,
+              "bstab_se": 0.003504771232953476,
+              "pybasin": 0.8323374340949034,
+              "pybasin_se": 0.0035018427222821818,
+              "difference": 0.00035149384885768686,
+              "paired_z": 1.264999995136753
+            }
+          ]
+        },
+        {
+          "parameter": 12501.103850547952,
+          "n_samples": 12502,
+          "matthews_corrcoef": 0.9979317631694596,
+          "macro_f1": 0.9986759491331126,
+          "mismatch_count": 8,
+          "mismatch_rate": 0.0006398976163813789,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.0894256918892977,
+              "bstab_se": 0.0025521083206738256,
+              "pybasin": 0.0894256918892977,
+              "pybasin_se": 0.0025521083206738256,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.08926571748520237,
+              "bstab_se": 0.0025500485277275315,
+              "pybasin": 0.08910574308110703,
+              "pybasin_se": 0.002547986266258822,
+              "difference": -0.0001599744040953477,
+              "paired_z": 1.000039996000416
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8213085906254999,
+              "bstab_se": 0.0034262202103238566,
+              "pybasin": 0.8214685650295953,
+              "pybasin_se": 0.003425019710048798,
+              "difference": 0.00015997440409543096,
+              "paired_z": 0.707120921483934
+            }
+          ]
+        },
+        {
+          "parameter": 13732.976900085996,
+          "n_samples": 13733,
+          "matthews_corrcoef": 0.9978554465201619,
+          "macro_f1": 0.9986280732735101,
+          "mismatch_count": 9,
+          "mismatch_rate": 0.0006553557125172941,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.089128376902352,
+              "bstab_se": 0.0024313857950505756,
+              "pybasin": 0.08920119420374281,
+              "pybasin_se": 0.002432281578329521,
+              "difference": 7.281730139081788e-05,
+              "paired_z": 0.4472168520242446
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.08687104055923688,
+              "bstab_se": 0.0024033712406888634,
+              "pybasin": 0.08687104055923688,
+              "pybasin_se": 0.0024033712406888634,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8240005825384111,
+              "bstab_se": 0.003249650570360627,
+              "pybasin": 0.8239277652370203,
+              "pybasin_se": 0.003250179130201709,
+              "difference": -7.281730139085951e-05,
+              "paired_z": 0.3333346818100603
+            }
+          ]
+        },
+        {
+          "parameter": 15086.240126709246,
+          "n_samples": 15087,
+          "matthews_corrcoef": 0.997541997136294,
+          "macro_f1": 0.9984244983122115,
+          "mismatch_count": 11,
+          "mismatch_rate": 0.0007291045270762909,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.0851063829787234,
+              "bstab_se": 0.002271772930400208,
+              "pybasin": 0.0851726652084576,
+              "pybasin_se": 0.0022725750787486545,
+              "difference": 6.628222973420472e-05,
+              "paired_z": 0.37796626247393766
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.08484125405978657,
+              "bstab_se": 0.0022685602170316064,
+              "pybasin": 0.08484125405978657,
+              "pybasin_se": 0.0022685602170316064,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.83005236296149,
+              "bstab_se": 0.0030577985135424595,
+              "pybasin": 0.8299860807317558,
+              "pybasin_se": 0.0030582726364312735,
+              "difference": -6.628222973414921e-05,
+              "paired_z": 0.30151225298387846
+            }
+          ]
+        },
+        {
+          "parameter": 16572.855457093687,
+          "n_samples": 16573,
+          "matthews_corrcoef": 0.9970047528283714,
+          "macro_f1": 0.9980810689935448,
+          "mismatch_count": 15,
+          "mismatch_rate": 0.0009050865866167863,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.08749170337295602,
+              "bstab_se": 0.0021948319909286247,
+              "pybasin": 0.0872503469498582,
+              "pybasin_se": 0.0021920923900375093,
+              "difference": -0.0002413564230978188,
+              "paired_z": 1.414298902478919
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.08634526036324142,
+              "bstab_se": 0.002181773900864842,
+              "pybasin": 0.08628492125746696,
+              "pybasin_se": 0.0021810834601411633,
+              "difference": -6.033910577445123e-05,
+              "paired_z": 0.3779661020224955
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8261630362638026,
+              "bstab_se": 0.0029437666363013953,
+              "pybasin": 0.8264647317926749,
+              "pybasin_se": 0.002941748042921445,
+              "difference": 0.00030169552887227,
+              "paired_z": 1.2910593681744864
+            }
+          ]
+        },
+        {
+          "parameter": 18205.963559830434,
+          "n_samples": 18206,
+          "matthews_corrcoef": 0.9983693253519762,
+          "macro_f1": 0.9989568373699805,
+          "mismatch_count": 9,
+          "mismatch_rate": 0.0004943425244424914,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.08552125672855103,
+              "bstab_se": 0.002072605161414085,
+              "pybasin": 0.08552125672855103,
+              "pybasin_se": 0.002072605161414085,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.08876194661100736,
+              "bstab_se": 0.0021077643932339877,
+              "pybasin": 0.0889267274524882,
+              "pybasin_se": 0.002109529189656941,
+              "difference": 0.00016478084148083272,
+              "paired_z": 1.341707114427551
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.8257167966604416,
+              "bstab_se": 0.002811486854130598,
+              "pybasin": 0.8255520158189608,
+              "pybasin_se": 0.0028125349607475802,
+              "difference": -0.00016478084148086047,
+              "paired_z": 1.0000274646049956
+            }
+          ]
+        },
+        {
+          "parameter": 20000.0,
+          "n_samples": 20000,
+          "matthews_corrcoef": 0.9975418555124723,
+          "macro_f1": 0.998431803791877,
+          "mismatch_count": 15,
+          "mismatch_rate": 0.00075,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "butterfly1",
+              "bstab": 0.08895,
+              "bstab_se": 0.002012931910174808,
+              "pybasin": 0.08925,
+              "pybasin_se": 0.0020159915364405673,
+              "difference": 0.0002999999999999947,
+              "paired_z": 1.8975373821511394
+            },
+            {
+              "label": "butterfly2",
+              "bstab": 0.0866,
+              "bstab_se": 0.001988723711328449,
+              "pybasin": 0.08655,
+              "pybasin_se": 0.0019882039319446083,
+              "difference": -4.999999999999449e-05,
+              "paired_z": 0.4472158315847061
+            },
+            {
+              "label": "unbounded",
+              "bstab": 0.82445,
+              "bstab_se": 0.0026900947706354136,
+              "pybasin": 0.8242,
+              "pybasin_se": 0.0026916013820772198,
+              "difference": -0.00024999999999997247,
+              "paired_z": 1.291048243533368
+            }
+          ]
+        }
+      ],
+      "passed": true,
+      "informational": null,
+      "runtime_seconds": 425.77397209300034,
+      "environment": {
+        "pybasin_source_commit": "b7ba2b5a101bbbdec022ec27ff25df5767ddd1e5",
+        "pybasin_source_modified": false,
+        "date": "2026-12-21T17:58:52+00:00",
+        "device": "cpu",
+        "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+        "python": "3.12.13",
+        "jax": "0.11.0",
+        "torch": "2.13.0+cu130",
+        "numpy": "2.4.6",
+        "scipy": "1.18.0"
+      }
+    },
+    "pendulum": {
+      "title": "Driven pendulum",
+      "reference_path": "bSTAB-M/case_pendulum/main_pendulum_case1_results/results.mat",
+      "sweep": null,
+      "bstab_settings": {
+        "ode_params": [
+          0.1,
+          0.5,
+          1.0
+        ],
+        "n_samples": 10000.0,
+        "sampling_min": [
+          -2.617993877991494,
+          -10.0
+        ],
+        "sampling_max": [
+          3.6651914291880923,
+          10.0
+        ],
+        "sampling_pdf": "uniform",
+        "time_span": [
+          0.0,
+          1000.0
+        ],
+        "steady_state_start": 950.0,
+        "sampling_frequency": 25.0,
+        "time_stepper": "ode45",
+        "rtol": 1e-08,
+        "atol": 1e-06,
+        "classification_mode": "supervised",
+        "classification_method": "kNN"
+      },
+      "pybasin_settings": {
+        "solver": "JaxSolver(Dopri5)",
+        "time_span": [
+          0,
+          1000
+        ],
+        "saved_window": null,
+        "saved_steps": 1000,
+        "rtol": 1e-08,
+        "atol": 1e-06,
+        "initial_condition_dtype": "float32"
+      },
+      "points": [
+        {
+          "parameter": null,
+          "n_samples": 10000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.152,
+              "bstab_se": 0.0035902089075706997,
+              "pybasin": 0.152,
+              "pybasin_se": 0.0035902089075706997,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.848,
+              "bstab_se": 0.0035902089075707,
+              "pybasin": 0.848,
+              "pybasin_se": 0.0035902089075707,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        }
+      ],
+      "passed": true,
+      "informational": null,
+      "runtime_seconds": 24.36600326899861,
+      "environment": {
+        "pybasin_source_commit": "b7ba2b5a101bbbdec022ec27ff25df5767ddd1e5",
+        "pybasin_source_modified": false,
+        "date": "2026-12-21T17:59:23+00:00",
+        "device": "cpu",
+        "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+        "python": "3.12.13",
+        "jax": "0.11.0",
+        "torch": "2.13.0+cu130",
+        "numpy": "2.4.6",
+        "scipy": "1.18.0"
+      }
+    },
+    "pendulum_t_sweep": {
+      "title": "Driven pendulum, torque sweep",
+      "reference_path": "bSTAB-M/case_pendulum/main_pendulum_case2_results/results.mat",
+      "sweep": {
+        "kind": "ode_parameter",
+        "name": "T"
+      },
+      "bstab_settings": {
+        "ode_params": [
+          0.1,
+          0.5,
+          1.0
+        ],
+        "n_samples": 10000.0,
+        "sampling_min": [
+          -2.617993877991494,
+          -10.0
+        ],
+        "sampling_max": [
+          3.6651914291880923,
+          10.0
+        ],
+        "sampling_pdf": "uniform",
+        "time_span": [
+          0.0,
+          1000.0
+        ],
+        "steady_state_start": 950.0,
+        "sampling_frequency": 25.0,
+        "time_stepper": "ode45",
+        "rtol": 1e-08,
+        "atol": 1e-06,
+        "classification_mode": "supervised",
+        "classification_method": "kNN",
+        "study_mode": "model_parameter",
+        "study_parameter": 2.0,
+        "study_parameter_name": "$T$"
+      },
+      "pybasin_settings": {
+        "solver": "JaxSolver(Dopri5)",
+        "time_span": [
+          0,
+          1000
+        ],
+        "saved_window": null,
+        "saved_steps": 1000,
+        "rtol": 1e-08,
+        "atol": 1e-06,
+        "initial_condition_dtype": "float32"
+      },
+      "points": [
+        {
+          "parameter": 0.01,
+          "n_samples": 10000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": true,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 1.0,
+              "bstab_se": 0.0,
+              "pybasin": 1.0,
+              "pybasin_se": 0.0,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.060000000000000005,
+          "n_samples": 10000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": true,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 1.0,
+              "bstab_se": 0.0,
+              "pybasin": 1.0,
+              "pybasin_se": 0.0,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.11,
+          "n_samples": 10000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": true,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 1.0,
+              "bstab_se": 0.0,
+              "pybasin": 1.0,
+              "pybasin_se": 0.0,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.16000000000000003,
+          "n_samples": 10000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.483,
+              "bstab_se": 0.004997109164306899,
+              "pybasin": 0.483,
+              "pybasin_se": 0.004997109164306899,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.517,
+              "bstab_se": 0.004997109164306899,
+              "pybasin": 0.517,
+              "pybasin_se": 0.004997109164306899,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.21000000000000002,
+          "n_samples": 10000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.3967,
+              "bstab_se": 0.004892127451324219,
+              "pybasin": 0.3967,
+              "pybasin_se": 0.004892127451324219,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.6033,
+              "bstab_se": 0.00489212745132422,
+              "pybasin": 0.6033,
+              "pybasin_se": 0.00489212745132422,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.26,
+          "n_samples": 10000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.3268,
+              "bstab_se": 0.004690434521448945,
+              "pybasin": 0.3268,
+              "pybasin_se": 0.004690434521448945,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.6732,
+              "bstab_se": 0.004690434521448945,
+              "pybasin": 0.6732,
+              "pybasin_se": 0.004690434521448945,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.31000000000000005,
+          "n_samples": 10000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.2756,
+              "bstab_se": 0.004468161143020694,
+              "pybasin": 0.2756,
+              "pybasin_se": 0.004468161143020694,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.7244,
+              "bstab_se": 0.004468161143020694,
+              "pybasin": 0.7244,
+              "pybasin_se": 0.004468161143020694,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.36000000000000004,
+          "n_samples": 10000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.238,
+              "bstab_se": 0.004258591316386206,
+              "pybasin": 0.238,
+              "pybasin_se": 0.004258591316386206,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.762,
+              "bstab_se": 0.004258591316386206,
+              "pybasin": 0.762,
+              "pybasin_se": 0.004258591316386206,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.41000000000000003,
+          "n_samples": 10000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.2065,
+              "bstab_se": 0.00404793465856355,
+              "pybasin": 0.2065,
+              "pybasin_se": 0.00404793465856355,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.7935,
+              "bstab_se": 0.00404793465856355,
+              "pybasin": 0.7935,
+              "pybasin_se": 0.00404793465856355,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.46,
+          "n_samples": 10000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.1703,
+              "bstab_se": 0.003758961425713225,
+              "pybasin": 0.1703,
+              "pybasin_se": 0.003758961425713225,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.8297,
+              "bstab_se": 0.003758961425713225,
+              "pybasin": 0.8297,
+              "pybasin_se": 0.003758961425713225,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.51,
+          "n_samples": 10000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.147,
+              "bstab_se": 0.003541059163583687,
+              "pybasin": 0.147,
+              "pybasin_se": 0.003541059163583687,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.853,
+              "bstab_se": 0.003541059163583687,
+              "pybasin": 0.853,
+              "pybasin_se": 0.003541059163583687,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.56,
+          "n_samples": 10000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.1279,
+              "bstab_se": 0.0033397842744704335,
+              "pybasin": 0.1279,
+              "pybasin_se": 0.0033397842744704335,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.8721,
+              "bstab_se": 0.0033397842744704335,
+              "pybasin": 0.8721,
+              "pybasin_se": 0.0033397842744704335,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.6100000000000001,
+          "n_samples": 10000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.1034,
+              "bstab_se": 0.0030448060693581127,
+              "pybasin": 0.1034,
+              "pybasin_se": 0.0030448060693581127,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.8966,
+              "bstab_se": 0.003044806069358113,
+              "pybasin": 0.8966,
+              "pybasin_se": 0.003044806069358113,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.66,
+          "n_samples": 10000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.0839,
+              "bstab_se": 0.002772377860249212,
+              "pybasin": 0.0839,
+              "pybasin_se": 0.002772377860249212,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.9161,
+              "bstab_se": 0.0027723778602492116,
+              "pybasin": 0.9161,
+              "pybasin_se": 0.0027723778602492116,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.7100000000000001,
+          "n_samples": 10000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.0653,
+              "bstab_se": 0.002470544676786882,
+              "pybasin": 0.0653,
+              "pybasin_se": 0.002470544676786882,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.9347,
+              "bstab_se": 0.0024705446767868825,
+              "pybasin": 0.9347,
+              "pybasin_se": 0.0024705446767868825,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.76,
+          "n_samples": 10000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.0545,
+              "bstab_se": 0.0022700165197636775,
+              "pybasin": 0.0545,
+              "pybasin_se": 0.0022700165197636775,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.9455,
+              "bstab_se": 0.0022700165197636775,
+              "pybasin": 0.9455,
+              "pybasin_se": 0.0022700165197636775,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.81,
+          "n_samples": 10000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.0391,
+              "bstab_se": 0.0019383289194561382,
+              "pybasin": 0.0391,
+              "pybasin_se": 0.0019383289194561382,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.9609,
+              "bstab_se": 0.0019383289194561388,
+              "pybasin": 0.9609,
+              "pybasin_se": 0.0019383289194561388,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.8600000000000001,
+          "n_samples": 10000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.0244,
+              "bstab_se": 0.0015428752379891253,
+              "pybasin": 0.0244,
+              "pybasin_se": 0.0015428752379891253,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.9756,
+              "bstab_se": 0.0015428752379891245,
+              "pybasin": 0.9756,
+              "pybasin_se": 0.0015428752379891245,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.91,
+          "n_samples": 10000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.0172,
+              "bstab_se": 0.001300159990155058,
+              "pybasin": 0.0172,
+              "pybasin_se": 0.001300159990155058,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.9828,
+              "bstab_se": 0.0013001599901550577,
+              "pybasin": 0.9828,
+              "pybasin_se": 0.0013001599901550577,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 0.9600000000000001,
+          "n_samples": 10000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.0071,
+              "bstab_se": 0.0008396183656876498,
+              "pybasin": 0.0071,
+              "pybasin_se": 0.0008396183656876498,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.9929,
+              "bstab_se": 0.0008396183656876495,
+              "pybasin": 0.9929,
+              "pybasin_se": 0.0008396183656876495,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        }
+      ],
+      "passed": true,
+      "informational": null,
+      "runtime_seconds": 289.25670345099934,
+      "environment": {
+        "pybasin_source_commit": "b7ba2b5a101bbbdec022ec27ff25df5767ddd1e5",
+        "pybasin_source_modified": false,
+        "date": "2026-12-21T18:04:21+00:00",
+        "device": "cpu",
+        "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+        "python": "3.12.13",
+        "jax": "0.11.0",
+        "torch": "2.13.0+cu130",
+        "numpy": "2.4.6",
+        "scipy": "1.18.0"
+      }
+    },
+    "pendulum_n_sweep": {
+      "title": "Driven pendulum, sample count sweep",
+      "reference_path": "bSTAB-M/case_pendulum/main_pendulum_hyperparameters_results/results.mat",
+      "sweep": {
+        "kind": "sample_count",
+        "name": "N"
+      },
+      "bstab_settings": {
+        "ode_params": [
+          0.1,
+          0.5,
+          1.0
+        ],
+        "n_samples": 10000.0,
+        "sampling_min": [
+          -2.617993877991494,
+          -10.0
+        ],
+        "sampling_max": [
+          3.6651914291880923,
+          10.0
+        ],
+        "sampling_pdf": "uniform",
+        "time_span": [
+          0.0,
+          1000.0
+        ],
+        "steady_state_start": 950.0,
+        "sampling_frequency": 25.0,
+        "time_stepper": "ode45",
+        "rtol": 1e-08,
+        "atol": 1e-06,
+        "classification_mode": "supervised",
+        "classification_method": "kNN",
+        "study_mode": "hyper_parameter",
+        "study_parameter": "roi.N",
+        "study_parameter_name": "$N$"
+      },
+      "pybasin_settings": {
+        "solver": "JaxSolver(Dopri5)",
+        "time_span": [
+          0,
+          1000
+        ],
+        "saved_window": null,
+        "saved_steps": 1000,
+        "rtol": 1e-08,
+        "atol": 1e-06,
+        "initial_condition_dtype": "float32"
+      },
+      "points": [
+        {
+          "parameter": 50.0,
+          "n_samples": 50,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.1,
+              "bstab_se": 0.042426406871192854,
+              "pybasin": 0.1,
+              "pybasin_se": 0.042426406871192854,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.9,
+              "bstab_se": 0.04242640687119285,
+              "pybasin": 0.9,
+              "pybasin_se": 0.04242640687119285,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 63.71374928515667,
+          "n_samples": 64,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.09375,
+              "bstab_se": 0.036435074426128186,
+              "pybasin": 0.09375,
+              "pybasin_se": 0.036435074426128186,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.90625,
+              "bstab_se": 0.036435074426128186,
+              "pybasin": 0.90625,
+              "pybasin_se": 0.036435074426128186,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 81.18883695943609,
+          "n_samples": 82,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.15853658536585366,
+              "bstab_se": 0.04033438532857558,
+              "pybasin": 0.15853658536585366,
+              "pybasin_se": 0.04033438532857558,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.8414634146341463,
+              "bstab_se": 0.040334385328575584,
+              "pybasin": 0.8414634146341463,
+              "pybasin_se": 0.040334385328575584,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 103.4569040557395,
+          "n_samples": 104,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.17307692307692307,
+              "bstab_se": 0.0370967163401638,
+              "pybasin": 0.17307692307692307,
+              "pybasin_se": 0.0370967163401638,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.8269230769230769,
+              "bstab_se": 0.03709671634016381,
+              "pybasin": 0.8269230769230769,
+              "pybasin_se": 0.03709671634016381,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 131.8325449365179,
+          "n_samples": 132,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.15151515151515152,
+              "bstab_se": 0.031207797002693168,
+              "pybasin": 0.15151515151515152,
+              "pybasin_se": 0.031207797002693168,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.8484848484848485,
+              "bstab_se": 0.031207797002693164,
+              "pybasin": 0.8484848484848485,
+              "pybasin_se": 0.031207797002693164,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 167.99091431418904,
+          "n_samples": 168,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.16666666666666666,
+              "bstab_se": 0.02875273163926476,
+              "pybasin": 0.16666666666666666,
+              "pybasin_se": 0.02875273163926476,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.8333333333333334,
+              "bstab_se": 0.028752731639264756,
+              "pybasin": 0.8333333333333334,
+              "pybasin_se": 0.028752731639264756,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 214.0666199359697,
+          "n_samples": 215,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.12558139534883722,
+              "bstab_se": 0.022599723037104752,
+              "pybasin": 0.12558139534883722,
+              "pybasin_se": 0.022599723037104752,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.8744186046511628,
+              "bstab_se": 0.022599723037104745,
+              "pybasin": 0.8744186046511628,
+              "pybasin_se": 0.022599723037104745,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 272.779739058426,
+          "n_samples": 273,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.13186813186813187,
+              "bstab_se": 0.020477713040677668,
+              "pybasin": 0.13186813186813187,
+              "pybasin_se": 0.020477713040677668,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.8681318681318682,
+              "bstab_se": 0.020477713040677664,
+              "pybasin": 0.8681318681318682,
+              "pybasin_se": 0.020477713040677664,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 347.5963980887803,
+          "n_samples": 348,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.14080459770114942,
+              "bstab_se": 0.018645102201734463,
+              "pybasin": 0.14080459770114942,
+              "pybasin_se": 0.018645102201734463,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.8591954022988506,
+              "bstab_se": 0.01864510220173446,
+              "pybasin": 0.8591954022988506,
+              "pybasin_se": 0.01864510220173446,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 442.93339520504117,
+          "n_samples": 443,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.16252821670428894,
+              "bstab_se": 0.01752861546153097,
+              "pybasin": 0.16252821670428894,
+              "pybasin_se": 0.01752861546153097,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.837471783295711,
+              "bstab_se": 0.017528615461530974,
+              "pybasin": 0.837471783295711,
+              "pybasin_se": 0.017528615461530974,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 564.4189458423442,
+          "n_samples": 565,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.16106194690265488,
+              "bstab_se": 0.015464546731071331,
+              "pybasin": 0.16106194690265488,
+              "pybasin_se": 0.015464546731071331,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.8389380530973451,
+              "bstab_se": 0.01546454673107133,
+              "pybasin": 0.8389380530973451,
+              "pybasin_se": 0.01546454673107133,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 719.2249441438315,
+          "n_samples": 720,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.1527777777777778,
+              "bstab_se": 0.01340795412738387,
+              "pybasin": 0.1527777777777778,
+              "pybasin_se": 0.01340795412738387,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.8472222222222222,
+              "bstab_se": 0.01340795412738387,
+              "pybasin": 0.8472222222222222,
+              "pybasin_se": 0.01340795412738387,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 916.4903554162179,
+          "n_samples": 917,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.12649945474372956,
+              "bstab_se": 0.010977191714755457,
+              "pybasin": 0.12649945474372956,
+              "pybasin_se": 0.010977191714755457,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.8735005452562704,
+              "bstab_se": 0.010977191714755457,
+              "pybasin": 0.8735005452562704,
+              "pybasin_se": 0.010977191714755457,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 1167.8607345450607,
+          "n_samples": 1168,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.1558219178082192,
+              "bstab_se": 0.010612309009639958,
+              "pybasin": 0.1558219178082192,
+              "pybasin_se": 0.010612309009639958,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.8441780821917808,
+              "bstab_se": 0.010612309009639958,
+              "pybasin": 0.8441780821917808,
+              "pybasin_se": 0.010612309009639958,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 1488.1757208156596,
+          "n_samples": 1489,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.16588314304902618,
+              "bstab_se": 0.009639782339879022,
+              "pybasin": 0.16588314304902618,
+              "pybasin_se": 0.009639782339879022,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.8341168569509738,
+              "bstab_se": 0.009639782339879022,
+              "pybasin": 0.8341168569509738,
+              "pybasin_se": 0.009639782339879022,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 1896.345095366125,
+          "n_samples": 1897,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.14654717975751186,
+              "bstab_se": 0.008119790535853865,
+              "pybasin": 0.14654717975751186,
+              "pybasin_se": 0.008119790535853865,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.8534528202424881,
+              "bstab_se": 0.008119790535853865,
+              "pybasin": 0.8534528202424881,
+              "pybasin_se": 0.008119790535853865,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 2416.465119285876,
+          "n_samples": 2417,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.16177079023582955,
+              "bstab_se": 0.007490194988170947,
+              "pybasin": 0.16177079023582955,
+              "pybasin_se": 0.007490194988170947,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.8382292097641705,
+              "bstab_se": 0.0074901949881709465,
+              "pybasin": 0.8382292097641705,
+              "pybasin_se": 0.0074901949881709465,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 3079.2410553301333,
+          "n_samples": 3080,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.15227272727272728,
+              "bstab_se": 0.006473867142578494,
+              "pybasin": 0.15227272727272728,
+              "pybasin_se": 0.006473867142578494,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.8477272727272728,
+              "bstab_se": 0.006473867142578493,
+              "pybasin": 0.8477272727272728,
+              "pybasin_se": 0.006473867142578493,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 3923.7998517573033,
+          "n_samples": 3924,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.15851172273190622,
+              "bstab_se": 0.005830290960414944,
+              "pybasin": 0.15851172273190622,
+              "pybasin_se": 0.005830290960414944,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.8414882772680938,
+              "bstab_se": 0.005830290960414943,
+              "pybasin": 0.8414882772680938,
+              "pybasin_se": 0.005830290960414943,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        },
+        {
+          "parameter": 5000.0,
+          "n_samples": 5000,
+          "matthews_corrcoef": 1.0,
+          "macro_f1": 1.0,
+          "mismatch_count": 0,
+          "mismatch_rate": 0.0,
+          "single_attractor": false,
+          "passed": true,
+          "fractions": [
+            {
+              "label": "FP",
+              "bstab": 0.1618,
+              "bstab_se": 0.005208085252758446,
+              "pybasin": 0.1618,
+              "pybasin_se": 0.005208085252758446,
+              "difference": 0.0,
+              "paired_z": 0.0
+            },
+            {
+              "label": "LC",
+              "bstab": 0.8382,
+              "bstab_se": 0.005208085252758446,
+              "pybasin": 0.8382,
+              "pybasin_se": 0.005208085252758446,
+              "difference": 0.0,
+              "paired_z": 0.0
+            }
+          ]
+        }
+      ],
+      "passed": true,
+      "informational": null,
+      "runtime_seconds": 57.90005943900178,
+      "environment": {
+        "pybasin_source_commit": "b7ba2b5a101bbbdec022ec27ff25df5767ddd1e5",
+        "pybasin_source_modified": false,
+        "date": "2026-12-21T18:05:28+00:00",
+        "device": "cpu",
+        "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+        "python": "3.12.13",
+        "jax": "0.11.0",
+        "torch": "2.13.0+cu130",
+        "numpy": "2.4.6",
+        "scipy": "1.18.0"
+      }
+    }
+  }
+}

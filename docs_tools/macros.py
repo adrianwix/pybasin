@@ -1280,12 +1280,179 @@ def benchmark_scaling_analysis() -> str:
     return "\n".join(results)
 
 
+BSTAB_VALIDATION_RESULTS = (
+    PROJECT_ROOT / "validation" / "bstab" / "results" / "bstab_validation.json"
+)
+
+
+def _bstab_validation_results() -> dict[str, Any] | None:
+    if not BSTAB_VALIDATION_RESULTS.exists():
+        return None
+    return json.loads(BSTAB_VALIDATION_RESULTS.read_text())
+
+
+def _bstab_missing() -> str:
+    return (
+        '!!! warning "Missing Data"\n'
+        "    `validation/bstab/results/bstab_validation.json` not found.\n"
+        "    Run `validation/bstab/run_bstab_validation.py` to generate it."
+    )
+
+
+def _bstab_mcc_text(mcc: float | None) -> str:
+    """Format a stored MCC; ``None`` marks an undefined MCC."""
+    return "n/a" if mcc is None else f"{mcc:.4f}"
+
+
+def bstab_validation_summary() -> str:
+    """Render the per-case summary of the bSTAB validation suite.
+
+    :return: Markdown with the pinned reference, the agreement criterion and one row per
+        case.
+    """
+    data = _bstab_validation_results()
+    if data is None:
+        return _bstab_missing()
+    reference = data["reference"]
+    commit = reference["commit"]
+    url = f"https://github.com/{reference['repository']}/tree/{commit}"
+    lines = [
+        f"Reference: [`{reference['repository']}@{commit[:7]}`]({url}) "
+        f"(branch `{reference['branch']}`).",
+        "",
+        f"Criterion: {data['criterion']}",
+        "",
+        "| Case | Points | Samples | Lowest MCC | Disagreeing samples | Agrees | Run (date, source, device) |",
+        "|------|--------|---------|------------|---------------------|--------|-----|",
+    ]
+    for case in data["cases"].values():
+        points: list[dict[str, Any]] = case["points"]
+        compared = [p for p in points if "error" not in p]
+        samples = sum(p["n_samples"] for p in compared)
+        mismatches = sum(p["mismatch_count"] for p in compared)
+        mccs = [p["matthews_corrcoef"] for p in compared if p["matthews_corrcoef"] is not None]
+        lowest = f"{min(mccs):.4f}" if mccs else "n/a"
+        failed = sum(not p["passed"] for p in points)
+        errored = len(points) - len(compared)
+        verdict = "yes" if case["passed"] else f"no ({failed} of {len(points)} points)"
+        if case.get("informational"):
+            verdict = f"informational; {verdict}"
+        if errored:
+            verdict += f", integration failed at {errored}"
+        env = case["environment"]
+        run = f"{env['date'][:10]}, `{env['pybasin_source_commit'][:7]}`, {env['device']}"
+        mismatch_text = f"{mismatches} ({mismatches / samples:.3%})" if samples else "-"
+        lines.append(
+            f"| {case['title']} | {len(points)} | {samples} | {lowest} | "
+            f"{mismatch_text} | {verdict} | {run} |"
+        )
+    return "\n".join(lines)
+
+
+def _bstab_settings_table(case: dict[str, Any]) -> list[str]:
+    bstab = case["bstab_settings"]
+    pybasin = case["pybasin_settings"]
+    window = pybasin["saved_window"]
+    return [
+        "| Setting | bSTAB | pybasin |",
+        "|---------|-------|---------|",
+        f"| Integrator | `{bstab['time_stepper']}` | `{pybasin['solver']}` |",
+        f"| Time span | {bstab['time_span']} | {pybasin['time_span']} |",
+        f"| Steady state from | t = {bstab['steady_state_start']} | "
+        f"{'saved window ' + str(window) if window else 'feature extractor time_steady'} |",
+        f"| rtol / atol | {bstab['rtol']} / {bstab['atol']} | "
+        f"{pybasin['rtol']} / {pybasin['atol']} |",
+        f"| Output samples | fs = {bstab['sampling_frequency']} | {pybasin['saved_steps']} steps |",
+        f"| Classification | {bstab['classification_mode']} | "
+        f"{'unsupervised' if any('cluster_matching' in p for p in case['points']) else 'supervised'} |",
+    ]
+
+
+def bstab_validation_case(case_id: str) -> str:
+    """Render the settings and per-point results of one bSTAB validation case.
+
+    :param case_id: Case identifier from ``validation/bstab/bstab_cases.py``.
+    :return: Markdown tables.
+    """
+    data = _bstab_validation_results()
+    if data is None:
+        return _bstab_missing()
+    if case_id not in data["cases"]:
+        return f'!!! warning "Missing Data"\n    No results for `{case_id}`.'
+    case = data["cases"][case_id]
+    points: list[dict[str, Any]] = case["points"]
+    lines = _bstab_settings_table(case) + [""]
+    if case.get("informational"):
+        lines = [f'!!! note "Informational"\n    {case["informational"]}', ""] + lines
+
+    if case["sweep"] is None:
+        point = points[0]
+        if "error" in point:
+            lines.append(f"pybasin integration failed: `{point['error']}`")
+            return "\n".join(lines)
+        summary = (
+            f"MCC {_bstab_mcc_text(point['matthews_corrcoef'])}, macro F1 "
+            f"{point['macro_f1']:.4f}, {point['mismatch_count']} of {point['n_samples']} "
+            "samples labelled differently"
+        )
+        if "adjusted_rand_index" in point:
+            summary += f", adjusted Rand index {point['adjusted_rand_index']:.4f}"
+        lines += [
+            summary + ".",
+            "",
+            "| Attractor | bSTAB BS ± SE | pybasin BS ± SE | Difference | Paired z |",
+            "|-----------|---------------|-----------------|-----------:|---------:|",
+        ]
+        for f in point["fractions"]:
+            lines.append(
+                f"| {f['label']} | {_format_bs_with_se(f['bstab'], f['bstab_se'])} | "
+                f"{_format_bs_with_se(f['pybasin'], f['pybasin_se'])} | "
+                f"{f['difference']:+.5f} | {f['paired_z']:.2f} |"
+            )
+        if "cluster_matching" in point:
+            matching = ", ".join(f"{k} → {v}" for k, v in point["cluster_matching"].items())
+            lines += ["", f"Cluster matching (pybasin → bSTAB): {matching}."]
+        return "\n".join(lines)
+
+    labels = sorted({f["label"] for p in points for f in p.get("fractions", [])})
+    sweep_name = case["sweep"]["name"]
+    header = f"| {sweep_name} | N | MCC | Mismatches | " + " | ".join(
+        f"{label} bSTAB / pybasin" for label in labels
+    )
+    lines += [header + " |", "|" + "---|" * (4 + len(labels))]
+    for p in points:
+        if "error" in p:
+            lines.append(
+                f"| {p['parameter']:.6g} | {p['n_samples']} | integration failed ✗ | - | "
+                + " | ".join("-" for _ in labels)
+                + " |"
+            )
+            continue
+        by_label = {f["label"]: f for f in p["fractions"]}
+        cells = [
+            f"{by_label[label]['bstab']:.4f} / {by_label[label]['pybasin']:.4f}"
+            if label in by_label
+            else "-"
+            for label in labels
+        ]
+        mark = "" if p["passed"] else " ✗"
+        lines.append(
+            f"| {p['parameter']:.6g} | {p['n_samples']} | "
+            f"{_bstab_mcc_text(p['matthews_corrcoef'])}{mark} | {p['mismatch_count']} | "
+            + " | ".join(cells)
+            + " |"
+        )
+    return "\n".join(lines)
+
+
 def define_env(env: Any) -> None:
     """Define macros for mkdocs-macros-plugin.
 
     :param env: The macro environment.
     """
     env.macro(comparison_table, "comparison_table")
+    env.macro(bstab_validation_summary, "bstab_validation_summary")
+    env.macro(bstab_validation_case, "bstab_validation_case")
     env.macro(cpu_gpu_tabs, "cpu_gpu_tabs")
     env.macro(load_snippet, "load_snippet")
     env.macro(benchmark_comparison_table, "benchmark_comparison_table")

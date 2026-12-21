@@ -10,6 +10,7 @@
     "packages/test_support/tests",
     "packages/pybasin/src/pybasin/plotters",
     "benchmarks",
+    "validation",
     "experiments",
     "packages/tstorch/experiments",
     "packages/pybasin/docs/evaluation/design-studies"
