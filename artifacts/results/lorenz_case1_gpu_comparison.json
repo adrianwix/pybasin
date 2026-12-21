@@ -2,8 +2,8 @@
   "system_name": "lorenz",
   "case_name": "case1",
   "parameter_value": null,
-  "reference_name": "Stored reference",
-  "uncertainty_sigma_limit": 1.96,
+  "reference_name": "Stored pybasin reference",
+  "uncertainty_sigma_limit": 2.3939797998185104,
   "classification_metrics": {
     "f1_per_class": {
       "chaotic attractor 1": 0.998661311914324,
@@ -41,33 +41,52 @@
   "attractors": [
     {
       "label": "chaotic attractor 1",
+      "sample_count": 4000,
+      "actual_count": 374,
+      "reference_count": 373,
+      "agreement_count": 373,
       "actual_bs": 0.0935,
       "actual_e_abs": 0.00460319861617984,
       "actual_e_rel": 0.051708768999501914,
       "reference_bs": 0.09325,
       "reference_e_abs": 0.0045976743441657544,
       "reference_e_rel": 0.05177803730784977,
-      "sampling_uncertainty_z_score": 0.0384260633084487
+      "sampling_uncertainty_z_score": 1.0001250234423837
     },
     {
       "label": "chaotic attractor 2",
+      "sample_count": 4000,
+      "actual_count": 350,
+      "reference_count": 349,
+      "agreement_count": 349,
       "actual_bs": 0.0875,
       "actual_e_abs": 0.0044677665001653785,
       "actual_e_rel": 0.05345224838248487,
       "reference_bs": 0.08725,
       "reference_e_abs": 0.004461990517134701,
       "reference_e_rel": 0.05352877275721892,
-      "sampling_uncertainty_z_score": 0.03959271410725183
+      "sampling_uncertainty_z_score": 1.0001250234423837
     },
     {
       "label": "unbounded",
+      "sample_count": 4000,
+      "actual_count": 3276,
+      "reference_count": 3278,
+      "agreement_count": 3276,
       "actual_bs": 0.819,
       "actual_e_abs": 0.006087671968823551,
       "actual_e_rel": 0.017471413945365305,
       "reference_bs": 0.8195,
       "reference_e_abs": 0.006081113179344715,
       "reference_e_rel": 0.017466083231604194,
-      "sampling_uncertainty_z_score": 0.05810823922585402
+      "sampling_uncertainty_z_score": 1.4145672484014766
     }
-  ]
+  ],
+  "provenance": {
+    "execution_target": "cuda",
+    "device": "NVIDIA GeForce RTX 2080 Ti",
+    "source_commit": "7d81c72f9a3f5cc38392666a1195318d0caaa1fd",
+    "source_tree_modified": false,
+    "generated": "2026-12-21"
+  }
 }

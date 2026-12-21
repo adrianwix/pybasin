@@ -1,348 +1,344 @@
 {
   "system_name": "rossler_network",
   "case_name": "k_sweep",
+  "parameter_name": "K",
   "parameter_results": [
     {
       "system_name": "rossler_network",
       "case_name": "k_sweep",
       "parameter_value": 0.119,
-      "reference_name": "Menck et al. (2013)",
-      "uncertainty_sigma_limit": 3.0,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": null,
       "classification_metrics": null,
-      "attractors": [
+      "attractors": [],
+      "published_reference_name": "Menck et al. (2013)",
+      "published": [
         {
-          "label": "bounded",
-          "actual_bs": 0.196,
-          "actual_e_abs": 0.01775297158224504,
-          "actual_e_rel": 0.10101525445522107,
-          "reference_bs": 0.226,
-          "reference_e_abs": 0.01870422412183943,
-          "reference_e_rel": 0.09407208683835973,
-          "sampling_uncertainty_z_score": 1.1633361065575707
+          "quantity": "synchronized",
+          "sample_count": 500,
+          "actual_count": 55,
+          "actual_bs": 0.11,
+          "actual_e_abs": 0.013992855319769442,
+          "published_bs": 0.226,
+          "difference": -0.116
         },
         {
-          "label": "unbounded",
-          "actual_bs": 0.804,
-          "actual_e_abs": 0.01775297158224504,
-          "actual_e_rel": 0.049875466805381644,
-          "reference_bs": 0.774,
-          "reference_e_abs": 0.01870422412183943,
-          "reference_e_rel": 0.05083285677753489,
-          "sampling_uncertainty_z_score": 1.1633361065575718
+          "quantity": "synchronized + desynchronized",
+          "sample_count": 500,
+          "actual_count": 108,
+          "actual_bs": 0.216,
+          "actual_e_abs": 0.01840347793217358,
+          "published_bs": 0.226,
+          "difference": -0.010000000000000009
         }
-      ],
-      "paper_validation": true
+      ]
     },
     {
       "system_name": "rossler_network",
       "case_name": "k_sweep",
       "parameter_value": 0.139,
-      "reference_name": "Menck et al. (2013)",
-      "uncertainty_sigma_limit": 3.0,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": null,
       "classification_metrics": null,
-      "attractors": [
+      "attractors": [],
+      "published_reference_name": "Menck et al. (2013)",
+      "published": [
         {
-          "label": "bounded",
-          "actual_bs": 0.244,
-          "actual_e_abs": 0.019207498535728174,
-          "actual_e_rel": 0.09053574604251853,
-          "reference_bs": 0.274,
-          "reference_e_abs": 0.01994612744369192,
-          "reference_e_rel": 0.0854357657716761,
-          "sampling_uncertainty_z_score": 1.0833954297213326
+          "quantity": "synchronized",
+          "sample_count": 500,
+          "actual_count": 119,
+          "actual_bs": 0.238,
+          "actual_e_abs": 0.01904499934365974,
+          "published_bs": 0.274,
+          "difference": -0.03600000000000003
         },
         {
-          "label": "unbounded",
-          "actual_bs": 0.756,
-          "actual_e_abs": 0.019207498535728174,
-          "actual_e_rel": 0.05143444998736397,
-          "reference_bs": 0.726,
-          "reference_e_abs": 0.01994612744369192,
-          "reference_e_rel": 0.0524863881081478,
-          "sampling_uncertainty_z_score": 1.0833954297213326
+          "quantity": "synchronized + desynchronized",
+          "sample_count": 500,
+          "actual_count": 142,
+          "actual_bs": 0.284,
+          "actual_e_abs": 0.020166506886419373,
+          "published_bs": 0.274,
+          "difference": 0.009999999999999953
         }
-      ],
-      "paper_validation": true
+      ]
     },
     {
       "system_name": "rossler_network",
       "case_name": "k_sweep",
       "parameter_value": 0.159,
-      "reference_name": "Menck et al. (2013)",
-      "uncertainty_sigma_limit": 3.0,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": null,
       "classification_metrics": null,
-      "attractors": [
+      "attractors": [],
+      "published_reference_name": "Menck et al. (2013)",
+      "published": [
         {
-          "label": "bounded",
-          "actual_bs": 0.302,
-          "actual_e_abs": 0.020532705618110828,
-          "actual_e_rel": 0.08137884587711594,
-          "reference_bs": 0.33,
-          "reference_e_abs": 0.02102855201862458,
-          "reference_e_rel": 0.0778498944161523,
-          "sampling_uncertainty_z_score": 0.9526940274512504
+          "quantity": "synchronized",
+          "sample_count": 500,
+          "actual_count": 166,
+          "actual_bs": 0.332,
+          "actual_e_abs": 0.02106067425321421,
+          "published_bs": 0.33,
+          "difference": 0.0020000000000000018
         },
         {
-          "label": "unbounded",
-          "actual_bs": 0.698,
-          "actual_e_abs": 0.020532705618110828,
-          "actual_e_rel": 0.05352877275721892,
-          "reference_bs": 0.6699999999999999,
-          "reference_e_abs": 0.02102855201862458,
-          "reference_e_rel": 0.05463583647081531,
-          "sampling_uncertainty_z_score": 0.9526940274512504
+          "quantity": "synchronized + desynchronized",
+          "sample_count": 500,
+          "actual_count": 170,
+          "actual_bs": 0.34,
+          "actual_e_abs": 0.021184900282984576,
+          "published_bs": 0.33,
+          "difference": 0.010000000000000009
         }
-      ],
-      "paper_validation": true
+      ]
     },
     {
       "system_name": "rossler_network",
       "case_name": "k_sweep",
       "parameter_value": 0.179,
-      "reference_name": "Menck et al. (2013)",
-      "uncertainty_sigma_limit": 3.0,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": null,
       "classification_metrics": null,
-      "attractors": [
+      "attractors": [],
+      "published_reference_name": "Menck et al. (2013)",
+      "published": [
         {
-          "label": "bounded",
-          "actual_bs": 0.38,
-          "actual_e_abs": 0.021707141681944216,
-          "actual_e_rel": 0.07254762501100116,
-          "reference_bs": 0.346,
-          "reference_e_abs": 0.021273645667821018,
-          "reference_e_rel": 0.07602859212697055,
-          "sampling_uncertainty_z_score": 1.1186583278736413
+          "quantity": "synchronized",
+          "sample_count": 500,
+          "actual_count": 204,
+          "actual_bs": 0.408,
+          "actual_e_abs": 0.021978898971513564,
+          "published_bs": 0.346,
+          "difference": 0.062
         },
         {
-          "label": "unbounded",
-          "actual_bs": 0.62,
-          "actual_e_abs": 0.021707141681944216,
-          "actual_e_rel": 0.05679618342470648,
-          "reference_bs": 0.654,
-          "reference_e_abs": 0.021273645667821018,
-          "reference_e_rel": 0.0553001263609331,
-          "sampling_uncertainty_z_score": 1.1186583278736413
+          "quantity": "synchronized + desynchronized",
+          "sample_count": 500,
+          "actual_count": 207,
+          "actual_bs": 0.414,
+          "actual_e_abs": 0.0220274374360705,
+          "published_bs": 0.346,
+          "difference": 0.068
         }
-      ],
-      "paper_validation": true
+      ]
     },
     {
       "system_name": "rossler_network",
       "case_name": "k_sweep",
       "parameter_value": 0.198,
-      "reference_name": "Menck et al. (2013)",
-      "uncertainty_sigma_limit": 3.0,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": null,
       "classification_metrics": null,
-      "attractors": [
+      "attractors": [],
+      "published_reference_name": "Menck et al. (2013)",
+      "published": [
         {
-          "label": "bounded",
-          "actual_bs": 0.442,
-          "actual_e_abs": 0.022209727598509622,
-          "actual_e_rel": 0.06726727939963124,
-          "reference_bs": 0.472,
-          "reference_e_abs": 0.022325590697672478,
-          "reference_e_rel": 0.06509445549041194,
-          "sampling_uncertainty_z_score": 0.9526430913084543
+          "quantity": "synchronized",
+          "sample_count": 500,
+          "actual_count": 240,
+          "actual_bs": 0.48,
+          "actual_e_abs": 0.022342784070030305,
+          "published_bs": 0.472,
+          "difference": 0.008000000000000007
         },
         {
-          "label": "unbounded",
-          "actual_bs": 0.558,
-          "actual_e_abs": 0.022209727598509622,
-          "actual_e_rel": 0.05986843400892496,
-          "reference_bs": 0.528,
-          "reference_e_abs": 0.022325590697672478,
-          "reference_e_rel": 0.06154574548966636,
-          "sampling_uncertainty_z_score": 0.952643091308456
+          "quantity": "synchronized + desynchronized",
+          "sample_count": 500,
+          "actual_count": 240,
+          "actual_bs": 0.48,
+          "actual_e_abs": 0.022342784070030305,
+          "published_bs": 0.472,
+          "difference": 0.008000000000000007
         }
-      ],
-      "paper_validation": true
+      ]
     },
     {
       "system_name": "rossler_network",
       "case_name": "k_sweep",
       "parameter_value": 0.218,
-      "reference_name": "Menck et al. (2013)",
-      "uncertainty_sigma_limit": 3.0,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": null,
       "classification_metrics": null,
-      "attractors": [
+      "attractors": [],
+      "published_reference_name": "Menck et al. (2013)",
+      "published": [
         {
-          "label": "bounded",
-          "actual_bs": 0.502,
-          "actual_e_abs": 0.02236050088884415,
-          "actual_e_rel": 0.06311944030978031,
-          "reference_bs": 0.496,
-          "reference_e_abs": 0.022359964221796064,
-          "reference_e_rel": 0.06350006350009525,
-          "sampling_uncertainty_z_score": 0.1897404544571409
+          "quantity": "synchronized",
+          "sample_count": 500,
+          "actual_count": 269,
+          "actual_bs": 0.538,
+          "actual_e_abs": 0.022296008611408454,
+          "published_bs": 0.496,
+          "difference": 0.04200000000000004
         },
         {
-          "label": "unbounded",
-          "actual_bs": 0.498,
-          "actual_e_abs": 0.02236050088884415,
-          "actual_e_rel": 0.06337242505244779,
-          "reference_bs": 0.504,
-          "reference_e_abs": 0.022359964221796064,
-          "reference_e_rel": 0.0629940788348712,
-          "sampling_uncertainty_z_score": 0.1897404544571409
+          "quantity": "synchronized + desynchronized",
+          "sample_count": 500,
+          "actual_count": 269,
+          "actual_bs": 0.538,
+          "actual_e_abs": 0.022296008611408454,
+          "published_bs": 0.496,
+          "difference": 0.04200000000000004
         }
-      ],
-      "paper_validation": true
+      ]
     },
     {
       "system_name": "rossler_network",
       "case_name": "k_sweep",
       "parameter_value": 0.238,
-      "reference_name": "Menck et al. (2013)",
-      "uncertainty_sigma_limit": 3.0,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": null,
       "classification_metrics": null,
-      "attractors": [
+      "attractors": [],
+      "published_reference_name": "Menck et al. (2013)",
+      "published": [
         {
-          "label": "bounded",
-          "actual_bs": 0.576,
-          "actual_e_abs": 0.022100859711784968,
-          "actual_e_rel": 0.05892556509887897,
-          "reference_bs": 0.594,
-          "reference_e_abs": 0.021961967125009547,
-          "reference_e_rel": 0.058025885318565944,
-          "sampling_uncertainty_z_score": 0.577714129707912
+          "quantity": "synchronized",
+          "sample_count": 500,
+          "actual_count": 293,
+          "actual_bs": 0.586,
+          "actual_e_abs": 0.0220274374360705,
+          "published_bs": 0.594,
+          "difference": -0.008000000000000007
         },
         {
-          "label": "unbounded",
-          "actual_bs": 0.424,
-          "actual_e_abs": 0.022100859711784968,
-          "actual_e_rel": 0.06868028197434452,
-          "reference_bs": 0.406,
-          "reference_e_abs": 0.021961967125009547,
-          "reference_e_rel": 0.07018624063435965,
-          "sampling_uncertainty_z_score": 0.5777141297079103
+          "quantity": "synchronized + desynchronized",
+          "sample_count": 500,
+          "actual_count": 293,
+          "actual_bs": 0.586,
+          "actual_e_abs": 0.0220274374360705,
+          "published_bs": 0.594,
+          "difference": -0.008000000000000007
         }
-      ],
-      "paper_validation": true
+      ]
     },
     {
       "system_name": "rossler_network",
       "case_name": "k_sweep",
       "parameter_value": 0.258,
-      "reference_name": "Menck et al. (2013)",
-      "uncertainty_sigma_limit": 3.0,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": null,
       "classification_metrics": null,
-      "attractors": [
+      "attractors": [],
+      "published_reference_name": "Menck et al. (2013)",
+      "published": [
         {
-          "label": "bounded",
-          "actual_bs": 0.636,
-          "actual_e_abs": 0.02151762068631195,
-          "actual_e_rel": 0.056077215409204434,
-          "reference_bs": 0.628,
-          "reference_e_abs": 0.021615549958305478,
-          "reference_e_rel": 0.05643326479831003,
-          "sampling_uncertainty_z_score": 0.2622964917882115
+          "quantity": "synchronized",
+          "sample_count": 500,
+          "actual_count": 325,
+          "actual_bs": 0.65,
+          "actual_e_abs": 0.02133072900770154,
+          "published_bs": 0.628,
+          "difference": 0.02200000000000002
         },
         {
-          "label": "unbounded",
-          "actual_bs": 0.364,
-          "actual_e_abs": 0.02151762068631195,
-          "actual_e_rel": 0.07412493166611012,
-          "reference_bs": 0.372,
-          "reference_e_abs": 0.021615549958305478,
-          "reference_e_rel": 0.07332355751067665,
-          "sampling_uncertainty_z_score": 0.2622964917882115
+          "quantity": "synchronized + desynchronized",
+          "sample_count": 500,
+          "actual_count": 325,
+          "actual_bs": 0.65,
+          "actual_e_abs": 0.02133072900770154,
+          "published_bs": 0.628,
+          "difference": 0.02200000000000002
         }
-      ],
-      "paper_validation": true
+      ]
     },
     {
       "system_name": "rossler_network",
       "case_name": "k_sweep",
       "parameter_value": 0.278,
-      "reference_name": "Menck et al. (2013)",
-      "uncertainty_sigma_limit": 3.0,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": null,
       "classification_metrics": null,
-      "attractors": [
+      "attractors": [],
+      "published_reference_name": "Menck et al. (2013)",
+      "published": [
         {
-          "label": "bounded",
-          "actual_bs": 0.674,
-          "actual_e_abs": 0.020963015050321363,
-          "actual_e_rel": 0.05447347107028433,
-          "reference_bs": 0.656,
-          "reference_e_abs": 0.02124448163641561,
-          "reference_e_rel": 0.05521576303742327,
-          "sampling_uncertainty_z_score": 0.6030985042827934
+          "quantity": "synchronized",
+          "sample_count": 500,
+          "actual_count": 352,
+          "actual_bs": 0.704,
+          "actual_e_abs": 0.020414896521902825,
+          "published_bs": 0.656,
+          "difference": 0.04799999999999993
         },
         {
-          "label": "unbounded",
-          "actual_bs": 0.326,
-          "actual_e_abs": 0.020963015050321363,
-          "actual_e_rel": 0.07832604499879574,
-          "reference_bs": 0.344,
-          "reference_e_abs": 0.02124448163641561,
-          "reference_e_rel": 0.07624928516630233,
-          "sampling_uncertainty_z_score": 0.6030985042827915
+          "quantity": "synchronized + desynchronized",
+          "sample_count": 500,
+          "actual_count": 352,
+          "actual_bs": 0.704,
+          "actual_e_abs": 0.020414896521902825,
+          "published_bs": 0.656,
+          "difference": 0.04799999999999993
         }
-      ],
-      "paper_validation": true
+      ]
     },
     {
       "system_name": "rossler_network",
       "case_name": "k_sweep",
       "parameter_value": 0.297,
-      "reference_name": "Menck et al. (2013)",
-      "uncertainty_sigma_limit": 3.0,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": null,
       "classification_metrics": null,
-      "attractors": [
+      "attractors": [],
+      "published_reference_name": "Menck et al. (2013)",
+      "published": [
         {
-          "label": "bounded",
-          "actual_bs": 0.73,
-          "actual_e_abs": 0.019854470529329156,
-          "actual_e_rel": 0.052342392259021375,
-          "reference_bs": 0.694,
-          "reference_e_abs": 0.020608930103234373,
-          "reference_e_rel": 0.0536828127095019,
-          "sampling_uncertainty_z_score": 1.2579971018575717
+          "quantity": "synchronized",
+          "sample_count": 500,
+          "actual_count": 379,
+          "actual_bs": 0.758,
+          "actual_e_abs": 0.019153902996517445,
+          "published_bs": 0.694,
+          "difference": 0.06400000000000006
         },
         {
-          "label": "unbounded",
-          "actual_bs": 0.27,
-          "actual_e_abs": 0.019854470529329156,
-          "actual_e_rel": 0.08606629658238704,
-          "reference_bs": 0.30600000000000005,
-          "reference_e_abs": 0.020608930103234373,
-          "reference_e_rel": 0.08084520834544431,
-          "sampling_uncertainty_z_score": 1.2579971018575717
+          "quantity": "synchronized + desynchronized",
+          "sample_count": 500,
+          "actual_count": 379,
+          "actual_bs": 0.758,
+          "actual_e_abs": 0.019153902996517445,
+          "published_bs": 0.694,
+          "difference": 0.06400000000000006
         }
-      ],
-      "paper_validation": true
+      ]
     },
     {
       "system_name": "rossler_network",
       "case_name": "k_sweep",
       "parameter_value": 0.317,
-      "reference_name": "Menck et al. (2013)",
-      "uncertainty_sigma_limit": 3.0,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": null,
       "classification_metrics": null,
-      "attractors": [
+      "attractors": [],
+      "published_reference_name": "Menck et al. (2013)",
+      "published": [
         {
-          "label": "bounded",
-          "actual_bs": 0.75,
-          "actual_e_abs": 0.019364916731037084,
-          "actual_e_rel": 0.051639777949432225,
-          "reference_bs": 0.69,
-          "reference_e_abs": 0.02068332661831747,
-          "reference_e_rel": 0.05383819020581655,
-          "sampling_uncertainty_z_score": 2.1176177494381356
+          "quantity": "synchronized",
+          "sample_count": 500,
+          "actual_count": 369,
+          "actual_bs": 0.738,
+          "actual_e_abs": 0.01966499427917537,
+          "published_bs": 0.69,
+          "difference": 0.04800000000000004
         },
         {
-          "label": "unbounded",
-          "actual_bs": 0.25,
-          "actual_e_abs": 0.019364916731037084,
-          "actual_e_rel": 0.08944271909999159,
-          "reference_bs": 0.31000000000000005,
-          "reference_e_abs": 0.02068332661831747,
-          "reference_e_rel": 0.08032193289024987,
-          "sampling_uncertainty_z_score": 2.1176177494381356
+          "quantity": "synchronized + desynchronized",
+          "sample_count": 500,
+          "actual_count": 386,
+          "actual_bs": 0.772,
+          "actual_e_abs": 0.018762515822778138,
+          "published_bs": 0.69,
+          "difference": 0.08200000000000007
         }
-      ],
-      "paper_validation": true
+      ]
     }
   ],
-  "paper_validation": true
+  "provenance": {
+    "execution_target": "cpu",
+    "device": "Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz",
+    "source_commit": "a41b15c4d22e2521113aa2cd1efcf9f901225283",
+    "source_tree_modified": false,
+    "generated": "2026-12-21"
+  }
 }

@@ -7,8 +7,9 @@ Outputs both PNG (for docs) and PDF (for thesis) using separate styling utilitie
 # pyright: basic
 
 import json
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 import matplotlib.pyplot as plt
 
@@ -65,17 +66,37 @@ from thesis_utils.thesis_plots_utils import (
 
 configure_thesis_style()
 
-ARTIFACTS_DIR = Path(__file__).parent.parent.parent / "artifacts"
-RESULTS_DIR = ARTIFACTS_DIR / "results"
-THESIS_CASE_STUDIES_DIR = ARTIFACTS_DIR / "case_studies"
-DOCS_ASSETS_DIR = Path(__file__).parent.parent.parent / "docs" / "assets" / "case_studies"
+PROJECT_ROOT = Path(__file__).parent.parent.parent
+ARTIFACTS_DIR = PROJECT_ROOT / "artifacts"
 
 
-def ensure_directories() -> None:
-    """Create artifact directories if they don't exist."""
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    THESIS_CASE_STUDIES_DIR.mkdir(parents=True, exist_ok=True)
-    DOCS_ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+@dataclass(frozen=True)
+class ArtifactDirectories:
+    """Where one artifact entry writes its JSON, thesis PDFs and docs PNGs."""
+
+    results: Path
+    thesis_case_studies: Path
+    docs_assets: Path
+
+    def ensure(self) -> None:
+        """Create the directories if they don't exist."""
+        for directory in (self.results, self.thesis_case_studies, self.docs_assets):
+            directory.mkdir(parents=True, exist_ok=True)
+
+    def pairs(self, other: "ArtifactDirectories") -> list[tuple[Path, Path]]:
+        """Corresponding directories of ``self`` and ``other``."""
+        return [
+            (self.results, other.results),
+            (self.thesis_case_studies, other.thesis_case_studies),
+            (self.docs_assets, other.docs_assets),
+        ]
+
+
+PUBLISHED_DIRECTORIES = ArtifactDirectories(
+    results=ARTIFACTS_DIR / "results",
+    thesis_case_studies=ARTIFACTS_DIR / "case_studies",
+    docs_assets=PROJECT_ROOT / "docs" / "assets" / "case_studies",
+)
 
 
 def generate_single_point_artifacts(
@@ -89,6 +110,9 @@ def generate_single_point_artifacts(
     hidden_phase_space_labels: list[str] | None = None,
     trajectory_y_ticks: list[float] | None = None,
     artifact_suffix: str = "",
+    *,
+    directories: ArtifactDirectories,
+    provenance: dict[str, Any],
 ) -> None:
     """Generate artifacts for a single-point basin stability test.
 
@@ -106,8 +130,10 @@ def generate_single_point_artifacts(
     :param trajectory_y_ticks: Explicit y-axis tick values applied to every trajectory subplot.
     :param artifact_suffix: Appended to the filename prefix (e.g. ``"_gpu"``) so this run's
         artifacts don't overwrite another run's for the same system/case name.
+    :param directories: Directories to write into.
+    :param provenance: Recorded under ``"provenance"`` in the comparison JSON.
     """
-    ensure_directories()
+    directories.ensure()
 
     system_name = comparison.system_name
     case_name = comparison.case_name
@@ -117,9 +143,9 @@ def generate_single_point_artifacts(
     palette = LORENZ_PALETTE if system_name == "lorenz" else None
     thesis_palette = THESIS_LORENZ_PALETTE if system_name == "lorenz" else None
 
-    json_path = RESULTS_DIR / f"{prefix}_comparison.json"
+    json_path = directories.results / f"{prefix}_comparison.json"
     with open(json_path, "w") as f:
-        json.dump(comparison.to_dict(), f, indent=2)
+        json.dump({**comparison.to_dict(), "provenance": provenance}, f, indent=2)
     print(f"  Written: {json_path}")
 
     docs_plotter = DocsPlotter(bse)
@@ -130,7 +156,7 @@ def generate_single_point_artifacts(
     docs_plotter.plot_basin_stability_bars(ax=ax)
     docs_recolor_axes(ax, palette)
     fig.subplots_adjust(**DOCS_PLOT_MARGINS)
-    docs_export(fig, f"{prefix}_basin_stability.png", DOCS_ASSETS_DIR)
+    docs_export(fig, f"{prefix}_basin_stability.png", directories.docs_assets)
 
     fig, ax = plt.subplots()
     thesis_plotter.plot_basin_stability_bars(ax=ax)
@@ -140,7 +166,7 @@ def generate_single_point_artifacts(
     thesis_export(
         fig,
         f"{prefix}_basin_stability.pdf",
-        THESIS_CASE_STUDIES_DIR,
+        directories.thesis_case_studies,
         width=THESIS_HALF_WIDTH_CM,
         height=THESIS_HALF_HEIGHT_CM,
     )
@@ -150,7 +176,7 @@ def generate_single_point_artifacts(
     docs_plotter.plot_state_space(ax=ax)
     docs_recolor_axes(ax, palette)
     fig.subplots_adjust(**DOCS_PLOT_MARGINS)
-    docs_export(fig, f"{prefix}_state_space.png", DOCS_ASSETS_DIR)
+    docs_export(fig, f"{prefix}_state_space.png", directories.docs_assets)
 
     fig, ax = plt.subplots()
     thesis_plotter.plot_state_space(ax=ax)
@@ -163,7 +189,7 @@ def generate_single_point_artifacts(
     thesis_export(
         fig,
         f"{prefix}_state_space.pdf",
-        THESIS_CASE_STUDIES_DIR,
+        directories.thesis_case_studies,
         width=THESIS_HALF_WIDTH_CM,
         height=THESIS_HALF_HEIGHT_CM,
     )
@@ -173,7 +199,7 @@ def generate_single_point_artifacts(
     docs_plotter.plot_feature_space(ax=ax)
     docs_recolor_axes(ax, palette)
     fig.subplots_adjust(**DOCS_PLOT_MARGINS)
-    docs_export(fig, f"{prefix}_feature_space.png", DOCS_ASSETS_DIR)
+    docs_export(fig, f"{prefix}_feature_space.png", directories.docs_assets)
 
     fig, ax = plt.subplots()
     thesis_plotter.plot_feature_space(ax=ax)
@@ -187,7 +213,7 @@ def generate_single_point_artifacts(
     thesis_export(
         fig,
         f"{prefix}_feature_space.pdf",
-        THESIS_CASE_STUDIES_DIR,
+        directories.thesis_case_studies,
         width=THESIS_HALF_WIDTH_CM,
         height=THESIS_HALF_HEIGHT_CM,
     )
@@ -200,7 +226,7 @@ def generate_single_point_artifacts(
             y_limits=trajectory_y_limits,
         )
         docs_recolor_stacked_figure(fig, palette)
-        docs_export(fig, f"{prefix}_trajectories.png", DOCS_ASSETS_DIR)
+        docs_export(fig, f"{prefix}_trajectories.png", directories.docs_assets)
 
         fig = thesis_plotter.plot_templates_trajectories(
             plotted_var=trajectory_state,
@@ -217,7 +243,7 @@ def generate_single_point_artifacts(
         thesis_export(
             fig,
             f"{prefix}_trajectories.pdf",
-            THESIS_CASE_STUDIES_DIR,
+            directories.thesis_case_studies,
             width=THESIS_HALF_WIDTH_CM,
             height=THESIS_HALF_HEIGHT_CM,
         )
@@ -229,7 +255,7 @@ def generate_single_point_artifacts(
             y_var=phase_space_axes[1],
         )
         docs_recolor_figure(fig, palette)
-        docs_export(fig, f"{prefix}_phase_space.png", DOCS_ASSETS_DIR)
+        docs_export(fig, f"{prefix}_phase_space.png", directories.docs_assets)
 
         fig = thesis_plotter.plot_templates_phase_space(
             x_var=phase_space_axes[0],
@@ -244,7 +270,7 @@ def generate_single_point_artifacts(
         thesis_export(
             fig,
             f"{prefix}_phase_space.pdf",
-            THESIS_CASE_STUDIES_DIR,
+            directories.thesis_case_studies,
             width=THESIS_HALF_WIDTH_CM,
             height=THESIS_HALF_HEIGHT_CM,
         )
@@ -261,6 +287,9 @@ def generate_unsupervised_artifacts(
     hidden_phase_space_labels: list[str] | None = None,
     trajectory_y_ticks: list[float] | None = None,
     artifact_suffix: str = "",
+    *,
+    directories: ArtifactDirectories,
+    provenance: dict[str, Any],
 ) -> None:
     """Generate artifacts for an unsupervised clustering test.
 
@@ -278,8 +307,10 @@ def generate_unsupervised_artifacts(
     :param trajectory_y_ticks: Explicit y-axis tick values applied to every trajectory subplot.
     :param artifact_suffix: Appended to the filename prefix (e.g. ``"_gpu"``) so this run's
         artifacts don't overwrite another run's for the same system/case name.
+    :param directories: Directories to write into.
+    :param provenance: Recorded under ``"provenance"`` in the comparison JSON.
     """
-    ensure_directories()
+    directories.ensure()
 
     system_name = comparison.system_name
     case_name = comparison.case_name
@@ -289,9 +320,9 @@ def generate_unsupervised_artifacts(
     palette = LORENZ_PALETTE if system_name == "lorenz" else None
     thesis_palette = THESIS_LORENZ_PALETTE if system_name == "lorenz" else None
 
-    json_path = RESULTS_DIR / f"{prefix}_comparison.json"
+    json_path = directories.results / f"{prefix}_comparison.json"
     with open(json_path, "w") as f:
-        json.dump(comparison.to_dict(), f, indent=2)
+        json.dump({**comparison.to_dict(), "provenance": provenance}, f, indent=2)
     print(f"  Written: {json_path}")
 
     docs_plotter = DocsPlotter(bse)
@@ -302,7 +333,7 @@ def generate_unsupervised_artifacts(
     docs_plotter.plot_basin_stability_bars(ax=ax)
     docs_recolor_axes(ax, palette)
     fig.subplots_adjust(**DOCS_PLOT_MARGINS)
-    docs_export(fig, f"{prefix}_basin_stability.png", DOCS_ASSETS_DIR)
+    docs_export(fig, f"{prefix}_basin_stability.png", directories.docs_assets)
 
     fig, ax = plt.subplots()
     thesis_plotter.plot_basin_stability_bars(ax=ax)
@@ -312,7 +343,7 @@ def generate_unsupervised_artifacts(
     thesis_export(
         fig,
         f"{prefix}_basin_stability.pdf",
-        THESIS_CASE_STUDIES_DIR,
+        directories.thesis_case_studies,
         width=THESIS_HALF_WIDTH_CM,
         height=THESIS_HALF_HEIGHT_CM,
     )
@@ -322,7 +353,7 @@ def generate_unsupervised_artifacts(
     docs_plotter.plot_state_space(ax=ax)
     docs_recolor_axes(ax, palette)
     fig.subplots_adjust(**DOCS_PLOT_MARGINS)
-    docs_export(fig, f"{prefix}_state_space.png", DOCS_ASSETS_DIR)
+    docs_export(fig, f"{prefix}_state_space.png", directories.docs_assets)
 
     fig, ax = plt.subplots()
     thesis_plotter.plot_state_space(ax=ax)
@@ -335,7 +366,7 @@ def generate_unsupervised_artifacts(
     thesis_export(
         fig,
         f"{prefix}_state_space.pdf",
-        THESIS_CASE_STUDIES_DIR,
+        directories.thesis_case_studies,
         width=THESIS_HALF_WIDTH_CM,
         height=THESIS_HALF_HEIGHT_CM,
     )
@@ -345,7 +376,7 @@ def generate_unsupervised_artifacts(
     docs_plotter.plot_feature_space(ax=ax)
     docs_recolor_axes(ax, palette)
     fig.subplots_adjust(**DOCS_PLOT_MARGINS)
-    docs_export(fig, f"{prefix}_feature_space.png", DOCS_ASSETS_DIR)
+    docs_export(fig, f"{prefix}_feature_space.png", directories.docs_assets)
 
     fig, ax = plt.subplots()
     thesis_plotter.plot_feature_space(ax=ax)
@@ -359,7 +390,7 @@ def generate_unsupervised_artifacts(
     thesis_export(
         fig,
         f"{prefix}_feature_space.pdf",
-        THESIS_CASE_STUDIES_DIR,
+        directories.thesis_case_studies,
         width=THESIS_HALF_WIDTH_CM,
         height=THESIS_HALF_HEIGHT_CM,
     )
@@ -372,7 +403,7 @@ def generate_unsupervised_artifacts(
             y_limits=trajectory_y_limits,
         )
         docs_recolor_stacked_figure(fig, palette)
-        docs_export(fig, f"{prefix}_trajectories.png", DOCS_ASSETS_DIR)
+        docs_export(fig, f"{prefix}_trajectories.png", directories.docs_assets)
 
         fig = thesis_plotter.plot_templates_trajectories(
             plotted_var=trajectory_state,
@@ -389,7 +420,7 @@ def generate_unsupervised_artifacts(
         thesis_export(
             fig,
             f"{prefix}_trajectories.pdf",
-            THESIS_CASE_STUDIES_DIR,
+            directories.thesis_case_studies,
             width=THESIS_HALF_WIDTH_CM,
             height=THESIS_HALF_HEIGHT_CM,
         )
@@ -401,7 +432,7 @@ def generate_unsupervised_artifacts(
             y_var=phase_space_axes[1],
         )
         docs_recolor_figure(fig, palette)
-        docs_export(fig, f"{prefix}_phase_space.png", DOCS_ASSETS_DIR)
+        docs_export(fig, f"{prefix}_phase_space.png", directories.docs_assets)
 
         fig = thesis_plotter.plot_templates_phase_space(
             x_var=phase_space_axes[0],
@@ -416,7 +447,7 @@ def generate_unsupervised_artifacts(
         thesis_export(
             fig,
             f"{prefix}_phase_space.pdf",
-            THESIS_CASE_STUDIES_DIR,
+            directories.thesis_case_studies,
             width=THESIS_HALF_WIDTH_CM,
             height=THESIS_HALF_HEIGHT_CM,
         )
@@ -428,6 +459,10 @@ def generate_parameter_sweep_artifacts(
     interval: Literal["linear", "log"] = "linear",
     skip_orbit_diagram: bool = False,
     artifact_suffix: str = "",
+    *,
+    parameter_name: str,
+    directories: ArtifactDirectories,
+    provenance: dict[str, Any],
 ) -> None:
     """Generate artifacts for a parameter sweep basin stability test.
 
@@ -440,11 +475,15 @@ def generate_parameter_sweep_artifacts(
     :param skip_orbit_diagram: Skip orbit diagram generation.
     :param artifact_suffix: Appended to the filename prefix (e.g. ``"_gpu"``) so this run's
         artifacts don't overwrite another run's for the same system/case name.
+    :param parameter_name: Short name of the swept parameter, written as ``"parameter_name"``
+        and used as the parameter column heading in the docs tables.
+    :param directories: Directories to write into.
+    :param provenance: Recorded under ``"provenance"`` in the comparison JSON.
     """
     if not comparisons:
         return
 
-    ensure_directories()
+    directories.ensure()
 
     system_name = comparisons[0].system_name
     case_name = comparisons[0].case_name
@@ -454,23 +493,15 @@ def generate_parameter_sweep_artifacts(
     palette = LORENZ_PALETTE if system_name == "lorenz" else None
     thesis_palette = THESIS_LORENZ_PALETTE if system_name == "lorenz" else None
 
-    is_paper_validation = comparisons[0].paper_validation if comparisons else False
-
-    data: dict[
-        str,
-        str
-        | float
-        | bool
-        | list[dict[str, str | float | list[dict[str, str | float | bool]] | None]],
-    ] = {
+    data: dict[str, Any] = {
         "system_name": system_name,
         "case_name": case_name,
+        "parameter_name": parameter_name,
         "parameter_results": [c.to_dict() for c in comparisons],
+        "provenance": provenance,
     }
-    if is_paper_validation:
-        data["paper_validation"] = True
 
-    json_path = RESULTS_DIR / f"{prefix}_comparison.json"
+    json_path = directories.results / f"{prefix}_comparison.json"
     with open(json_path, "w") as f:
         json.dump(data, f, indent=2)
     print(f"  Written: {json_path}")
@@ -484,7 +515,7 @@ def generate_parameter_sweep_artifacts(
         param_name = fig.axes[0].get_xlabel() if fig.axes else ""  # type: ignore[union-attr]
         suffix = f"_{param_name}" if len(figs) > 1 else ""
         docs_recolor_figure(fig, palette)
-        docs_export(fig, f"{prefix}_basin_stability_variation{suffix}.png", DOCS_ASSETS_DIR)
+        docs_export(fig, f"{prefix}_basin_stability_variation{suffix}.png", directories.docs_assets)
 
     # Parameter stability plots (thesis PDF)
     figs = thesis_plotter.plot_parameter_stability(interval=interval)
@@ -498,7 +529,7 @@ def generate_parameter_sweep_artifacts(
         thesis_export(
             fig,
             f"{prefix}_basin_stability_variation{suffix}.pdf",
-            THESIS_CASE_STUDIES_DIR,
+            directories.thesis_case_studies,
             width=THESIS_HALF_WIDTH_CM,
             height=THESIS_HALF_HEIGHT_CM,
         )
@@ -519,7 +550,7 @@ def generate_parameter_sweep_artifacts(
             param_name = fig.axes[0].get_xlabel() if fig.axes else ""  # type: ignore[union-attr]
             suffix = f"_{param_name}" if len(figs) > 1 else ""
             docs_recolor_figure(fig, palette)
-            docs_export(fig, f"{prefix}_bifurcation_diagram{suffix}.png", DOCS_ASSETS_DIR)
+            docs_export(fig, f"{prefix}_bifurcation_diagram{suffix}.png", directories.docs_assets)
 
         # Orbit diagram (thesis PDF)
         figs = thesis_plotter.plot_orbit_diagram(interval=interval, dof=dof)
@@ -533,7 +564,7 @@ def generate_parameter_sweep_artifacts(
             thesis_export(
                 fig,
                 f"{prefix}_bifurcation_diagram{suffix}.pdf",
-                THESIS_CASE_STUDIES_DIR,
+                directories.thesis_case_studies,
                 width=THESIS_HALF_WIDTH_CM,
                 height=THESIS_HALF_HEIGHT_CM,
             )

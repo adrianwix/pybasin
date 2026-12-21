@@ -2,8 +2,8 @@
   "system_name": "duffing",
   "case_name": "case1",
   "parameter_value": null,
-  "reference_name": "Stored reference",
-  "uncertainty_sigma_limit": 1.96,
+  "reference_name": "Stored pybasin reference",
+  "uncertainty_sigma_limit": 2.5758293035489,
   "classification_metrics": {
     "f1_per_class": {
       "$\\bar{y}_1$": 1.0,
@@ -65,6 +65,10 @@
   "attractors": [
     {
       "label": "$\\bar{y}_1$",
+      "sample_count": 4000,
+      "actual_count": 782,
+      "reference_count": 782,
+      "agreement_count": 782,
       "actual_bs": 0.1955,
       "actual_e_abs": 0.006270561179033341,
       "actual_e_rel": 0.03575992699260758,
@@ -75,6 +79,10 @@
     },
     {
       "label": "$\\bar{y}_2$",
+      "sample_count": 4000,
+      "actual_count": 1978,
+      "reference_count": 1978,
+      "agreement_count": 1978,
       "actual_bs": 0.4945,
       "actual_e_abs": 0.007905215841455565,
       "actual_e_rel": 0.022484687520664393,
@@ -85,6 +93,10 @@
     },
     {
       "label": "$\\bar{y}_3$",
+      "sample_count": 4000,
+      "actual_count": 110,
+      "reference_count": 110,
+      "agreement_count": 110,
       "actual_bs": 0.0275,
       "actual_e_abs": 0.0025857179853959323,
       "actual_e_rel": 0.09534625892455924,
@@ -95,6 +107,10 @@
     },
     {
       "label": "$\\bar{y}_4$",
+      "sample_count": 4000,
+      "actual_count": 105,
+      "reference_count": 105,
+      "agreement_count": 105,
       "actual_bs": 0.02625,
       "actual_e_abs": 0.002527891290186348,
       "actual_e_rel": 0.09759000729485333,
@@ -105,6 +121,10 @@
     },
     {
       "label": "$\\bar{y}_5$",
+      "sample_count": 4000,
+      "actual_count": 1025,
+      "reference_count": 1025,
+      "agreement_count": 1025,
       "actual_bs": 0.25625,
       "actual_e_abs": 0.006902643288987198,
       "actual_e_rel": 0.031234752377721213,
@@ -113,5 +133,12 @@
       "reference_e_rel": 0.031234752377721213,
       "sampling_uncertainty_z_score": 0.0
     }
-  ]
+  ],
+  "provenance": {
+    "execution_target": "cpu",
+    "device": "Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz",
+    "source_commit": "a41b15c4d22e2521113aa2cd1efcf9f901225283",
+    "source_tree_modified": false,
+    "generated": "2026-12-21"
+  }
 }

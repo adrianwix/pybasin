@@ -67,9 +67,10 @@ Maximum and standard deviation of position:
 ## Case 1: Baseline Results (Supervised)
 
 Results below compare the CPU-forced regression run against the same pipeline run end-to-end
-on GPU (sampling, integration via `JaxSolver`, and classification via the GPU-backed
-`KNeighborsClassifier` with real cuML) -- see
-[`tests/integration/duffing/test_duffing_gpu.py`](https://github.com/adrianwix/pybasin/blob/main/tests/integration/duffing/test_duffing_gpu.py).
+on an NVIDIA GeForce RTX 2080 Ti GPU (sampling, integration via `JaxSolver`, and classification via the GPU-backed
+`KNeighborsClassifier` with real cuML). Both execution targets are parametrized in
+[`tests/integration/duffing/test_duffing.py`](https://github.com/adrianwix/pybasin/blob/main/tests/integration/duffing/test_duffing.py)
+and read the same initial conditions through `CsvSampler`.
 
 {{ cpu_gpu_tabs("duffing_case1", [
     ("Basin Stability", "duffing_case1_basin_stability.png"),
@@ -86,7 +87,7 @@ on GPU (sampling, integration via `JaxSolver`, and classification via the GPU-ba
 
 ## Case 2: Unsupervised Clustering with Template Relabeling
 
-This case demonstrates unsupervised attractor discovery using DBSCAN clustering, followed by relabeling using KNN template matching to assign meaningful attractor names. The GPU tab runs the same DBSCAN + KNN-template relabeling pipeline end-to-end on GPU via cuML/`JaxSolver`.
+This case demonstrates unsupervised attractor discovery using DBSCAN clustering, followed by relabeling using KNN template matching to assign meaningful attractor names. The GPU tab runs the same DBSCAN + KNN-template relabeling pipeline end-to-end on an NVIDIA GeForce RTX 2080 Ti GPU via cuML/`JaxSolver`.
 
 {{ cpu_gpu_tabs("duffing_case2", [
     ("Basin Stability", "duffing_case2_basin_stability.png"),
