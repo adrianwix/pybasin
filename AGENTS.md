@@ -128,10 +128,10 @@ which package happens to own the case study's source files:
   `packages/<pkg>/benchmarks/<capability>/`): a *specific capability inside that package*
   is the object under test - e.g. `HistogramClusterer`/`PairwiseComparisonClusterer`
   against Attractors.jl's `GroupViaHistogram`/`GroupViaPairwiseComparison` in
-  `packages/pybasin/tests/accuracy/henon_map/` - and the case study used to exercise it is
-  a vehicle, not the point. If the same capability also has edge cases that aren't
-  naturally reachable through any real case study, those get their own accuracy test file
-  next to the case-study ones
+  `packages/pybasin/tests/accuracy/{henon_map,magnetic_pendulum}/` - and the case study
+  used to exercise it is a vehicle, not the point. If the same capability also has edge
+  cases that aren't naturally reachable through any real case study, those get their own
+  accuracy test file next to the case-study ones
   (`packages/pybasin/tests/accuracy/pairwise/test_algorithmic_cases.py`), not folded into
   a case study that doesn't naturally cover them. A package-level Julia project used by
   several accuracy/benchmark scripts within the same package can be shared

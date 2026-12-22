@@ -4,7 +4,8 @@ from test_support import ClassificationMetrics
 
 MIN_MATTHEWS_CORRCOEF = 0.98
 """Lowest Matthews correlation coefficient accepted against the reference labels. 0.98 is
-the maintainer's acceptance level; the measured value is 1.0 for the Hénon map."""
+the maintainer's acceptance level; the measured values are 1.0 for the Hénon map and
+0.9985 for the magnetic pendulum."""
 
 
 def assert_labels_match_reference(metrics: ClassificationMetrics) -> None:
