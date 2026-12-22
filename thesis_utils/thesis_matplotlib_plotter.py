@@ -270,7 +270,8 @@ class MatplotlibPlotter:
         """
         Plot trajectories for the template initial conditions in 2D or 3D phase space.
 
-        Creates a CPU copy of the solver with 10x the original n_steps for smoother
+        Creates a CPU copy of the solver with 10x the original n_steps (when its
+        ``refinable_save_grid`` is true; otherwise the same save grid) for smoother
         visualization. Caching is disabled to avoid polluting the cache with
         visualization-specific integrations.
 
@@ -286,8 +287,9 @@ class MatplotlibPlotter:
 
         base_solver = self.bse.template_integrator.solver or self.bse.solver  # type: ignore[misc]
 
-        # Create CPU copy with 10x n_steps for smoother plots, no caching
-        solver = base_solver.clone(device="cpu", t_steps_factor=10, cache_dir=None)
+        # CPU copy without caching, with a 10x finer save grid where the solver allows it
+        refinement = 10 if base_solver.refinable_save_grid else 1
+        solver = base_solver.clone(device="cpu", t_steps_factor=refinement, cache_dir=None)
 
         # Convert template_y0 list to tensor on solver's device
         template_tensor = torch.tensor(
@@ -371,7 +373,8 @@ class MatplotlibPlotter:
         Each trajectory gets its own row with independent y-axis scaling.
         This handles different amplitudes across attractors cleanly.
 
-        Creates a CPU copy of the solver with 10x the original n_steps for smoother
+        Creates a CPU copy of the solver with 10x the original n_steps (when its
+        ``refinable_save_grid`` is true; otherwise the same save grid) for smoother
         visualization. Caching is disabled to avoid polluting the cache with
         visualization-specific integrations.
 
@@ -386,8 +389,9 @@ class MatplotlibPlotter:
 
         base_solver = self.bse.template_integrator.solver or self.bse.solver  # type: ignore[misc]
 
-        # Create CPU copy with 10x n_steps for smoother plots, no caching
-        solver = base_solver.clone(device="cpu", t_steps_factor=10, cache_dir=None)
+        # CPU copy without caching, with a 10x finer save grid where the solver allows it
+        refinement = 10 if base_solver.refinable_save_grid else 1
+        solver = base_solver.clone(device="cpu", t_steps_factor=refinement, cache_dir=None)
 
         template_tensor = torch.tensor(
             self.bse.template_integrator.template_y0,  # type: ignore[misc]

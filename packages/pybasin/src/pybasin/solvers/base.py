@@ -1,12 +1,12 @@
 import logging
 from abc import ABC, abstractmethod
-from typing import Any, cast
+from typing import Any, ClassVar, cast
 
 import torch
 
 from pybasin.cache_manager import CacheManager
 from pybasin.constants import DEFAULT_CACHE_DIR, UNSET
-from pybasin.protocols import ODESystemProtocol, SolverProtocol
+from pybasin.protocols import ODESystemProtocol, SolverProtocol, TimeDomain, check_time_domain
 from pybasin.solvers.torch_ode_system import ODESystem
 from pybasin.utils import DisplayNameMixin, resolve_cache_dir
 
@@ -24,6 +24,8 @@ class Solver(SolverProtocol, DisplayNameMixin, ABC):
       - The serialized initial conditions (y0),
       - The serialized evaluation time points (t_eval).
     """
+
+    time_domain: ClassVar[TimeDomain] = "continuous"
 
     def __init__(
         self,
@@ -91,6 +93,11 @@ class Solver(SolverProtocol, DisplayNameMixin, ABC):
             else:
                 self.device = dev
 
+    @property
+    def refinable_save_grid(self) -> bool:
+        """Whether :meth:`clone` accepts a ``t_steps_factor`` other than 1."""
+        return True
+
     @abstractmethod
     def clone(
         self,
@@ -103,10 +110,13 @@ class Solver(SolverProtocol, DisplayNameMixin, ABC):
         Create a copy of this solver, optionally overriding device, resolution, or caching.
 
         :param device: Target device ('cpu', 'cuda'). If None, keeps the current device.
-        :param t_steps_factor: Multiply the number of evaluation points by this factor.
+        :param t_steps_factor: Multiply the number of evaluation points in the same save
+            window by this factor.
         :param cache_dir: Override cache directory. Pass ``None`` to disable caching.
             If not provided, keeps the current setting.
         :return: New solver instance.
+        :raises ValueError: If ``t_steps_factor`` is not 1 and ``refinable_save_grid`` is
+            ``False``.
         """
         pass
 
@@ -133,7 +143,7 @@ class Solver(SolverProtocol, DisplayNameMixin, ABC):
         Solve the ODE system and return the evaluation time points and solution.
         Uses caching to avoid recomputation if the same problem was solved before.
 
-        :param ode_system: An instance of ODESystem.
+        :param ode_system: A system with the same ``time_domain`` as this solver.
         :param y0: Initial conditions with shape (batch, n_dims) where batch is the number
                    of initial conditions and n_dims is the number of state variables.
         :param params: Optional 2-D tensor of shape ``(P, n_params)`` with P parameter
@@ -142,7 +152,9 @@ class Solver(SolverProtocol, DisplayNameMixin, ABC):
             ``(y0[ic], params[p])``. When ``None``, the ODE system's default parameters
             are used for all ICs.
         :return: Tuple (t_eval, y_values) where y_values has shape ``(B*P, n_dims, t_steps)``.
+        :raises TypeError: If ``ode_system.time_domain`` differs from the solver's.
         """
+        check_time_domain(self, ode_system)
         if y0.ndim != 2:
             raise ValueError(
                 f"y0 must be 2D with shape (batch, n_dims), got shape {y0.shape}. "

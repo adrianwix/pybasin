@@ -1,9 +1,7 @@
 {
   "system_name": "henon_map",
   "method_name": "histogram",
-  "execution_target": "cpu",
   "reference_name": "Attractors.jl",
-  "uncertainty_sigma_limit": 1.96,
   "classification_metrics": {
     "f1_per_class": {
       "0": 1.0,
@@ -32,6 +30,10 @@
   "attractors": [
     {
       "label": "0",
+      "sample_count": 1000,
+      "actual_count": 422,
+      "reference_count": 422,
+      "agreement_count": 422,
       "actual_bs": 0.422,
       "actual_e_abs": 0.01561781034588396,
       "actual_e_rel": 0.04867923835112355,
@@ -42,6 +44,10 @@
     },
     {
       "label": "24",
+      "sample_count": 1000,
+      "actual_count": 578,
+      "reference_count": 578,
+      "agreement_count": 578,
       "actual_bs": 0.578,
       "actual_e_abs": 0.015617810345883958,
       "actual_e_rel": 0.04159451654038515,
@@ -50,5 +56,12 @@
       "reference_e_rel": 0.04159451654038515,
       "sampling_uncertainty_z_score": 0.0
     }
-  ]
+  ],
+  "provenance": {
+    "execution_target": "cpu",
+    "device": "Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz",
+    "source_commit": "6d32ad2da1d3cb59c5bebf23c10cef2373b6c45b",
+    "source_tree_modified": false,
+    "generated": "2026-12-22"
+  }
 }

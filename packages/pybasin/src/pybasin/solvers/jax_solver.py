@@ -10,7 +10,7 @@ using JAX-native ODE systems.
 
 import logging
 from collections.abc import Callable
-from typing import Any, cast, overload
+from typing import Any, ClassVar, cast, overload
 
 import jax
 import jax.numpy as jnp
@@ -31,7 +31,7 @@ from jax import Array
 from pybasin.cache_manager import CacheManager
 from pybasin.constants import DEFAULT_CACHE_DIR, UNSET
 from pybasin.jax_utils import get_jax_device, jax_to_torch, torch_to_jax
-from pybasin.protocols import ODESystemProtocol, SolverProtocol
+from pybasin.protocols import ODESystemProtocol, SolverProtocol, TimeDomain, check_time_domain
 from pybasin.solvers.jax_ode_system import JaxODESystem
 from pybasin.utils import DisplayNameMixin, resolve_cache_dir
 
@@ -91,10 +91,9 @@ class JaxSolver(SolverProtocol, DisplayNameMixin):
 
     .. note::
 
-       When using ``solver_args``, the integration time points are baked into
-       ``saveat.ts`` at construction time. The ``t_steps_factor`` parameter of
-       :meth:`clone` has no effect in this mode — the actual integration still
-       uses the original ``saveat``.
+       When using ``solver_args``, the integration time points are fixed by
+       ``saveat.ts`` at construction time, so ``refinable_save_grid`` is ``False`` and
+       :meth:`clone` accepts only ``t_steps_factor=1``.
 
     ```python
     from diffrax import Dopri5, ODETerm, PIDController, SaveAt
@@ -113,6 +112,8 @@ class JaxSolver(SolverProtocol, DisplayNameMixin):
     )
     ```
     """
+
+    time_domain: ClassVar[TimeDomain] = "continuous"
 
     @overload
     def __init__(
@@ -239,6 +240,12 @@ class JaxSolver(SolverProtocol, DisplayNameMixin):
         # PyTorch device for output tensors
         self.device = torch.device("cuda:0" if self.jax_device.platform == "gpu" else "cpu")
 
+    @property
+    def refinable_save_grid(self) -> bool:
+        """Whether :meth:`clone` accepts a ``t_steps_factor`` other than 1: ``False`` in
+        ``solver_args`` mode, where ``saveat`` fixes the save grid."""
+        return self.solver_args is None
+
     def clone(
         self,
         *,
@@ -250,22 +257,22 @@ class JaxSolver(SolverProtocol, DisplayNameMixin):
         Create a copy of this solver, optionally overriding device, resolution, or caching.
 
         :param device: Target device ('cpu', 'cuda', 'gpu'). If None, keeps the current device.
-        :param t_steps_factor: Multiply the number of evaluation points by this factor.
-            Ignored for ``solver_args`` mode (saveat is baked in at construction time).
+        :param t_steps_factor: Multiply the number of evaluation points in the same save
+            window by this factor.
         :param cache_dir: Override cache directory. Pass ``None`` to disable caching.
             If not provided, keeps the current setting.
         :return: New JaxSolver instance.
+        :raises ValueError: If ``t_steps_factor`` is not 1 in ``solver_args`` mode.
         """
         effective_cache_dir = self._cache_dir if cache_dir is UNSET else cache_dir
         effective_device = device or self._device_str
 
+        if t_steps_factor != 1 and not self.refinable_save_grid:
+            raise ValueError(
+                "JaxSolver in solver_args mode has a fixed save grid (saveat); "
+                "t_steps_factor must be 1. Check refinable_save_grid before refining."
+            )
         if self.solver_args is not None:
-            if t_steps_factor > 1:
-                logger.warning(
-                    "[JaxSolver] t_steps_factor=%d ignored in solver_args mode "
-                    "(saveat is baked in at construction time)",
-                    t_steps_factor,
-                )
             new_solver = JaxSolver(
                 solver_args=self.solver_args,
                 cache_dir=effective_cache_dir,  # type: ignore[arg-type]
@@ -320,7 +327,9 @@ class JaxSolver(SolverProtocol, DisplayNameMixin):
             are used for all ICs (equivalent to a single-row params).
         :return: Tuple (t_eval, y_values) as PyTorch tensors where y_values has shape
             ``(B*P, n_dims, t_steps)``.
+        :raises TypeError: If ``ode_system`` is not a continuous-time system.
         """
+        check_time_domain(self, ode_system)
         if y0.ndim != 2:
             raise ValueError(
                 f"y0 must be 2D with shape (batch, n_dims), got shape {y0.shape}. "

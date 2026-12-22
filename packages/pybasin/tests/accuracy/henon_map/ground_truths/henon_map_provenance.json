@@ -1,0 +1,23 @@
+{
+  "bin_range": [
+    -10,
+    40,
+    90,
+    140,
+    190,
+    240
+  ],
+  "pairwise_threshold": 1.0,
+  "recorded_states": 200,
+  "seed": 12444,
+  "generated_with": {
+    "julia": "1.12.6",
+    "packages": {
+      "DynamicalSystems": "3.6.7",
+      "StateSpaceSets": "2.5.5",
+      "Attractors": "1.38.4",
+      "ComplexityMeasures": "3.9.0"
+    }
+  },
+  "n": 1000
+}

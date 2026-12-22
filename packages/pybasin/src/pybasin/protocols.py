@@ -15,6 +15,14 @@ import torch
 
 from pybasin.constants import DEFAULT_CACHE_DIR, UNSET
 
+type TimeDomain = Literal["continuous", "discrete"]
+"""How a system advances in time: ``"continuous"`` systems define a right-hand side
+``ode(t, y, p)`` and are integrated; ``"discrete"`` systems define a map ``step(y, p)``
+and are iterated."""
+
+DYNAMICS_METHOD: dict[TimeDomain, str] = {"continuous": "ode", "discrete": "step"}
+"""Name of the method that defines a system's dynamics, per time domain."""
+
 
 @runtime_checkable
 class SklearnClassifier(Protocol):
@@ -91,17 +99,21 @@ class FixedFeatureGeometryPredictor(Protocol):
 
 @runtime_checkable
 class ODESystemProtocol(Protocol):
-    """Protocol defining the common interface for ODE systems.
+    """Protocol defining the common interface for dynamical systems.
 
-    Implementations: ODESystem (PyTorch-based), JaxODESystem (JAX-based).
+    Implementations: ODESystem (PyTorch), JaxODESystem (JAX) and NumpyODESystem (NumPy)
+    for continuous-time systems, DiscreteMapSystem (PyTorch) for discrete maps.
 
-    Both implementations satisfy this protocol via structural typing (no explicit inheritance needed).
-    This allows generic code to work with either implementation.
+    The implementations satisfy this protocol via structural typing (no explicit
+    inheritance needed). This allows generic code to work with any of them.
 
-    :ivar params: Parameter dictionary for the ODE system.
+    :ivar params: Parameter dictionary for the system.
+    :ivar time_domain: ``"continuous"`` or ``"discrete"``. A solver only accepts systems
+        of its own ``time_domain``.
     """
 
     params: Any
+    time_domain: ClassVar[TimeDomain]
 
     def to(self, device: Any) -> "ODESystemProtocol":
         """Move the ODE system to the specified device.
@@ -116,9 +128,11 @@ class ODESystemProtocol(Protocol):
 
     def get_str(self) -> str:
         """
-        Returns a string representation of the ODE system with its parameters.
+        Returns a string representation of the system with its parameters.
 
-        Used for caching and logging purposes.
+        Used for caching and logging purposes. It must change whenever the dynamics change:
+        it includes the source of the method that defines them (``ode`` or ``step``) and
+        any constructor setting that the dynamics depend on.
 
         :return: A human-readable description of the ODE system and its parameters.
         """
@@ -144,9 +158,21 @@ class SolverProtocol(Protocol):
     though classes may inherit from it to declare conformance explicitly.
 
     :ivar device: Device for output tensors.
+    :ivar time_domain: ``"continuous"`` or ``"discrete"``. :meth:`integrate` raises
+        ``TypeError`` for a system of the other time domain.
     """
 
     device: torch.device
+    time_domain: ClassVar[TimeDomain]
+
+    @property
+    def refinable_save_grid(self) -> bool:
+        """Whether :meth:`clone` can refine the save grid (``t_steps_factor`` other than 1).
+
+        ``False`` when the saved time points are fixed: the integer iterates of a discrete
+        map, or a save grid passed to the backend at construction.
+        """
+        ...
 
     def __init__(
         self,
@@ -179,13 +205,14 @@ class SolverProtocol(Protocol):
         self, ode_system: ODESystemProtocol, y0: torch.Tensor, params: torch.Tensor | None = None
     ) -> tuple[torch.Tensor, torch.Tensor]:
         """
-        Solve the ODE system and return the evaluation time points and solution.
+        Solve the system and return the evaluation time points and solution.
 
-        :param ode_system: An instance of an ODE system (ODESystem or JaxODESystem).
+        :param ode_system: A system whose ``time_domain`` equals this solver's.
         :param y0: Initial conditions with shape (batch, n_dims).
         :param params: Optional parameter array. When ``None``, the solver calls
             ``ode_system.params_to_array()`` to obtain the default parameters.
         :return: Tuple (t_eval, y_values) where y_values has shape (t_steps, batch, n_dims).
+        :raises TypeError: If ``ode_system.time_domain`` differs from the solver's.
         """
         ...
 
@@ -200,10 +227,27 @@ class SolverProtocol(Protocol):
         Create a copy of this solver, optionally overriding device, resolution, or caching.
 
         :param device: Target device ('cpu', 'cuda', 'gpu'). If None, keeps the current device.
-        :param t_steps_factor: Multiply the number of evaluation points by this factor
-            (e.g. 10 for smoother plotting). Defaults to 1 (no change).
+        :param t_steps_factor: Multiply the number of evaluation points in the same save
+            window by this factor (e.g. 10 for smoother plotting). Defaults to 1 (no change).
         :param cache_dir: Override cache directory. Pass ``None`` to disable caching.
             If not provided, keeps the current setting.
         :return: New solver instance.
+        :raises ValueError: If ``t_steps_factor`` is not 1 and ``refinable_save_grid`` is
+            ``False``.
         """
         ...
+
+
+def check_time_domain(solver: SolverProtocol, system: ODESystemProtocol) -> None:
+    """Raise if ``solver`` cannot advance ``system`` in time.
+
+    :param solver: The solver about to integrate or iterate ``system``.
+    :param system: The system to advance.
+    :raises TypeError: If the two declare different ``time_domain`` values.
+    """
+    if system.time_domain != solver.time_domain:
+        raise TypeError(
+            f"{type(solver).__name__} advances {solver.time_domain}-time systems, but "
+            f"{type(system).__name__} is a {system.time_domain}-time system. Use a solver "
+            f"whose time_domain is {system.time_domain!r}."
+        )

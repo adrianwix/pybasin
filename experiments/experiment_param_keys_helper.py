@@ -13,6 +13,7 @@ from typing import Any, ClassVar, TypedDict, cast, get_args, is_typeddict
 import jax.numpy as jnp
 from jax import Array
 
+from pybasin.protocols import TimeDomain
 from pybasin.utils import AutoGetStrMixin
 
 # ── Local copy of JaxODESystem with __init_subclass__ built in ───────────────
@@ -20,6 +21,7 @@ from pybasin.utils import AutoGetStrMixin
 
 class JaxODESystem[P](AutoGetStrMixin):
     PARAM_KEYS: ClassVar[tuple[str, ...]] = ()
+    time_domain: ClassVar[TimeDomain] = "continuous"
 
     def __init_subclass__(cls, **kwargs: Any) -> None:
         super().__init_subclass__(**kwargs)

@@ -617,6 +617,87 @@ def cpu_gpu_tabs(
     return f'=== "CPU"\n\n{cpu_block}\n\n=== "GPU"\n\n{gpu_block}'
 
 
+def accuracy_cpu_gpu_tabs(case_id: str) -> str:
+    """Render synced CPU/GPU tabs for a package-level numerical-accuracy case.
+
+    :param case_id: Accuracy case id without its target suffix (e.g.
+        ``"henon_map_histogram"``). The records are ``{case_id}_cpu_comparison.json`` and
+        ``{case_id}_gpu_comparison.json``, written by the package accuracy tests with
+        ``--generate-accuracy-artifacts``.
+    :return: Markdown for a synced CPU/GPU tabbed block.
+    """
+
+    def _indent(value: str) -> str:
+        return "\n".join(f"    {line}" if line else "" for line in value.split("\n"))
+
+    cpu_block = _indent(_render_accuracy_record(f"{case_id}_cpu"))
+    gpu_block = _indent(_render_accuracy_record(f"{case_id}_gpu"))
+    return f'=== "CPU"\n\n{cpu_block}\n\n=== "GPU"\n\n{gpu_block}'
+
+
+def _render_accuracy_record(record_id: str) -> str:
+    """Render one label comparison with a reference implementation.
+
+    The record starts with its provenance. The accuracy tests gate on MCC alone, so the
+    record is shown as label agreement (MCC, macro F1, mismatches, confusion matrix) and
+    both labelings' basin fractions with their sampling errors, without a per-class
+    z-score or verdict.
+    """
+    json_path = ARTIFACTS_DIR / f"{record_id}_comparison.json"
+    if not json_path.exists():
+        return (
+            f'!!! warning "Missing Data"\n    Comparison data not found: `{record_id}_comparison.json`\n'
+            "    Run the accuracy tests with `--generate-accuracy-artifacts` to generate."
+        )
+
+    with open(json_path) as f:
+        data: dict[str, Any] = json.load(f)
+
+    metrics: dict[str, Any] = data["classification_metrics"]
+    reference_name = data.get("reference_name", "Reference")
+    f1_per_class: dict[str, float] = metrics["f1_per_class"]
+    labels: list[str] = [str(label) for label in metrics["labels"]]
+    confusion: list[list[int]] = metrics["confusion_matrix"]
+
+    summary_lines: list[str] = [
+        "**Label agreement:**",
+        "",
+        f"- Matthews Correlation Coefficient: {_format_mcc(metrics['matthews_corrcoef'])}",
+        f"- Macro F1: {float(metrics['macro_f1']):.4f}",
+        f"- Paired mismatches: {int(metrics['mismatch_count'])}/{int(metrics['sample_count'])}"
+        f" ({float(metrics['mismatch_rate']):.2%})",
+        "",
+    ]
+
+    confusion_lines: list[str] = [
+        f"| {reference_name} \\ pybasin | " + " | ".join(labels) + " |",
+        "|---|" + "---:|" * len(labels),
+    ]
+    for label, row in zip(labels, confusion, strict=True):
+        confusion_lines.append(f"| {label} | " + " | ".join(str(int(v)) for v in row) + " |")
+
+    table_lines: list[str] = [
+        f"| Attractor | F1 | pybasin BS (e_abs, e_rel) | {reference_name} BS (e_abs, e_rel) |",
+        "|-----------|---:|----------------------------|------------------------------------|",
+    ]
+    for a in data["attractors"]:
+        actual_str = _format_bs_with_errors(a["actual_bs"], a["actual_e_abs"], a["actual_e_rel"])
+        reference_str = _format_bs_with_errors(
+            a["reference_bs"], a["reference_e_abs"], a["reference_e_rel"]
+        )
+        f1 = f1_per_class.get(str(a["label"]), 0.0)
+        table_lines.append(f"| {a['label']} | {f1:.4f} | {actual_str} | {reference_str} |")
+
+    return "\n".join([
+        _render_provenance(data),
+        "",
+        *summary_lines,
+        *confusion_lines,
+        "",
+        *table_lines,
+    ])
+
+
 def _format_mcc(value: Any) -> str:
     """Format an MCC that is NaN when one labeling has a single class."""
     mcc = float(value)
@@ -1287,6 +1368,7 @@ def define_env(env: Any) -> None:
     """
     env.macro(comparison_table, "comparison_table")
     env.macro(cpu_gpu_tabs, "cpu_gpu_tabs")
+    env.macro(accuracy_cpu_gpu_tabs, "accuracy_cpu_gpu_tabs")
     env.macro(load_snippet, "load_snippet")
     env.macro(benchmark_comparison_table, "benchmark_comparison_table")
     env.macro(benchmark_scaling_analysis, "benchmark_scaling_analysis")

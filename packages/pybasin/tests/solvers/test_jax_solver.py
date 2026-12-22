@@ -392,6 +392,34 @@ def test_solver_args_clone_propagates() -> None:
     assert new_solver._cache_dir == solver._cache_dir  # type: ignore[reportPrivateUsage]
 
 
+def test_solver_args_save_grid_is_not_refinable() -> None:
+    """In solver_args mode saveat fixes the save grid, so clone rejects t_steps_factor != 1."""
+    solver = JaxSolver(
+        solver_args={
+            "solver": Dopri5(),
+            "t0": 0,
+            "t1": 1,
+            "dt0": None,
+            "saveat": SaveAt(ts=jnp.linspace(0, 1, 10)),  # type: ignore[reportUnknownMemberType]
+            "stepsize_controller": PIDController(rtol=1e-8, atol=1e-6),
+        },
+        cache_dir=None,
+    )
+
+    assert solver.refinable_save_grid is False
+    with pytest.raises(ValueError, match="t_steps_factor must be 1"):
+        solver.clone(t_steps_factor=10)
+
+
+def test_default_mode_save_grid_is_refinable() -> None:
+    solver = JaxSolver(t_span=(0, 1), t_steps=10, device="cpu", cache_dir=None)
+
+    clone = solver.clone(t_steps_factor=10)
+
+    assert solver.refinable_save_grid is True
+    assert clone.t_steps == 100
+
+
 def test_solver_args_batched(simple_jax_ode: ExponentialDecayJaxODE) -> None:
     """solver_args path works with batched initial conditions."""
     default_p = simple_jax_ode.params_to_array()

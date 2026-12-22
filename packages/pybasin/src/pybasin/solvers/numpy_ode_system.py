@@ -1,8 +1,9 @@
 from abc import ABC, abstractmethod
-from typing import Any, cast
+from typing import Any, ClassVar, cast
 
 import numpy as np
 
+from pybasin.protocols import TimeDomain
 from pybasin.utils import AutoGetStrMixin
 
 
@@ -17,6 +18,8 @@ class NumpyODESystem[P](AutoGetStrMixin, ABC):
 
     Subclasses declare parameters via a ``TypedDict`` type parameter.
     """
+
+    time_domain: ClassVar[TimeDomain] = "continuous"
 
     def __init__(self, params: P) -> None:
         self.params = params

@@ -5,11 +5,12 @@ This module provides a base class for defining ODE systems using pure JAX operat
 enabling JIT compilation and efficient GPU execution without PyTorch callbacks.
 """
 
-from typing import Any, TypeVar, cast
+from typing import Any, ClassVar, TypeVar, cast
 
 import jax.numpy as jnp
 from jax import Array
 
+from pybasin.protocols import TimeDomain
 from pybasin.utils import AutoGetStrMixin
 
 # TypeVar for parameter dictionaries
@@ -62,6 +63,8 @@ class JaxODESystem[P](AutoGetStrMixin):
             return f"MySDE(alpha={self.params['alpha']})"
     ```
     """
+
+    time_domain: ClassVar[TimeDomain] = "continuous"
 
     def __init__(self, params: P) -> None:
         """
