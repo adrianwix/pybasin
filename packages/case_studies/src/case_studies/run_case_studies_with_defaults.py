@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+import torch
 from sklearn.metrics import matthews_corrcoef  # type: ignore[reportMissingTypeStubs]
 
 from case_studies import PROJECT_ROOT
@@ -194,7 +195,9 @@ if __name__ == "__main__":
     print("FRICTION")
     print("=" * 60)
     friction_csv = TESTS_DIR / "friction" / "ground_truths" / "main" / "main_friction.csv"
-    friction_sampler = CsvSampler(friction_csv, coordinate_columns=["x1", "x2"])
+    friction_sampler = CsvSampler(
+        friction_csv, coordinate_columns=["x1", "x2"], dtype=torch.float64
+    )
     bse, _ = friction_main(sampler_override=friction_sampler)
     mcc, cluster_to_gt = compute_mcc(bse, friction_csv, state_dim=2)
     save_and_print_results(

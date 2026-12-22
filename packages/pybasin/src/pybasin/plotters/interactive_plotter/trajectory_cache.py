@@ -48,6 +48,7 @@ class TrajectoryCache:
             bse.template_integrator.integrate(
                 solver=bse.solver,
                 ode_system=bse.ode_system,
+                dtype=bse.sampler.dtype,
             )
 
             if bse.template_integrator.solution is None:

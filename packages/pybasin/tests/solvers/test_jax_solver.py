@@ -53,6 +53,34 @@ def test_jax_solver_batched(simple_jax_ode: ExponentialDecayJaxODE) -> None:
     assert torch.allclose(y[1, :, :] / y[0, :, :], torch.tensor([[2.0]]), atol=1e-5)  # type: ignore[misc]
 
 
+@pytest.mark.parametrize("dtype", [torch.float32, torch.float64])
+def test_jax_solver_integrates_in_y0_dtype(
+    simple_jax_ode: ExponentialDecayJaxODE, dtype: torch.dtype
+) -> None:
+    solver = JaxSolver(
+        t_span=(0, 1), t_steps=10, device="cpu", rtol=1e-12, atol=1e-12, cache_dir=None
+    )
+
+    t, y = solver.integrate(simple_jax_ode, torch.tensor([[1.0]], dtype=dtype))
+
+    assert t.dtype == dtype
+    assert y.dtype == dtype
+    expected = math.exp(-1.0)
+    tolerance = 1e-10 if dtype == torch.float64 else 1e-5
+    assert y[0, 0, -1].item() == pytest.approx(expected, abs=tolerance)  # type: ignore[misc]
+
+
+def test_jax_solver_float64_leaves_jax_default_precision(
+    simple_jax_ode: ExponentialDecayJaxODE,
+) -> None:
+    solver = JaxSolver(t_span=(0, 1), t_steps=10, device="cpu", cache_dir=None)
+    default_dtype = jnp.ones(1).dtype  # pyright: ignore[reportUnknownMemberType]
+
+    solver.integrate(simple_jax_ode, torch.tensor([[1.0]], dtype=torch.float64))
+
+    assert jnp.ones(1).dtype == default_dtype  # pyright: ignore[reportUnknownMemberType]
+
+
 def test_jax_solver_y0_shape_validation(simple_jax_ode: ExponentialDecayJaxODE) -> None:
     solver = JaxSolver(t_span=(0, 1), t_steps=10, device="cpu", cache_dir=None)
 

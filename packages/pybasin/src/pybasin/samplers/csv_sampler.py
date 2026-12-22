@@ -27,6 +27,8 @@ class CsvSampler:
         coordinate_columns: list[str],
         label_column: str | None = None,
         device: str | None = None,
+        *,
+        dtype: torch.dtype | None = None,
     ):
         """Initialize the CSV sampler.
 
@@ -36,6 +38,8 @@ class CsvSampler:
         :param label_column: Column name containing ground truth labels (e.g., "label").
             If None, no labels are loaded.
         :param device: Device to use ('cuda', 'cpu', or None for auto-detect).
+        :param dtype: Floating-point dtype of the samples and the fitted region. ``None``
+            means ``torch.float32``.
         """
         self.csv_path = Path(csv_path)
         if not self.csv_path.exists():
@@ -51,9 +55,7 @@ class CsvSampler:
 
         self._coordinate_columns = coordinate_columns
         self._label_column = label_column
-        self._data: np.ndarray[tuple[int, int], np.dtype[np.float32]] = df[
-            coordinate_columns
-        ].values.astype(np.float32)  # type: ignore[reportUnknownMemberType]
+        data = np.asarray(df[coordinate_columns], dtype=np.float64)  # pyright: ignore[reportUnknownArgumentType]
 
         if label_column is not None:
             if label_column not in df.columns:
@@ -69,20 +71,16 @@ class CsvSampler:
         resolved_device = (
             device if device is not None else ("cuda:0" if torch.cuda.is_available() else "cpu")
         )
-        min_limits: list[float] = list(self._data.min(axis=0).tolist())  # type: ignore[reportUnknownMemberType, reportUnknownArgumentType]
-        max_limits: list[float] = list(self._data.max(axis=0).tolist())  # type: ignore[reportUnknownMemberType, reportUnknownArgumentType]
+        self._tensor_data = torch.tensor(
+            data,  # type: ignore[reportUnknownMemberType]
+            dtype=dtype if dtype is not None else torch.float32,
+            device=resolved_device,
+        )
         self.region: Region = BoxRegion(
-            torch.tensor(min_limits, dtype=torch.float32, device=resolved_device),
-            torch.tensor(max_limits, dtype=torch.float32, device=resolved_device),
+            self._tensor_data.min(dim=0).values, self._tensor_data.max(dim=0).values
         )
         self.device: torch.device = self.region.device
         self.dtype: torch.dtype = self.region.dtype
-
-        self._tensor_data = torch.tensor(
-            self._data,  # type: ignore[reportUnknownMemberType]
-            dtype=torch.float32,
-            device=resolved_device,
-        )
 
     def __repr__(self) -> str:
         return f"CsvSampler({self.csv_path.name}, n={self.n_samples})"
@@ -95,7 +93,7 @@ class CsvSampler:
     @property
     def n_samples(self) -> int:
         """Return the total number of samples in the CSV file."""
-        return len(self._data)
+        return len(self._tensor_data)
 
     def sample(self, n: int | None = None, *, seed: int | None = None) -> Tensor:
         """Return samples from the CSV file.

@@ -490,6 +490,8 @@ class BasinStabilityEstimator:
         """Build a ``(P, n_params)`` parameter tensor from run configurations.
 
         Column order follows the TypedDict field declaration order of ``ode_system.params``.
+        The tensor has the sampler's dtype, so parameters reach the solver at the same
+        precision as the initial conditions.
 
         :param run_configs: List of RunConfig objects from a StudyParams iterator.
         :return: Tensor of shape ``(P, n_params)`` where each row is one parameter combination.
@@ -499,7 +501,7 @@ class BasinStabilityEstimator:
         base_vals: list[float] = [float(v) for v in params_dict.values()]
         rows: list[torch.Tensor] = []
         for rc in run_configs:
-            row = torch.tensor(base_vals)
+            row = torch.tensor(base_vals, dtype=self.sampler.dtype)
             for key, val in rc.study_label.items():
                 row[param_names.index(key)] = float(val)
             rows.append(row)
@@ -527,12 +529,15 @@ class BasinStabilityEstimator:
                     self.template_integrator.integrate,
                     self.solver,
                     self.ode_system,
+                    self.y0.dtype,
                 )
                 t, y = main_future.result()
                 template_future.result()
         else:
             if self.template_integrator is not None:
-                self.template_integrator.integrate(solver=self.solver, ode_system=self.ode_system)
+                self.template_integrator.integrate(
+                    solver=self.solver, ode_system=self.ode_system, dtype=self.y0.dtype
+                )
             t, y = self.solver.integrate(self.ode_system, self.y0, params)  # type: ignore[arg-type]
         return t, y
 

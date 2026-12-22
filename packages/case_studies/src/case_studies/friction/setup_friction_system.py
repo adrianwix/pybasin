@@ -27,7 +27,13 @@ def setup_friction_system() -> SetupProperties:
 
     ode_system = FrictionJaxODE(params)
 
-    sampler = UniformRandomSampler(BoxRegion([-2.0, 0.0], [2.0, 2.0]), device=device)
+    # Double precision: trajectories that settle into stick just before t_span's end reach
+    # the discontinuous stick/slip switch there, and in float32 the adaptive step shrinks to
+    # the time resolution near t = 500 and the solve stalls at the step limit. The sampler's
+    # dtype carries through the solver, the template integration and the parameters.
+    sampler = UniformRandomSampler(
+        BoxRegion([-2.0, 0.0], [2.0, 2.0]), device=device, dtype=torch.float64
+    )
 
     solver = JaxSolver(
         t_span=(0, 500),
