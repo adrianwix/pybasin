@@ -12,6 +12,14 @@
 
 ---
 
+::: pybasin.predictors.histogram_clusterer.HistogramClusterer
+
+---
+
+::: pybasin.protocols.FixedFeatureGeometryPredictor
+
+---
+
 ::: pybasin.predictors.kneighbors_classifier.KNeighborsClassifier
 
 ---

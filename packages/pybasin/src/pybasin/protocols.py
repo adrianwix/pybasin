@@ -75,6 +75,21 @@ class FeatureNameAware(Protocol):
 
 
 @runtime_checkable
+class FixedFeatureGeometryPredictor(Protocol):
+    """Protocol for predictors whose decisions are tied to fixed feature coordinates.
+
+    Such a predictor (e.g. ``HistogramClusterer``, whose bin edges are given in the
+    units of specific feature columns) declares ``requires_fixed_feature_geometry =
+    True`` as a class variable. ``BasinStabilityEstimator`` then uses no feature
+    selector unless one is passed, rejects an explicitly passed selector, and
+    rejects a feature extractor whose ``rescales_features`` is ``True``, because
+    either would change what each feature column measures from run to run.
+    """
+
+    requires_fixed_feature_geometry: ClassVar[bool]
+
+
+@runtime_checkable
 class ODESystemProtocol(Protocol):
     """Protocol defining the common interface for ODE systems.
 

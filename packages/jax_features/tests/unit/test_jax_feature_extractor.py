@@ -209,3 +209,8 @@ def test_jax_feature_extractor_feature_names_raises_before_extraction():
 
     with pytest.raises(RuntimeError, match="Feature configuration not initialized"):
         _ = extractor.feature_names
+
+
+@pytest.mark.parametrize("normalize", [True, False])
+def test_jax_feature_extractor_rescales_features_reports_normalize(normalize: bool):
+    assert JaxFeatureExtractor(normalize=normalize).rescales_features is normalize

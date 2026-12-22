@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd  # type: ignore[import-untyped]
 import torch
 from sklearn.base import BaseEstimator, is_classifier, is_regressor  # type: ignore[import-untyped]
+from sklearn.pipeline import Pipeline  # type: ignore[import-untyped]
 
 from pybasin.constants import DEFAULT_STEADY_FRACTION
 from pybasin.feature_extractors import DefaultFeatureExtractor
@@ -21,6 +22,7 @@ from pybasin.protocols import (
     UNSET,
     FeatureNameAware,
     FeatureSelectorProtocol,
+    FixedFeatureGeometryPredictor,
     ODESystemProtocol,
     SklearnClassifier,
     SklearnClusterer,
@@ -58,6 +60,24 @@ except ImportError:
 warnings.filterwarnings("ignore", message="os.fork\\(\\) was called")
 
 logger = logging.getLogger(__name__)
+
+
+def _requires_fixed_feature_geometry(predictor: object) -> bool:
+    """Whether ``predictor``, or the estimator it wraps, declares fixed feature geometry.
+
+    Looks through a ``Pipeline`` to its final step and through a meta-estimator's
+    ``estimator`` attribute (e.g. ``TunedClusterer``), since either passes the features
+    it receives on to the wrapped predictor.
+    """
+    if isinstance(predictor, FixedFeatureGeometryPredictor) and bool(
+        predictor.requires_fixed_feature_geometry
+    ):
+        return True
+    if isinstance(predictor, Pipeline):
+        steps = cast(list[tuple[str, object]], predictor.steps)
+        return len(steps) > 0 and _requires_fixed_feature_geometry(steps[-1][1])
+    inner = getattr(predictor, "estimator", None)
+    return isinstance(inner, BaseEstimator) and _requires_fixed_feature_geometry(inner)
 
 
 class BasinStabilityEstimator:
@@ -100,7 +120,9 @@ class BasinStabilityEstimator:
                       from sampler.
         :param feature_extractor: The FeatureExtractor object to extract features from trajectories.
                                  If None, defaults to DefaultFeatureExtractor (a fixed statistical
-                                 feature set computed per state variable).
+                                 feature set computed per state variable), constructed with
+                                 ``normalize=False`` when the predictor requires fixed feature
+                                 geometry (see ``FixedFeatureGeometryPredictor``).
         :param predictor: Any sklearn-compatible estimator (classifier or clusterer).
                          Classifiers (``is_classifier(predictor)`` is True) require a
                          ``template_integrator`` for supervised learning. Clusterers
@@ -112,8 +134,9 @@ class BasinStabilityEstimator:
                                    initial conditions, labels, and ODE params for training.
         :param feature_selector: Feature selector that accepts and returns
                                 ``torch.Tensor`` objects. Defaults to
-                                ``DefaultFeatureSelector()``. Pass ``None`` to
-                                disable filtering. Use
+                                ``DefaultFeatureSelector()``, or to no selector when
+                                the predictor requires fixed feature geometry. Pass
+                                ``None`` to disable filtering. Use
                                 ``SklearnFeatureSelectorAdapter`` with sklearn
                                 selectors.
         :param detect_unbounded: Enable unboundedness detection before feature extraction (default: True).
@@ -130,7 +153,9 @@ class BasinStabilityEstimator:
                     Does not seed feature extraction or the predictor; use ``pybasin.set_seed()``
                     for whole-pipeline reproducibility.
         :raises TypeError: If ``predictor`` is a regressor.
-        :raises ValueError: If ``predictor`` is a classifier but no ``template_integrator`` is provided.
+        :raises ValueError: If ``predictor`` is a classifier but no ``template_integrator`` is provided,
+            or if ``predictor`` requires fixed feature geometry and ``feature_selector`` is
+            given or ``feature_extractor.rescales_features`` is ``True``.
         """
         self.n = int(n)
         self.ode_system = ode_system
@@ -155,8 +180,12 @@ class BasinStabilityEstimator:
                 device=str(sampler.device),
             )
 
+        fixed_geometry = predictor is not None and _requires_fixed_feature_geometry(predictor)
+
         if feature_selector is UNSET:
-            self.feature_selector: FeatureSelectorProtocol | None = DefaultFeatureSelector()
+            self.feature_selector: FeatureSelectorProtocol | None = (
+                None if fixed_geometry else DefaultFeatureSelector()
+            )
         elif feature_selector is None:
             self.feature_selector = None
         else:
@@ -179,7 +208,7 @@ class BasinStabilityEstimator:
         )
 
         if feature_extractor is None:
-            feature_extractor = DefaultFeatureExtractor()
+            feature_extractor = DefaultFeatureExtractor(normalize=not fixed_geometry)
 
         self.feature_extractor = feature_extractor
 
@@ -195,6 +224,8 @@ class BasinStabilityEstimator:
                 search=MinClusterSizeSearch(),
             )
         self.predictor = predictor
+
+        self._check_fixed_feature_geometry()
 
         if is_classifier(self.predictor) and template_integrator is None:
             raise ValueError(
@@ -215,6 +246,29 @@ class BasinStabilityEstimator:
     def result(self) -> StudyResult | None:
         """The last computed StudyResult, or None if run() has not been called."""
         return self._result
+
+    def _check_fixed_feature_geometry(self) -> None:
+        """Reject a feature selector or a rescaling extractor for a fixed-geometry predictor."""
+        if not _requires_fixed_feature_geometry(self.predictor):
+            return
+        predictor_name = type(self.predictor).__name__
+        if self.feature_selector is not None:
+            raise ValueError(
+                f"{predictor_name} requires fixed feature geometry, so feature_selector must "
+                f"be None (its default for this predictor), got "
+                f"{type(self.feature_selector).__name__}. A feature selector is refit for "
+                "every parameter group and can keep a different subset of columns each time, "
+                f"which changes what each feature axis of {predictor_name} measures."
+            )
+        if self.feature_extractor.rescales_features:
+            extractor_name = type(self.feature_extractor).__name__
+            raise ValueError(
+                f"{predictor_name} requires fixed feature geometry, but {extractor_name} "
+                "rescales features with statistics fitted to the data "
+                "(rescales_features=True), so the same trajectory gets different feature "
+                f"values in different runs. Construct {extractor_name} with normalize=False, "
+                "or use a feature extractor whose rescales_features is False."
+            )
 
     def run(self, parallel_integration: bool = True) -> StudyResult:
         """
@@ -258,6 +312,8 @@ class BasinStabilityEstimator:
         :param parallel_integration: If ``True``, run template and main integration concurrently.
         :return: List of one StudyResult per parameter combination (length 1 for single run).
         """
+        self._check_fixed_feature_geometry()
+
         timer = StepTimer()
         timer.start()
 

@@ -51,6 +51,19 @@ class FeatureExtractor(ABC):
         pass
 
     @property
+    def rescales_features(self) -> bool:
+        """Whether :meth:`extract_features` rescales its output with statistics fitted to the data.
+
+        ``True`` means a feature's value depends on the data the extractor was fitted
+        on (for example a z-score whose mean and standard deviation come from the
+        first batch), so the same trajectory can map to different feature values in
+        different runs. ``False`` means features are reported in the units the
+        extractor computes them in. The base class returns ``False``; extractors with
+        data-fitted normalization return ``True`` when it is enabled.
+        """
+        return False
+
+    @property
     def feature_names(self) -> list[str]:
         """Return the list of feature names.
 

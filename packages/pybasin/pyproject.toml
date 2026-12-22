@@ -65,3 +65,4 @@ build-backend = "uv_build"
 testpaths = ["tests"]
 pythonpath = ["src"]
 addopts = ["--strict-markers", "--strict-config", "-ra", "-q", "--no-header", "--tb=short"]
+markers = ["gpu: requires a CUDA GPU; skips when none is available"]

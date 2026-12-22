@@ -138,6 +138,11 @@ class TsfreshFeatureExtractor(FeatureExtractor):
 
         self.kind_to_fc_parameters: dict[int, dict[str, Any] | Any] | None = kind_to_fc_parameters
 
+    @property
+    def rescales_features(self) -> bool:
+        """``True`` when ``normalize`` is set: features pass through a fitted ``StandardScaler``."""
+        return self.normalize
+
     def reset_scaler(self) -> None:
         """Reset the scaler to unfitted state.
 

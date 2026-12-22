@@ -3,8 +3,10 @@
 Every predictor in ``pybasin.predictors`` that has a CPU (sklearn) and GPU (cuML)
 implementation resolves its backend through :func:`resolve_backend` and converts
 data at its boundary through :func:`to_native`/:func:`from_native`/:func:`to_numpy`.
-These are the only device-crossing call sites for this feature -- no clusterer or
-classifier does its own ``.to(device)``/``.cpu()``/``.numpy()`` internally.
+Predictors that compute in torch on the input's device return their results through
+:func:`mirror_tensor`. These are the only device-crossing call sites for this
+feature -- no clusterer or classifier does its own ``.to(device)``/``.cpu()``/``.numpy()``
+internally.
 """
 
 from __future__ import annotations
@@ -27,6 +29,7 @@ from pybasin._device_backend import (
     TArray,
     device_kind,
     from_native,
+    mirror_tensor,
     to_native,
     to_numpy,
 )
@@ -39,6 +42,7 @@ __all__ = [
     "UnsupportedConfigurationError",
     "assign_noise_to_clusters",
     "from_native",
+    "mirror_tensor",
     "require_supported",
     "resolve_backend",
     "standardize",
