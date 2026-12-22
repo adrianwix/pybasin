@@ -1,19 +1,20 @@
 {
   "system_name": "pendulum",
   "case_name": "case2",
+  "parameter_name": "T",
   "parameter_results": [
     {
       "system_name": "pendulum",
       "case_name": "case2",
       "parameter_value": 0.01,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.2048452050105634,
       "classification_metrics": {
         "f1_per_class": {
           "FP": 1.0
         },
         "macro_f1": 1.0,
-        "matthews_corrcoef": 0.0,
+        "matthews_corrcoef": 1.0,
         "labels": [
           "FP"
         ],
@@ -29,6 +30,10 @@
       "attractors": [
         {
           "label": "FP",
+          "sample_count": 2000,
+          "actual_count": 2000,
+          "reference_count": 2000,
+          "agreement_count": 2000,
           "actual_bs": 1.0,
           "actual_e_abs": 0.0,
           "actual_e_rel": 0.022360679774997897,
@@ -43,14 +48,14 @@
       "system_name": "pendulum",
       "case_name": "case2",
       "parameter_value": 0.060000000000000005,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.2048452050105634,
       "classification_metrics": {
         "f1_per_class": {
           "FP": 1.0
         },
         "macro_f1": 1.0,
-        "matthews_corrcoef": 0.0,
+        "matthews_corrcoef": 1.0,
         "labels": [
           "FP"
         ],
@@ -66,6 +71,10 @@
       "attractors": [
         {
           "label": "FP",
+          "sample_count": 2000,
+          "actual_count": 2000,
+          "reference_count": 2000,
+          "agreement_count": 2000,
           "actual_bs": 1.0,
           "actual_e_abs": 0.0,
           "actual_e_rel": 0.022360679774997897,
@@ -80,14 +89,14 @@
       "system_name": "pendulum",
       "case_name": "case2",
       "parameter_value": 0.11,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.2048452050105634,
       "classification_metrics": {
         "f1_per_class": {
           "FP": 1.0
         },
         "macro_f1": 1.0,
-        "matthews_corrcoef": 0.0,
+        "matthews_corrcoef": 1.0,
         "labels": [
           "FP"
         ],
@@ -103,6 +112,10 @@
       "attractors": [
         {
           "label": "FP",
+          "sample_count": 2000,
+          "actual_count": 2000,
+          "reference_count": 2000,
+          "agreement_count": 2000,
           "actual_bs": 1.0,
           "actual_e_abs": 0.0,
           "actual_e_rel": 0.022360679774997897,
@@ -117,8 +130,8 @@
       "system_name": "pendulum",
       "case_name": "case2",
       "parameter_value": 0.16000000000000003,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.2048452050105634,
       "classification_metrics": {
         "f1_per_class": {
           "FP": 1.0,
@@ -147,6 +160,10 @@
       "attractors": [
         {
           "label": "FP",
+          "sample_count": 2000,
+          "actual_count": 979,
+          "reference_count": 979,
+          "agreement_count": 979,
           "actual_bs": 0.4895,
           "actual_e_abs": 0.011177874350698346,
           "actual_e_rel": 0.03196013860502966,
@@ -157,6 +174,10 @@
         },
         {
           "label": "LC",
+          "sample_count": 2000,
+          "actual_count": 1021,
+          "reference_count": 1021,
+          "agreement_count": 1021,
           "actual_bs": 0.5105,
           "actual_e_abs": 0.011177874350698346,
           "actual_e_rel": 0.03129587719622029,
@@ -171,8 +192,8 @@
       "system_name": "pendulum",
       "case_name": "case2",
       "parameter_value": 0.21000000000000002,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.2048452050105634,
       "classification_metrics": {
         "f1_per_class": {
           "FP": 1.0,
@@ -201,6 +222,10 @@
       "attractors": [
         {
           "label": "FP",
+          "sample_count": 2000,
+          "actual_count": 796,
+          "reference_count": 796,
+          "agreement_count": 796,
           "actual_bs": 0.398,
           "actual_e_abs": 0.010945227270367666,
           "actual_e_rel": 0.03544406025041679,
@@ -211,6 +236,10 @@
         },
         {
           "label": "LC",
+          "sample_count": 2000,
+          "actual_count": 1204,
+          "reference_count": 1204,
+          "agreement_count": 1204,
           "actual_bs": 0.602,
           "actual_e_abs": 0.010945227270367666,
           "actual_e_rel": 0.02881952088521175,
@@ -225,8 +254,8 @@
       "system_name": "pendulum",
       "case_name": "case2",
       "parameter_value": 0.26,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.2048452050105634,
       "classification_metrics": {
         "f1_per_class": {
           "FP": 1.0,
@@ -255,6 +284,10 @@
       "attractors": [
         {
           "label": "FP",
+          "sample_count": 2000,
+          "actual_count": 686,
+          "reference_count": 686,
+          "agreement_count": 686,
           "actual_bs": 0.343,
           "actual_e_abs": 0.010614871643124094,
           "actual_e_rel": 0.038180177416060626,
@@ -265,6 +298,10 @@
         },
         {
           "label": "LC",
+          "sample_count": 2000,
+          "actual_count": 1314,
+          "reference_count": 1314,
+          "agreement_count": 1314,
           "actual_bs": 0.657,
           "actual_e_abs": 0.010614871643124094,
           "actual_e_rel": 0.027586862953412266,
@@ -279,8 +316,8 @@
       "system_name": "pendulum",
       "case_name": "case2",
       "parameter_value": 0.31000000000000005,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.2048452050105634,
       "classification_metrics": {
         "f1_per_class": {
           "FP": 1.0,
@@ -309,6 +346,10 @@
       "attractors": [
         {
           "label": "FP",
+          "sample_count": 2000,
+          "actual_count": 577,
+          "reference_count": 577,
+          "agreement_count": 577,
           "actual_bs": 0.2885,
           "actual_e_abs": 0.010130837823201,
           "actual_e_rel": 0.04163054471218133,
@@ -319,6 +360,10 @@
         },
         {
           "label": "LC",
+          "sample_count": 2000,
+          "actual_count": 1423,
+          "reference_count": 1423,
+          "agreement_count": 1423,
           "actual_bs": 0.7115,
           "actual_e_abs": 0.010130837823201,
           "actual_e_rel": 0.0265092566603795,
@@ -333,8 +378,8 @@
       "system_name": "pendulum",
       "case_name": "case2",
       "parameter_value": 0.36000000000000004,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.2048452050105634,
       "classification_metrics": {
         "f1_per_class": {
           "FP": 1.0,
@@ -363,6 +408,10 @@
       "attractors": [
         {
           "label": "FP",
+          "sample_count": 2000,
+          "actual_count": 471,
+          "reference_count": 471,
+          "agreement_count": 471,
           "actual_bs": 0.2355,
           "actual_e_abs": 0.009487880427155477,
           "actual_e_rel": 0.04607756775840914,
@@ -373,6 +422,10 @@
         },
         {
           "label": "LC",
+          "sample_count": 2000,
+          "actual_count": 1529,
+          "reference_count": 1529,
+          "agreement_count": 1529,
           "actual_bs": 0.7645,
           "actual_e_abs": 0.009487880427155478,
           "actual_e_rel": 0.02557385846437822,
@@ -387,8 +440,8 @@
       "system_name": "pendulum",
       "case_name": "case2",
       "parameter_value": 0.41000000000000003,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.2048452050105634,
       "classification_metrics": {
         "f1_per_class": {
           "FP": 1.0,
@@ -417,6 +470,10 @@
       "attractors": [
         {
           "label": "FP",
+          "sample_count": 2000,
+          "actual_count": 417,
+          "reference_count": 417,
+          "agreement_count": 417,
           "actual_bs": 0.2085,
           "actual_e_abs": 0.009083714823793183,
           "actual_e_rel": 0.048970210687439175,
@@ -427,6 +484,10 @@
         },
         {
           "label": "LC",
+          "sample_count": 2000,
+          "actual_count": 1583,
+          "reference_count": 1583,
+          "agreement_count": 1583,
           "actual_bs": 0.7915,
           "actual_e_abs": 0.009083714823793183,
           "actual_e_rel": 0.02513388030837367,
@@ -441,8 +502,8 @@
       "system_name": "pendulum",
       "case_name": "case2",
       "parameter_value": 0.46,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.2048452050105634,
       "classification_metrics": {
         "f1_per_class": {
           "FP": 1.0,
@@ -471,6 +532,10 @@
       "attractors": [
         {
           "label": "FP",
+          "sample_count": 2000,
+          "actual_count": 324,
+          "reference_count": 324,
+          "agreement_count": 324,
           "actual_bs": 0.162,
           "actual_e_abs": 0.008238810593768981,
           "actual_e_rel": 0.05555555555555555,
@@ -481,6 +546,10 @@
         },
         {
           "label": "LC",
+          "sample_count": 2000,
+          "actual_count": 1676,
+          "reference_count": 1676,
+          "agreement_count": 1676,
           "actual_bs": 0.838,
           "actual_e_abs": 0.008238810593768981,
           "actual_e_rel": 0.024426598437301574,
@@ -495,8 +564,8 @@
       "system_name": "pendulum",
       "case_name": "case2",
       "parameter_value": 0.51,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.2048452050105634,
       "classification_metrics": {
         "f1_per_class": {
           "FP": 1.0,
@@ -525,6 +594,10 @@
       "attractors": [
         {
           "label": "FP",
+          "sample_count": 2000,
+          "actual_count": 289,
+          "reference_count": 289,
+          "agreement_count": 289,
           "actual_bs": 0.1445,
           "actual_e_abs": 0.007861925654698091,
           "actual_e_rel": 0.058823529411764705,
@@ -535,6 +608,10 @@
         },
         {
           "label": "LC",
+          "sample_count": 2000,
+          "actual_count": 1711,
+          "reference_count": 1711,
+          "agreement_count": 1711,
           "actual_bs": 0.8555,
           "actual_e_abs": 0.00786192565469809,
           "actual_e_rel": 0.024175473851486187,
@@ -549,8 +626,8 @@
       "system_name": "pendulum",
       "case_name": "case2",
       "parameter_value": 0.56,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.2048452050105634,
       "classification_metrics": {
         "f1_per_class": {
           "FP": 1.0,
@@ -579,6 +656,10 @@
       "attractors": [
         {
           "label": "FP",
+          "sample_count": 2000,
+          "actual_count": 249,
+          "reference_count": 249,
+          "agreement_count": 249,
           "actual_bs": 0.1245,
           "actual_e_abs": 0.007382403064043577,
           "actual_e_rel": 0.06337242505244779,
@@ -589,6 +670,10 @@
         },
         {
           "label": "LC",
+          "sample_count": 2000,
+          "actual_count": 1751,
+          "reference_count": 1751,
+          "agreement_count": 1751,
           "actual_bs": 0.8755,
           "actual_e_abs": 0.007382403064043579,
           "actual_e_rel": 0.023897745234617563,
@@ -603,8 +688,8 @@
       "system_name": "pendulum",
       "case_name": "case2",
       "parameter_value": 0.6100000000000001,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.2048452050105634,
       "classification_metrics": {
         "f1_per_class": {
           "FP": 1.0,
@@ -633,6 +718,10 @@
       "attractors": [
         {
           "label": "FP",
+          "sample_count": 2000,
+          "actual_count": 226,
+          "reference_count": 226,
+          "agreement_count": 226,
           "actual_bs": 0.113,
           "actual_e_abs": 0.0070792301841372555,
           "actual_e_rel": 0.06651901052377393,
@@ -643,6 +732,10 @@
         },
         {
           "label": "LC",
+          "sample_count": 2000,
+          "actual_count": 1774,
+          "reference_count": 1774,
+          "agreement_count": 1774,
           "actual_bs": 0.887,
           "actual_e_abs": 0.007079230184137255,
           "actual_e_rel": 0.02374232208416312,
@@ -657,8 +750,8 @@
       "system_name": "pendulum",
       "case_name": "case2",
       "parameter_value": 0.66,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.2048452050105634,
       "classification_metrics": {
         "f1_per_class": {
           "FP": 1.0,
@@ -687,6 +780,10 @@
       "attractors": [
         {
           "label": "FP",
+          "sample_count": 2000,
+          "actual_count": 177,
+          "reference_count": 177,
+          "agreement_count": 177,
           "actual_bs": 0.0885,
           "actual_e_abs": 0.0063508956061330436,
           "actual_e_rel": 0.07516460280028289,
@@ -697,6 +794,10 @@
         },
         {
           "label": "LC",
+          "sample_count": 2000,
+          "actual_count": 1823,
+          "reference_count": 1823,
+          "agreement_count": 1823,
           "actual_bs": 0.9115,
           "actual_e_abs": 0.006350895606133045,
           "actual_e_rel": 0.023421066418221823,
@@ -711,8 +812,8 @@
       "system_name": "pendulum",
       "case_name": "case2",
       "parameter_value": 0.7100000000000001,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.2048452050105634,
       "classification_metrics": {
         "f1_per_class": {
           "FP": 1.0,
@@ -741,6 +842,10 @@
       "attractors": [
         {
           "label": "FP",
+          "sample_count": 2000,
+          "actual_count": 122,
+          "reference_count": 122,
+          "agreement_count": 122,
           "actual_bs": 0.061,
           "actual_e_abs": 0.005351588549206675,
           "actual_e_rel": 0.09053574604251853,
@@ -751,6 +856,10 @@
         },
         {
           "label": "LC",
+          "sample_count": 2000,
+          "actual_count": 1878,
+          "reference_count": 1878,
+          "agreement_count": 1878,
           "actual_bs": 0.939,
           "actual_e_abs": 0.005351588549206677,
           "actual_e_rel": 0.02307555769970229,
@@ -765,8 +874,8 @@
       "system_name": "pendulum",
       "case_name": "case2",
       "parameter_value": 0.76,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.2048452050105634,
       "classification_metrics": {
         "f1_per_class": {
           "FP": 1.0,
@@ -795,6 +904,10 @@
       "attractors": [
         {
           "label": "FP",
+          "sample_count": 2000,
+          "actual_count": 101,
+          "reference_count": 101,
+          "agreement_count": 101,
           "actual_bs": 0.0505,
           "actual_e_abs": 0.00489641450451246,
           "actual_e_rel": 0.09950371902099892,
@@ -805,6 +918,10 @@
         },
         {
           "label": "LC",
+          "sample_count": 2000,
+          "actual_count": 1899,
+          "reference_count": 1899,
+          "agreement_count": 1899,
           "actual_bs": 0.9495,
           "actual_e_abs": 0.0048964145045124596,
           "actual_e_rel": 0.02294761302738381,
@@ -819,8 +936,8 @@
       "system_name": "pendulum",
       "case_name": "case2",
       "parameter_value": 0.81,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.2048452050105634,
       "classification_metrics": {
         "f1_per_class": {
           "FP": 1.0,
@@ -849,6 +966,10 @@
       "attractors": [
         {
           "label": "FP",
+          "sample_count": 2000,
+          "actual_count": 75,
+          "reference_count": 75,
+          "agreement_count": 75,
           "actual_bs": 0.0375,
           "actual_e_abs": 0.004248161366991607,
           "actual_e_rel": 0.11547005383792514,
@@ -859,6 +980,10 @@
         },
         {
           "label": "LC",
+          "sample_count": 2000,
+          "actual_count": 1925,
+          "reference_count": 1925,
+          "agreement_count": 1925,
           "actual_bs": 0.9625,
           "actual_e_abs": 0.004248161366991606,
           "actual_e_rel": 0.02279211529192759,
@@ -873,8 +998,8 @@
       "system_name": "pendulum",
       "case_name": "case2",
       "parameter_value": 0.8600000000000001,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.2048452050105634,
       "classification_metrics": {
         "f1_per_class": {
           "FP": 1.0,
@@ -903,6 +1028,10 @@
       "attractors": [
         {
           "label": "FP",
+          "sample_count": 2000,
+          "actual_count": 62,
+          "reference_count": 62,
+          "agreement_count": 62,
           "actual_bs": 0.031,
           "actual_e_abs": 0.003875499967746097,
           "actual_e_rel": 0.1270001270001905,
@@ -913,6 +1042,10 @@
         },
         {
           "label": "LC",
+          "sample_count": 2000,
+          "actual_count": 1938,
+          "reference_count": 1938,
+          "agreement_count": 1938,
           "actual_bs": 0.969,
           "actual_e_abs": 0.003875499967746099,
           "actual_e_rel": 0.02271554252121273,
@@ -927,8 +1060,8 @@
       "system_name": "pendulum",
       "case_name": "case2",
       "parameter_value": 0.91,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.2048452050105634,
       "classification_metrics": {
         "f1_per_class": {
           "FP": 1.0,
@@ -957,6 +1090,10 @@
       "attractors": [
         {
           "label": "FP",
+          "sample_count": 2000,
+          "actual_count": 40,
+          "reference_count": 40,
+          "agreement_count": 40,
           "actual_bs": 0.02,
           "actual_e_abs": 0.0031304951684997056,
           "actual_e_rel": 0.15811388300841897,
@@ -967,6 +1104,10 @@
         },
         {
           "label": "LC",
+          "sample_count": 2000,
+          "actual_count": 1960,
+          "reference_count": 1960,
+          "agreement_count": 1960,
           "actual_bs": 0.98,
           "actual_e_abs": 0.003130495168499707,
           "actual_e_rel": 0.022587697572631283,
@@ -981,8 +1122,8 @@
       "system_name": "pendulum",
       "case_name": "case2",
       "parameter_value": 0.9600000000000001,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.2048452050105634,
       "classification_metrics": {
         "f1_per_class": {
           "FP": 1.0,
@@ -1011,6 +1152,10 @@
       "attractors": [
         {
           "label": "FP",
+          "sample_count": 2000,
+          "actual_count": 16,
+          "reference_count": 16,
+          "agreement_count": 16,
           "actual_bs": 0.008,
           "actual_e_abs": 0.0019919839356781974,
           "actual_e_rel": 0.25,
@@ -1021,6 +1166,10 @@
         },
         {
           "label": "LC",
+          "sample_count": 2000,
+          "actual_count": 1984,
+          "reference_count": 1984,
+          "agreement_count": 1984,
           "actual_bs": 0.992,
           "actual_e_abs": 0.001991983935678198,
           "actual_e_rel": 0.022450662753346864,
@@ -1031,5 +1180,12 @@
         }
       ]
     }
-  ]
+  ],
+  "provenance": {
+    "execution_target": "cuda",
+    "device": "NVIDIA GeForce RTX 2080 Ti",
+    "source_commit": "7d81c72f9a3f5cc38392666a1195318d0caaa1fd",
+    "source_tree_modified": false,
+    "generated": "2026-12-21"
+  }
 }

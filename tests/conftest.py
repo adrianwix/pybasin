@@ -4,12 +4,19 @@ from __future__ import annotations
 
 import tests._jax_env  # noqa: F401  # pyright: ignore[reportUnusedImport]
 
+import shutil
+import tempfile
 from dataclasses import dataclass
+from pathlib import Path
 from typing import TYPE_CHECKING, Literal
 
 import pytest
+from test_support import ExecutionTarget, artifact_provenance, source_revision
 
 from tests.integration.artifact_generator import (
+    PROJECT_ROOT,
+    PUBLISHED_DIRECTORIES,
+    ArtifactDirectories,
     generate_parameter_sweep_artifacts,
     generate_single_point_artifacts,
     generate_unsupervised_artifacts,
@@ -47,6 +54,7 @@ class ArtifactEntry:
     :ivar bs_study: BasinStabilityStudy instance (for parameter sweep tests).
     :ivar comparison: Single ComparisonResult (for single-point tests).
     :ivar comparisons: List of ComparisonResult (for parameter sweep tests).
+    :ivar parameter_name: Short name of the swept parameter (for parameter sweep tests).
     :ivar unsupervised_comparison: UnsupervisedComparisonResult (for unsupervised tests).
     :ivar trajectory_state: State variable index for trajectory plot.
     :ivar trajectory_x_limits: X-axis limits (x_min, x_max) for trajectory plot.
@@ -65,6 +73,7 @@ class ArtifactEntry:
     bs_study: BasinStabilityStudy | None = None
     comparison: ComparisonResult | None = None
     comparisons: list[ComparisonResult] | None = None
+    parameter_name: str | None = None
     unsupervised_comparison: UnsupervisedComparisonResult | None = None
     trajectory_state: int = 0
     trajectory_x_limits: tuple[float, float] | dict[str, tuple[float, float]] | None = None
@@ -129,6 +138,7 @@ class ArtifactCollector:
         self,
         bs_study: BasinStabilityStudy,
         comparisons: list[ComparisonResult],
+        parameter_name: str,
         interval: Literal["linear", "log"] = "linear",
         skip_orbit_diagram: bool = False,
         gpu: bool = False,
@@ -137,6 +147,7 @@ class ArtifactCollector:
 
         :param bs_study: The BasinStabilityStudy instance with results.
         :param comparisons: List of ComparisonResult for each parameter point.
+        :param parameter_name: Short name of the swept parameter, e.g. ``"T"`` or ``"rtol"``.
         :param interval: x-axis scale for parameter sweep plots.
         :param skip_orbit_diagram: Skip orbit diagram generation.
         :param gpu: Whether this result came from a GPU-only pipeline test.
@@ -144,6 +155,7 @@ class ArtifactCollector:
         self.entries.append(
             ArtifactEntry(
                 bs_study=bs_study,
+                parameter_name=parameter_name,
                 comparisons=comparisons,
                 interval=interval,
                 skip_orbit_diagram=skip_orbit_diagram,
@@ -209,6 +221,89 @@ def artifact_collector(request: pytest.FixtureRequest) -> ArtifactCollector | No
     return None
 
 
+def _entry_label(entry: ArtifactEntry) -> str:
+    if entry.comparison is not None:
+        return entry.comparison.system_name
+    if entry.unsupervised_comparison is not None:
+        return entry.unsupervised_comparison.system_name
+    if entry.comparisons:
+        return entry.comparisons[0].system_name
+    return "<unknown>"
+
+
+def _publish(staging: ArtifactDirectories, published: ArtifactDirectories) -> None:
+    """Move every staged file into the matching published directory."""
+    published.ensure()
+    for source_dir, target_dir in staging.pairs(published):
+        if not source_dir.exists():
+            continue
+        for path in sorted(source_dir.iterdir()):
+            shutil.move(str(path), str(target_dir / path.name))
+            print(f"  Published: {target_dir / path.name}")
+
+
+def _generate_entry(
+    entry: ArtifactEntry,
+    artifact_suffix: str,
+    gpu_tag: str,
+    directories: ArtifactDirectories,
+    provenance: dict[str, object],
+) -> None:
+    if entry.bse is not None and entry.comparison is not None:
+        print(f"\n📊 {entry.comparison.system_name} - {entry.comparison.case_name}{gpu_tag}")
+        generate_single_point_artifacts(
+            entry.bse,
+            entry.comparison,
+            trajectory_state=entry.trajectory_state,
+            trajectory_x_limits=entry.trajectory_x_limits,
+            trajectory_y_limits=entry.trajectory_y_limits,
+            phase_space_axes=entry.phase_space_axes,
+            hidden_state_space_labels=entry.hidden_state_space_labels,
+            hidden_phase_space_labels=entry.hidden_phase_space_labels,
+            trajectory_y_ticks=entry.trajectory_y_ticks,
+            artifact_suffix=artifact_suffix,
+            directories=directories,
+            provenance=provenance,
+        )
+    elif entry.bse is not None and entry.unsupervised_comparison is not None:
+        print(
+            f"\n📊 {entry.unsupervised_comparison.system_name} - "
+            f"{entry.unsupervised_comparison.case_name} (unsupervised){gpu_tag}"
+        )
+        generate_unsupervised_artifacts(
+            entry.bse,
+            entry.unsupervised_comparison,
+            trajectory_state=entry.trajectory_state,
+            trajectory_x_limits=entry.trajectory_x_limits,
+            trajectory_y_limits=entry.trajectory_y_limits,
+            phase_space_axes=entry.phase_space_axes,
+            hidden_state_space_labels=entry.hidden_state_space_labels,
+            hidden_phase_space_labels=entry.hidden_phase_space_labels,
+            trajectory_y_ticks=entry.trajectory_y_ticks,
+            artifact_suffix=artifact_suffix,
+            directories=directories,
+            provenance=provenance,
+        )
+    elif (
+        entry.bs_study is not None
+        and entry.comparisons is not None
+        and entry.parameter_name is not None
+    ):
+        system_name = entry.comparisons[0].system_name
+        case_name = entry.comparisons[0].case_name
+        print(f"\n📊 {system_name} - {case_name} (parameter sweep){gpu_tag}")
+        generate_parameter_sweep_artifacts(
+            entry.bs_study,
+            entry.comparisons,
+            parameter_name=entry.parameter_name,
+            interval=entry.interval,
+            skip_orbit_diagram=entry.skip_orbit_diagram,
+            artifact_suffix=artifact_suffix,
+            directories=directories,
+            provenance=provenance,
+        )
+
+
 def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
     """Generate artifacts after all tests complete successfully."""
     global _artifact_collector
@@ -228,73 +323,46 @@ def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
     print("Generating documentation artifacts...")
     print(f"{'=' * 60}")
 
+    revision = source_revision(
+        PROJECT_ROOT,
+        (
+            PUBLISHED_DIRECTORIES.results,
+            PUBLISHED_DIRECTORIES.thesis_case_studies,
+            PUBLISHED_DIRECTORIES.docs_assets,
+        ),
+    )
     failed_entries: list[str] = []
     for entry in _artifact_collector.entries:
         artifact_suffix = "_gpu" if entry.gpu else ""
         gpu_tag = " (GPU)" if entry.gpu else ""
-        try:
-            if entry.bse is not None and entry.comparison is not None:
-                print(
-                    f"\n📊 {entry.comparison.system_name} - {entry.comparison.case_name}{gpu_tag}"
-                )
-                generate_single_point_artifacts(
-                    entry.bse,
-                    entry.comparison,
-                    trajectory_state=entry.trajectory_state,
-                    trajectory_x_limits=entry.trajectory_x_limits,
-                    trajectory_y_limits=entry.trajectory_y_limits,
-                    phase_space_axes=entry.phase_space_axes,
-                    hidden_state_space_labels=entry.hidden_state_space_labels,
-                    hidden_phase_space_labels=entry.hidden_phase_space_labels,
-                    trajectory_y_ticks=entry.trajectory_y_ticks,
-                    artifact_suffix=artifact_suffix,
-                )
-            elif entry.bse is not None and entry.unsupervised_comparison is not None:
-                print(
-                    f"\n📊 {entry.unsupervised_comparison.system_name} - "
-                    f"{entry.unsupervised_comparison.case_name} (unsupervised){gpu_tag}"
-                )
-                generate_unsupervised_artifacts(
-                    entry.bse,
-                    entry.unsupervised_comparison,
-                    trajectory_state=entry.trajectory_state,
-                    trajectory_x_limits=entry.trajectory_x_limits,
-                    trajectory_y_limits=entry.trajectory_y_limits,
-                    phase_space_axes=entry.phase_space_axes,
-                    hidden_state_space_labels=entry.hidden_state_space_labels,
-                    hidden_phase_space_labels=entry.hidden_phase_space_labels,
-                    trajectory_y_ticks=entry.trajectory_y_ticks,
-                    artifact_suffix=artifact_suffix,
-                )
-            elif entry.bs_study is not None and entry.comparisons is not None:
-                system_name = entry.comparisons[0].system_name
-                case_name = entry.comparisons[0].case_name
-                print(f"\n📊 {system_name} - {case_name} (parameter sweep){gpu_tag}")
-                generate_parameter_sweep_artifacts(
-                    entry.bs_study,
-                    entry.comparisons,
-                    interval=entry.interval,
-                    skip_orbit_diagram=entry.skip_orbit_diagram,
-                    artifact_suffix=artifact_suffix,
-                )
-        except Exception as exc:  # noqa: BLE001
-            # One entry's plotting bug must not block every other case study's
-            # artifacts from being generated in the same session.
-            label = (
-                entry.comparison.system_name
-                if entry.comparison is not None
-                else entry.unsupervised_comparison.system_name
-                if entry.unsupervised_comparison is not None
-                else entry.comparisons[0].system_name
-                if entry.comparisons
-                else "<unknown>"
+        provenance = artifact_provenance(
+            execution_target=ExecutionTarget.GPU if entry.gpu else ExecutionTarget.CPU,
+            revision=revision,
+        )
+        # Each entry is written to a staging directory and published only once every
+        # file of the entry exists, so a failure never leaves a new JSON next to stale
+        # plots.
+        with tempfile.TemporaryDirectory(prefix="pybasin-artifacts-") as staging_root:
+            staging = ArtifactDirectories(
+                results=Path(staging_root) / "results",
+                thesis_case_studies=Path(staging_root) / "case_studies",
+                docs_assets=Path(staging_root) / "docs_assets",
             )
-            print(f"\n⚠️  Artifact generation failed for {label}{gpu_tag}: {exc}")
-            failed_entries.append(f"{label}{gpu_tag}")
+            try:
+                _generate_entry(entry, artifact_suffix, gpu_tag, staging, provenance)
+            except Exception as exc:  # noqa: BLE001
+                # One entry's plotting bug must not block every other case study's
+                # artifacts from being generated in the same session.
+                label = _entry_label(entry)
+                print(f"\n⚠️  Artifact generation failed for {label}{gpu_tag}: {exc}")
+                failed_entries.append(f"{label}{gpu_tag}")
+                continue
+            _publish(staging, PUBLISHED_DIRECTORIES)
 
     print(f"\n{'=' * 60}")
     if failed_entries:
         print(f"⚠️  Artifact generation completed with failures: {', '.join(failed_entries)}")
+        session.exitstatus = pytest.ExitCode.TESTS_FAILED
     else:
         print("✅ Artifact generation complete")
     print(f"{'=' * 60}\n")

@@ -23,7 +23,11 @@ from pybasin.samplers import UniformRandomSampler
 from pybasin.solvers import JaxSolver
 from pybasin.types import SetupProperties
 
-K_VALUES_FROM_PAPER = np.array([
+# Basin stability of the synchronous state at 11 equally spaced coupling strengths, from
+# the example network in section 2.2.2 of the Supplementary Information of Menck et al.
+# (2013), Nature Physics 9, 89-92. That section also lists the network's edges, which are
+# the edges in ``rossler_network_topology``, and gives the mean as about 0.49.
+MENCK_K_VALUES = np.array([
     0.119,
     0.139,
     0.159,
@@ -36,7 +40,7 @@ K_VALUES_FROM_PAPER = np.array([
     0.297,
     0.317,
 ])
-EXPECTED_SB_FROM_PAPER = np.array([
+MENCK_SB = np.array([
     0.226,
     0.274,
     0.330,
@@ -49,7 +53,8 @@ EXPECTED_SB_FROM_PAPER = np.array([
     0.694,
     0.690,
 ])
-EXPECTED_MEAN_SB = 0.490
+MENCK_MEAN_SB = 0.490
+BASELINE_K = 0.218
 
 
 def rossler_stop_event(t: Array, y: Array, args: Any, **kwargs: Any) -> Array:
@@ -64,17 +69,19 @@ def rossler_stop_event(t: Array, y: Array, args: Any, **kwargs: Any) -> Array:
     return max_val - max_abs_y
 
 
-def setup_rossler_network_system() -> SetupProperties:
+def setup_rossler_network_system(device: str | None = None) -> SetupProperties:
     """Setup the Rössler network system for basin stability estimation.
 
-    Uses coupling strength K=0.218 (expected S_B ≈ 0.496 from paper).
+    Uses the coupling strength ``BASELINE_K``.
 
+    :param device: Device for sampling, integration, and feature extraction. Auto-detected
+        when omitted.
     :return: Configuration dictionary for BasinStabilityEstimator.
     """
-    k = 0.218
+    k = BASELINE_K
     n = 500
 
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Setting up Rössler network system on device: {device}")
     print(f"  N = {N_NODES} nodes, k = {k}")
 

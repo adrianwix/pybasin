@@ -1,21 +1,22 @@
 {
   "system_name": "lorenz",
   "case_name": "case2",
+  "parameter_name": "sigma",
   "parameter_results": [
     {
       "system_name": "lorenz",
       "case_name": "case2",
       "parameter_value": 0.12,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.4029328353853345,
       "classification_metrics": {
         "f1_per_class": {
           "chaotic attractor 1": 0.997134670487106,
-          "chaotic attractor 2": 1.0,
-          "unbounded": 0.9996983408748115
+          "chaotic attractor 2": 0.9970326409495549,
+          "unbounded": 0.9993964996982498
         },
-        "macro_f1": 0.9989443371206391,
-        "matthews_corrcoef": 0.9983265923070318,
+        "macro_f1": 0.9978546037116369,
+        "matthews_corrcoef": 0.9966597262476405,
         "labels": [
           "chaotic attractor 1",
           "chaotic attractor 2",
@@ -34,44 +35,56 @@
           ],
           [
             1,
-            0,
-            1657
+            1,
+            1656
           ]
         ],
         "sample_count": 2000,
-        "mismatch_count": 1,
-        "mismatch_rate": 0.0005
+        "mismatch_count": 2,
+        "mismatch_rate": 0.001
       },
       "attractors": [
         {
           "label": "chaotic attractor 1",
+          "sample_count": 2000,
+          "actual_count": 175,
+          "reference_count": 174,
+          "agreement_count": 174,
           "actual_bs": 0.0875,
           "actual_e_abs": 0.006318375978050055,
           "actual_e_rel": 0.07559289460184544,
           "reference_bs": 0.087,
           "reference_e_abs": 0.006302023484564303,
           "reference_e_rel": 0.07580980435789034,
-          "sampling_uncertainty_z_score": 0.05602882774870696
+          "sampling_uncertainty_z_score": 1.0002500937890795
         },
         {
           "label": "chaotic attractor 2",
-          "actual_bs": 0.084,
-          "actual_e_abs": 0.0062025801083097675,
-          "actual_e_rel": 0.07715167498104596,
+          "sample_count": 2000,
+          "actual_count": 169,
+          "reference_count": 168,
+          "agreement_count": 168,
+          "actual_bs": 0.0845,
+          "actual_e_abs": 0.006219314672855845,
+          "actual_e_rel": 0.07692307692307693,
           "reference_bs": 0.084,
           "reference_e_abs": 0.0062025801083097675,
           "reference_e_rel": 0.07715167498104596,
-          "sampling_uncertainty_z_score": 0.0
+          "sampling_uncertainty_z_score": 1.0002500937890795
         },
         {
           "label": "unbounded",
-          "actual_bs": 0.8285,
-          "actual_e_abs": 0.00842875287334965,
-          "actual_e_rel": 0.024566243134638045,
+          "sample_count": 2000,
+          "actual_count": 1656,
+          "reference_count": 1658,
+          "agreement_count": 1656,
+          "actual_bs": 0.828,
+          "actual_e_abs": 0.0084384832760396,
+          "actual_e_rel": 0.024573659359149524,
           "reference_bs": 0.829,
           "reference_e_abs": 0.008418996377241174,
           "reference_e_rel": 0.024558833620630074,
-          "sampling_uncertainty_z_score": 0.04197039332099672
+          "sampling_uncertainty_z_score": 1.4149211999266962
         }
       ]
     },
@@ -79,8 +92,8 @@
       "system_name": "lorenz",
       "case_name": "case2",
       "parameter_value": 0.1225,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.4029328353853345,
       "classification_metrics": {
         "f1_per_class": {
           "chaotic attractor 1": 1.0,
@@ -118,6 +131,10 @@
       "attractors": [
         {
           "label": "chaotic attractor 1",
+          "sample_count": 2000,
+          "actual_count": 201,
+          "reference_count": 201,
+          "agreement_count": 201,
           "actual_bs": 0.1005,
           "actual_e_abs": 0.006723085229267884,
           "actual_e_rel": 0.07053456158585983,
@@ -128,6 +145,10 @@
         },
         {
           "label": "chaotic attractor 2",
+          "sample_count": 2000,
+          "actual_count": 203,
+          "reference_count": 203,
+          "agreement_count": 203,
           "actual_bs": 0.1015,
           "actual_e_abs": 0.006752693906878943,
           "actual_e_rel": 0.07018624063435965,
@@ -138,6 +159,10 @@
         },
         {
           "label": "unbounded",
+          "sample_count": 2000,
+          "actual_count": 1596,
+          "reference_count": 1596,
+          "agreement_count": 1596,
           "actual_bs": 0.798,
           "actual_e_abs": 0.008977638887814545,
           "actual_e_rel": 0.025031308716087945,
@@ -152,8 +177,8 @@
       "system_name": "lorenz",
       "case_name": "case2",
       "parameter_value": 0.125,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.4029328353853345,
       "classification_metrics": {
         "f1_per_class": {
           "chaotic attractor 1": 1.0,
@@ -191,6 +216,10 @@
       "attractors": [
         {
           "label": "chaotic attractor 1",
+          "sample_count": 2000,
+          "actual_count": 213,
+          "reference_count": 213,
+          "agreement_count": 213,
           "actual_bs": 0.1065,
           "actual_e_abs": 0.006897744196474671,
           "actual_e_rel": 0.06851887098275317,
@@ -201,6 +230,10 @@
         },
         {
           "label": "chaotic attractor 2",
+          "sample_count": 2000,
+          "actual_count": 220,
+          "reference_count": 220,
+          "agreement_count": 220,
           "actual_bs": 0.11,
           "actual_e_abs": 0.006996427659884721,
           "actual_e_rel": 0.06741998624632421,
@@ -211,6 +244,10 @@
         },
         {
           "label": "unbounded",
+          "sample_count": 2000,
+          "actual_count": 1567,
+          "reference_count": 1567,
+          "agreement_count": 1567,
           "actual_bs": 0.7835,
           "actual_e_abs": 0.009209444880121712,
           "actual_e_rel": 0.02526187034191383,
@@ -225,8 +262,8 @@
       "system_name": "lorenz",
       "case_name": "case2",
       "parameter_value": 0.1275,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.4029328353853345,
       "classification_metrics": {
         "f1_per_class": {
           "chaotic attractor 1": 1.0,
@@ -264,6 +301,10 @@
       "attractors": [
         {
           "label": "chaotic attractor 1",
+          "sample_count": 2000,
+          "actual_count": 227,
+          "reference_count": 227,
+          "agreement_count": 227,
           "actual_bs": 0.1135,
           "actual_e_abs": 0.007092874946028584,
           "actual_e_rel": 0.0663723311599972,
@@ -274,6 +315,10 @@
         },
         {
           "label": "chaotic attractor 2",
+          "sample_count": 2000,
+          "actual_count": 225,
+          "reference_count": 225,
+          "agreement_count": 225,
           "actual_bs": 0.1125,
           "actual_e_abs": 0.0070655413805312895,
           "actual_e_rel": 0.06666666666666667,
@@ -284,6 +329,10 @@
         },
         {
           "label": "unbounded",
+          "sample_count": 2000,
+          "actual_count": 1548,
+          "reference_count": 1548,
+          "agreement_count": 1548,
           "actual_bs": 0.774,
           "actual_e_abs": 0.009352112060919715,
           "actual_e_rel": 0.025416428388767447,
@@ -298,8 +347,8 @@
       "system_name": "lorenz",
       "case_name": "case2",
       "parameter_value": 0.13,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.4029328353853345,
       "classification_metrics": {
         "f1_per_class": {
           "chaotic attractor 1": 1.0,
@@ -337,6 +386,10 @@
       "attractors": [
         {
           "label": "chaotic attractor 1",
+          "sample_count": 2000,
+          "actual_count": 214,
+          "reference_count": 214,
+          "agreement_count": 214,
           "actual_bs": 0.107,
           "actual_e_abs": 0.0069119823495145,
           "actual_e_rel": 0.06835859270246633,
@@ -347,6 +400,10 @@
         },
         {
           "label": "chaotic attractor 2",
+          "sample_count": 2000,
+          "actual_count": 232,
+          "reference_count": 232,
+          "agreement_count": 232,
           "actual_bs": 0.116,
           "actual_e_abs": 0.0071604469134265636,
           "actual_e_rel": 0.06565321642986127,
@@ -357,6 +414,10 @@
         },
         {
           "label": "unbounded",
+          "sample_count": 2000,
+          "actual_count": 1554,
+          "reference_count": 1554,
+          "agreement_count": 1554,
           "actual_bs": 0.777,
           "actual_e_abs": 0.009307819293475782,
           "actual_e_rel": 0.02536731447159205,
@@ -371,8 +432,8 @@
       "system_name": "lorenz",
       "case_name": "case2",
       "parameter_value": 0.1325,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.4029328353853345,
       "classification_metrics": {
         "f1_per_class": {
           "chaotic attractor 1": 1.0,
@@ -410,6 +471,10 @@
       "attractors": [
         {
           "label": "chaotic attractor 1",
+          "sample_count": 2000,
+          "actual_count": 225,
+          "reference_count": 225,
+          "agreement_count": 225,
           "actual_bs": 0.1125,
           "actual_e_abs": 0.0070655413805312895,
           "actual_e_rel": 0.06666666666666667,
@@ -420,6 +485,10 @@
         },
         {
           "label": "chaotic attractor 2",
+          "sample_count": 2000,
+          "actual_count": 191,
+          "reference_count": 191,
+          "agreement_count": 191,
           "actual_bs": 0.0955,
           "actual_e_abs": 0.006571900410079264,
           "actual_e_rel": 0.07235746052924216,
@@ -430,6 +499,10 @@
         },
         {
           "label": "unbounded",
+          "sample_count": 2000,
+          "actual_count": 1584,
+          "reference_count": 1584,
+          "agreement_count": 1584,
           "actual_bs": 0.792,
           "actual_e_abs": 0.009075681792570737,
           "actual_e_rel": 0.025125945381480302,
@@ -444,8 +517,8 @@
       "system_name": "lorenz",
       "case_name": "case2",
       "parameter_value": 0.135,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.4029328353853345,
       "classification_metrics": {
         "f1_per_class": {
           "chaotic attractor 1": 1.0,
@@ -483,6 +556,10 @@
       "attractors": [
         {
           "label": "chaotic attractor 1",
+          "sample_count": 2000,
+          "actual_count": 210,
+          "reference_count": 210,
+          "agreement_count": 210,
           "actual_bs": 0.105,
           "actual_e_abs": 0.006854742883580682,
           "actual_e_rel": 0.06900655593423542,
@@ -493,6 +570,10 @@
         },
         {
           "label": "chaotic attractor 2",
+          "sample_count": 2000,
+          "actual_count": 214,
+          "reference_count": 214,
+          "agreement_count": 214,
           "actual_bs": 0.107,
           "actual_e_abs": 0.0069119823495145,
           "actual_e_rel": 0.06835859270246633,
@@ -503,6 +584,10 @@
         },
         {
           "label": "unbounded",
+          "sample_count": 2000,
+          "actual_count": 1576,
+          "reference_count": 1576,
+          "agreement_count": 1576,
           "actual_bs": 0.788,
           "actual_e_abs": 0.009139365404665686,
           "actual_e_rel": 0.02518963609299392,
@@ -517,8 +602,8 @@
       "system_name": "lorenz",
       "case_name": "case2",
       "parameter_value": 0.1375,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.4029328353853345,
       "classification_metrics": {
         "f1_per_class": {
           "chaotic attractor 1": 1.0,
@@ -556,6 +641,10 @@
       "attractors": [
         {
           "label": "chaotic attractor 1",
+          "sample_count": 2000,
+          "actual_count": 219,
+          "reference_count": 219,
+          "agreement_count": 219,
           "actual_bs": 0.1095,
           "actual_e_abs": 0.0069824691191583505,
           "actual_e_rel": 0.06757373783994859,
@@ -566,6 +655,10 @@
         },
         {
           "label": "chaotic attractor 2",
+          "sample_count": 2000,
+          "actual_count": 207,
+          "reference_count": 207,
+          "agreement_count": 207,
           "actual_bs": 0.1035,
           "actual_e_abs": 0.006811304941052044,
           "actual_e_rel": 0.06950480468569159,
@@ -576,6 +669,10 @@
         },
         {
           "label": "unbounded",
+          "sample_count": 2000,
+          "actual_count": 1574,
+          "reference_count": 1574,
+          "agreement_count": 1574,
           "actual_bs": 0.787,
           "actual_e_abs": 0.00915508055671822,
           "actual_e_rel": 0.02520563459323681,
@@ -590,8 +687,8 @@
       "system_name": "lorenz",
       "case_name": "case2",
       "parameter_value": 0.14,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.4029328353853345,
       "classification_metrics": {
         "f1_per_class": {
           "chaotic attractor 1": 1.0,
@@ -629,6 +726,10 @@
       "attractors": [
         {
           "label": "chaotic attractor 1",
+          "sample_count": 2000,
+          "actual_count": 218,
+          "reference_count": 218,
+          "agreement_count": 218,
           "actual_bs": 0.109,
           "actual_e_abs": 0.006968464680257768,
           "actual_e_rel": 0.06772854614785964,
@@ -639,6 +740,10 @@
         },
         {
           "label": "chaotic attractor 2",
+          "sample_count": 2000,
+          "actual_count": 210,
+          "reference_count": 210,
+          "agreement_count": 210,
           "actual_bs": 0.105,
           "actual_e_abs": 0.006854742883580682,
           "actual_e_rel": 0.06900655593423542,
@@ -649,6 +754,10 @@
         },
         {
           "label": "unbounded",
+          "sample_count": 2000,
+          "actual_count": 1572,
+          "reference_count": 1572,
+          "agreement_count": 1572,
           "actual_bs": 0.786,
           "actual_e_abs": 0.009170714257897256,
           "actual_e_rel": 0.025221663615265913,
@@ -663,8 +772,8 @@
       "system_name": "lorenz",
       "case_name": "case2",
       "parameter_value": 0.14250000000000002,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.4029328353853345,
       "classification_metrics": {
         "f1_per_class": {
           "chaotic attractor 1": 1.0,
@@ -702,6 +811,10 @@
       "attractors": [
         {
           "label": "chaotic attractor 1",
+          "sample_count": 2000,
+          "actual_count": 218,
+          "reference_count": 218,
+          "agreement_count": 218,
           "actual_bs": 0.109,
           "actual_e_abs": 0.006968464680257768,
           "actual_e_rel": 0.06772854614785964,
@@ -712,6 +825,10 @@
         },
         {
           "label": "chaotic attractor 2",
+          "sample_count": 2000,
+          "actual_count": 207,
+          "reference_count": 207,
+          "agreement_count": 207,
           "actual_bs": 0.1035,
           "actual_e_abs": 0.006811304941052044,
           "actual_e_rel": 0.06950480468569159,
@@ -722,6 +839,10 @@
         },
         {
           "label": "unbounded",
+          "sample_count": 2000,
+          "actual_count": 1575,
+          "reference_count": 1575,
+          "agreement_count": 1575,
           "actual_bs": 0.7875,
           "actual_e_abs": 0.009147233188237852,
           "actual_e_rel": 0.02519763153394848,
@@ -736,8 +857,8 @@
       "system_name": "lorenz",
       "case_name": "case2",
       "parameter_value": 0.14500000000000002,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.4029328353853345,
       "classification_metrics": {
         "f1_per_class": {
           "chaotic attractor 1": 1.0,
@@ -775,6 +896,10 @@
       "attractors": [
         {
           "label": "chaotic attractor 1",
+          "sample_count": 2000,
+          "actual_count": 202,
+          "reference_count": 202,
+          "agreement_count": 202,
           "actual_bs": 0.101,
           "actual_e_abs": 0.006737915107805975,
           "actual_e_rel": 0.07035975447302918,
@@ -785,6 +910,10 @@
         },
         {
           "label": "chaotic attractor 2",
+          "sample_count": 2000,
+          "actual_count": 200,
+          "reference_count": 200,
+          "agreement_count": 200,
           "actual_bs": 0.1,
           "actual_e_abs": 0.00670820393249937,
           "actual_e_rel": 0.07071067811865475,
@@ -795,6 +924,10 @@
         },
         {
           "label": "unbounded",
+          "sample_count": 2000,
+          "actual_count": 1598,
+          "reference_count": 1598,
+          "agreement_count": 1598,
           "actual_bs": 0.799,
           "actual_e_abs": 0.008960998828255698,
           "actual_e_rel": 0.025015639663712997,
@@ -809,8 +942,8 @@
       "system_name": "lorenz",
       "case_name": "case2",
       "parameter_value": 0.14750000000000002,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.4029328353853345,
       "classification_metrics": {
         "f1_per_class": {
           "chaotic attractor 1": 1.0,
@@ -848,6 +981,10 @@
       "attractors": [
         {
           "label": "chaotic attractor 1",
+          "sample_count": 2000,
+          "actual_count": 214,
+          "reference_count": 214,
+          "agreement_count": 214,
           "actual_bs": 0.107,
           "actual_e_abs": 0.0069119823495145,
           "actual_e_rel": 0.06835859270246633,
@@ -858,6 +995,10 @@
         },
         {
           "label": "chaotic attractor 2",
+          "sample_count": 2000,
+          "actual_count": 203,
+          "reference_count": 203,
+          "agreement_count": 203,
           "actual_bs": 0.1015,
           "actual_e_abs": 0.006752693906878943,
           "actual_e_rel": 0.07018624063435965,
@@ -868,6 +1009,10 @@
         },
         {
           "label": "unbounded",
+          "sample_count": 2000,
+          "actual_count": 1583,
+          "reference_count": 1583,
+          "agreement_count": 1583,
           "actual_bs": 0.7915,
           "actual_e_abs": 0.009083714823793183,
           "actual_e_rel": 0.02513388030837367,
@@ -882,8 +1027,8 @@
       "system_name": "lorenz",
       "case_name": "case2",
       "parameter_value": 0.15000000000000002,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.4029328353853345,
       "classification_metrics": {
         "f1_per_class": {
           "chaotic attractor 1": 0.9976470588235294,
@@ -921,16 +1066,24 @@
       "attractors": [
         {
           "label": "chaotic attractor 1",
+          "sample_count": 2000,
+          "actual_count": 212,
+          "reference_count": 213,
+          "agreement_count": 212,
           "actual_bs": 0.106,
           "actual_e_abs": 0.0068834584330843464,
           "actual_e_rel": 0.06868028197434452,
           "reference_bs": 0.1065,
           "reference_e_abs": 0.006897744196474671,
           "reference_e_rel": 0.06851887098275317,
-          "sampling_uncertainty_z_score": 0.051309484395368844
+          "sampling_uncertainty_z_score": 1.0002500937890795
         },
         {
           "label": "chaotic attractor 2",
+          "sample_count": 2000,
+          "actual_count": 202,
+          "reference_count": 202,
+          "agreement_count": 202,
           "actual_bs": 0.101,
           "actual_e_abs": 0.006737915107805975,
           "actual_e_rel": 0.07035975447302918,
@@ -941,13 +1094,17 @@
         },
         {
           "label": "unbounded",
+          "sample_count": 2000,
+          "actual_count": 1586,
+          "reference_count": 1585,
+          "agreement_count": 1585,
           "actual_bs": 0.793,
           "actual_e_abs": 0.00905955296910394,
           "actual_e_rel": 0.02511009804759127,
           "reference_bs": 0.7925,
           "reference_e_abs": 0.009067627859589299,
           "reference_e_rel": 0.025118017965166415,
-          "sampling_uncertainty_z_score": 0.03900809054162987
+          "sampling_uncertainty_z_score": 1.0002500937890795
         }
       ]
     },
@@ -955,8 +1112,8 @@
       "system_name": "lorenz",
       "case_name": "case2",
       "parameter_value": 0.15250000000000002,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.4029328353853345,
       "classification_metrics": {
         "f1_per_class": {
           "chaotic attractor 1": 1.0,
@@ -994,6 +1151,10 @@
       "attractors": [
         {
           "label": "chaotic attractor 1",
+          "sample_count": 2000,
+          "actual_count": 212,
+          "reference_count": 212,
+          "agreement_count": 212,
           "actual_bs": 0.106,
           "actual_e_abs": 0.0068834584330843464,
           "actual_e_rel": 0.06868028197434452,
@@ -1004,6 +1165,10 @@
         },
         {
           "label": "chaotic attractor 2",
+          "sample_count": 2000,
+          "actual_count": 217,
+          "reference_count": 217,
+          "agreement_count": 217,
           "actual_bs": 0.1085,
           "actual_e_abs": 0.006954414065900879,
           "actual_e_rel": 0.06788442333021306,
@@ -1014,6 +1179,10 @@
         },
         {
           "label": "unbounded",
+          "sample_count": 2000,
+          "actual_count": 1571,
+          "reference_count": 1571,
+          "agreement_count": 1571,
           "actual_bs": 0.7855,
           "actual_e_abs": 0.009178500694557909,
           "actual_e_rel": 0.025229689602299696,
@@ -1028,8 +1197,8 @@
       "system_name": "lorenz",
       "case_name": "case2",
       "parameter_value": 0.15500000000000003,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.4029328353853345,
       "classification_metrics": {
         "f1_per_class": {
           "chaotic attractor 1": 1.0,
@@ -1067,6 +1236,10 @@
       "attractors": [
         {
           "label": "chaotic attractor 1",
+          "sample_count": 2000,
+          "actual_count": 220,
+          "reference_count": 220,
+          "agreement_count": 220,
           "actual_bs": 0.11,
           "actual_e_abs": 0.006996427659884721,
           "actual_e_rel": 0.06741998624632421,
@@ -1077,6 +1250,10 @@
         },
         {
           "label": "chaotic attractor 2",
+          "sample_count": 2000,
+          "actual_count": 226,
+          "reference_count": 226,
+          "agreement_count": 226,
           "actual_bs": 0.113,
           "actual_e_abs": 0.0070792301841372555,
           "actual_e_rel": 0.06651901052377393,
@@ -1087,6 +1264,10 @@
         },
         {
           "label": "unbounded",
+          "sample_count": 2000,
+          "actual_count": 1554,
+          "reference_count": 1554,
+          "agreement_count": 1554,
           "actual_bs": 0.777,
           "actual_e_abs": 0.009307819293475782,
           "actual_e_rel": 0.02536731447159205,
@@ -1101,8 +1282,8 @@
       "system_name": "lorenz",
       "case_name": "case2",
       "parameter_value": 0.15750000000000003,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.4029328353853345,
       "classification_metrics": {
         "f1_per_class": {
           "chaotic attractor 1": 1.0,
@@ -1140,6 +1321,10 @@
       "attractors": [
         {
           "label": "chaotic attractor 1",
+          "sample_count": 2000,
+          "actual_count": 233,
+          "reference_count": 233,
+          "agreement_count": 233,
           "actual_bs": 0.1165,
           "actual_e_abs": 0.007173832657652393,
           "actual_e_rel": 0.06551217820804184,
@@ -1150,6 +1335,10 @@
         },
         {
           "label": "chaotic attractor 2",
+          "sample_count": 2000,
+          "actual_count": 212,
+          "reference_count": 212,
+          "agreement_count": 212,
           "actual_bs": 0.106,
           "actual_e_abs": 0.0068834584330843464,
           "actual_e_rel": 0.06868028197434452,
@@ -1160,6 +1349,10 @@
         },
         {
           "label": "unbounded",
+          "sample_count": 2000,
+          "actual_count": 1555,
+          "reference_count": 1555,
+          "agreement_count": 1555,
           "actual_bs": 0.7775,
           "actual_e_abs": 0.009300369616310956,
           "actual_e_rel": 0.02535915646704869,
@@ -1174,8 +1367,8 @@
       "system_name": "lorenz",
       "case_name": "case2",
       "parameter_value": 0.16000000000000003,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.4029328353853345,
       "classification_metrics": {
         "f1_per_class": {
           "chaotic attractor 1": 1.0,
@@ -1213,6 +1406,10 @@
       "attractors": [
         {
           "label": "chaotic attractor 1",
+          "sample_count": 2000,
+          "actual_count": 224,
+          "reference_count": 224,
+          "agreement_count": 224,
           "actual_bs": 0.112,
           "actual_e_abs": 0.007051808278732484,
           "actual_e_rel": 0.0668153104781061,
@@ -1223,6 +1420,10 @@
         },
         {
           "label": "chaotic attractor 2",
+          "sample_count": 2000,
+          "actual_count": 210,
+          "reference_count": 210,
+          "agreement_count": 210,
           "actual_bs": 0.105,
           "actual_e_abs": 0.006854742883580682,
           "actual_e_rel": 0.06900655593423542,
@@ -1233,6 +1434,10 @@
         },
         {
           "label": "unbounded",
+          "sample_count": 2000,
+          "actual_count": 1566,
+          "reference_count": 1566,
+          "agreement_count": 1566,
           "actual_bs": 0.783,
           "actual_e_abs": 0.009217130790001842,
           "actual_e_rel": 0.025269934785963448,
@@ -1247,8 +1452,8 @@
       "system_name": "lorenz",
       "case_name": "case2",
       "parameter_value": 0.16250000000000003,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.4029328353853345,
       "classification_metrics": {
         "f1_per_class": {
           "chaotic attractor 1": 1.0,
@@ -1286,6 +1491,10 @@
       "attractors": [
         {
           "label": "chaotic attractor 1",
+          "sample_count": 2000,
+          "actual_count": 232,
+          "reference_count": 232,
+          "agreement_count": 232,
           "actual_bs": 0.116,
           "actual_e_abs": 0.0071604469134265636,
           "actual_e_rel": 0.06565321642986127,
@@ -1296,6 +1505,10 @@
         },
         {
           "label": "chaotic attractor 2",
+          "sample_count": 2000,
+          "actual_count": 212,
+          "reference_count": 212,
+          "agreement_count": 212,
           "actual_bs": 0.106,
           "actual_e_abs": 0.0068834584330843464,
           "actual_e_rel": 0.06868028197434452,
@@ -1306,6 +1519,10 @@
         },
         {
           "label": "unbounded",
+          "sample_count": 2000,
+          "actual_count": 1556,
+          "reference_count": 1556,
+          "agreement_count": 1556,
           "actual_bs": 0.778,
           "actual_e_abs": 0.009292900515985306,
           "actual_e_rel": 0.02535100632816969,
@@ -1320,8 +1537,8 @@
       "system_name": "lorenz",
       "case_name": "case2",
       "parameter_value": 0.16500000000000004,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.4029328353853345,
       "classification_metrics": {
         "f1_per_class": {
           "chaotic attractor 1": 1.0,
@@ -1359,6 +1576,10 @@
       "attractors": [
         {
           "label": "chaotic attractor 1",
+          "sample_count": 2000,
+          "actual_count": 240,
+          "reference_count": 240,
+          "agreement_count": 240,
           "actual_bs": 0.12,
           "actual_e_abs": 0.0072663608498339805,
           "actual_e_rel": 0.06454972243679027,
@@ -1369,6 +1590,10 @@
         },
         {
           "label": "chaotic attractor 2",
+          "sample_count": 2000,
+          "actual_count": 211,
+          "reference_count": 211,
+          "agreement_count": 211,
           "actual_bs": 0.1055,
           "actual_e_abs": 0.006869124762296867,
           "actual_e_rel": 0.06884283908215143,
@@ -1379,6 +1604,10 @@
         },
         {
           "label": "unbounded",
+          "sample_count": 2000,
+          "actual_count": 1549,
+          "reference_count": 1549,
+          "agreement_count": 1549,
           "actual_bs": 0.7745,
           "actual_e_abs": 0.009344777953488249,
           "actual_e_rel": 0.02540822292337563,
@@ -1393,8 +1622,8 @@
       "system_name": "lorenz",
       "case_name": "case2",
       "parameter_value": 0.16750000000000004,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.4029328353853345,
       "classification_metrics": {
         "f1_per_class": {
           "chaotic attractor 1": 1.0,
@@ -1432,6 +1661,10 @@
       "attractors": [
         {
           "label": "chaotic attractor 1",
+          "sample_count": 2000,
+          "actual_count": 245,
+          "reference_count": 245,
+          "agreement_count": 245,
           "actual_bs": 0.1225,
           "actual_e_abs": 0.007331226022978693,
           "actual_e_rel": 0.06388765649999399,
@@ -1442,6 +1675,10 @@
         },
         {
           "label": "chaotic attractor 2",
+          "sample_count": 2000,
+          "actual_count": 226,
+          "reference_count": 226,
+          "agreement_count": 226,
           "actual_bs": 0.113,
           "actual_e_abs": 0.0070792301841372555,
           "actual_e_rel": 0.06651901052377393,
@@ -1452,6 +1689,10 @@
         },
         {
           "label": "unbounded",
+          "sample_count": 2000,
+          "actual_count": 1529,
+          "reference_count": 1529,
+          "agreement_count": 1529,
           "actual_bs": 0.7645,
           "actual_e_abs": 0.009487880427155478,
           "actual_e_rel": 0.02557385846437822,
@@ -1466,8 +1707,8 @@
       "system_name": "lorenz",
       "case_name": "case2",
       "parameter_value": 0.17000000000000004,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.4029328353853345,
       "classification_metrics": {
         "f1_per_class": {
           "chaotic attractor 1": 1.0,
@@ -1505,6 +1746,10 @@
       "attractors": [
         {
           "label": "chaotic attractor 1",
+          "sample_count": 2000,
+          "actual_count": 237,
+          "reference_count": 237,
+          "agreement_count": 237,
           "actual_bs": 0.1185,
           "actual_e_abs": 0.007226954752867904,
           "actual_e_rel": 0.06495698024616309,
@@ -1515,6 +1760,10 @@
         },
         {
           "label": "chaotic attractor 2",
+          "sample_count": 2000,
+          "actual_count": 216,
+          "reference_count": 216,
+          "agreement_count": 216,
           "actual_bs": 0.108,
           "actual_e_abs": 0.0069403169956422026,
           "actual_e_rel": 0.06804138174397717,
@@ -1525,6 +1774,10 @@
         },
         {
           "label": "unbounded",
+          "sample_count": 2000,
+          "actual_count": 1547,
+          "reference_count": 1547,
+          "agreement_count": 1547,
           "actual_bs": 0.7735,
           "actual_e_abs": 0.009359427065798419,
           "actual_e_rel": 0.025424641809046068,
@@ -1539,8 +1792,8 @@
       "system_name": "lorenz",
       "case_name": "case2",
       "parameter_value": 0.17250000000000004,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.4029328353853345,
       "classification_metrics": {
         "f1_per_class": {
           "chaotic attractor 1": 1.0,
@@ -1578,6 +1831,10 @@
       "attractors": [
         {
           "label": "chaotic attractor 1",
+          "sample_count": 2000,
+          "actual_count": 247,
+          "reference_count": 247,
+          "agreement_count": 247,
           "actual_bs": 0.1235,
           "actual_e_abs": 0.007356893026271349,
           "actual_e_rel": 0.06362847629757777,
@@ -1588,6 +1845,10 @@
         },
         {
           "label": "chaotic attractor 2",
+          "sample_count": 2000,
+          "actual_count": 217,
+          "reference_count": 217,
+          "agreement_count": 217,
           "actual_bs": 0.1085,
           "actual_e_abs": 0.006954414065900879,
           "actual_e_rel": 0.06788442333021306,
@@ -1598,6 +1859,10 @@
         },
         {
           "label": "unbounded",
+          "sample_count": 2000,
+          "actual_count": 1536,
+          "reference_count": 1536,
+          "agreement_count": 1536,
           "actual_bs": 0.768,
           "actual_e_abs": 0.009438643970401681,
           "actual_e_rel": 0.025515518153991442,
@@ -1612,8 +1877,8 @@
       "system_name": "lorenz",
       "case_name": "case2",
       "parameter_value": 0.17500000000000004,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.4029328353853345,
       "classification_metrics": {
         "f1_per_class": {
           "chaotic attractor 1": 1.0,
@@ -1651,6 +1916,10 @@
       "attractors": [
         {
           "label": "chaotic attractor 1",
+          "sample_count": 2000,
+          "actual_count": 245,
+          "reference_count": 245,
+          "agreement_count": 245,
           "actual_bs": 0.1225,
           "actual_e_abs": 0.007331226022978693,
           "actual_e_rel": 0.06388765649999399,
@@ -1661,6 +1930,10 @@
         },
         {
           "label": "chaotic attractor 2",
+          "sample_count": 2000,
+          "actual_count": 207,
+          "reference_count": 207,
+          "agreement_count": 207,
           "actual_bs": 0.1035,
           "actual_e_abs": 0.006811304941052044,
           "actual_e_rel": 0.06950480468569159,
@@ -1671,6 +1944,10 @@
         },
         {
           "label": "unbounded",
+          "sample_count": 2000,
+          "actual_count": 1548,
+          "reference_count": 1548,
+          "agreement_count": 1548,
           "actual_bs": 0.774,
           "actual_e_abs": 0.009352112060919715,
           "actual_e_rel": 0.025416428388767447,
@@ -1685,8 +1962,8 @@
       "system_name": "lorenz",
       "case_name": "case2",
       "parameter_value": 0.17750000000000005,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.4029328353853345,
       "classification_metrics": {
         "f1_per_class": {
           "chaotic attractor 1": 1.0,
@@ -1724,6 +2001,10 @@
       "attractors": [
         {
           "label": "chaotic attractor 1",
+          "sample_count": 2000,
+          "actual_count": 222,
+          "reference_count": 222,
+          "agreement_count": 222,
           "actual_bs": 0.111,
           "actual_e_abs": 0.007024208140424087,
           "actual_e_rel": 0.06711560552140243,
@@ -1734,6 +2015,10 @@
         },
         {
           "label": "chaotic attractor 2",
+          "sample_count": 2000,
+          "actual_count": 228,
+          "reference_count": 228,
+          "agreement_count": 228,
           "actual_bs": 0.114,
           "actual_e_abs": 0.0071064759198916595,
           "actual_e_rel": 0.06622661785325219,
@@ -1744,6 +2029,10 @@
         },
         {
           "label": "unbounded",
+          "sample_count": 2000,
+          "actual_count": 1550,
+          "reference_count": 1550,
+          "agreement_count": 1550,
           "actual_bs": 0.775,
           "actual_e_abs": 0.009337424698491548,
           "actual_e_rel": 0.0254000254000381,
@@ -1758,8 +2047,8 @@
       "system_name": "lorenz",
       "case_name": "case2",
       "parameter_value": 0.18000000000000005,
-      "reference_name": "Stored reference",
-      "uncertainty_sigma_limit": 1.96,
+      "reference_name": "Stored pybasin reference",
+      "uncertainty_sigma_limit": 3.4029328353853345,
       "classification_metrics": {
         "f1_per_class": {
           "chaotic attractor 1": 1.0,
@@ -1797,6 +2086,10 @@
       "attractors": [
         {
           "label": "chaotic attractor 1",
+          "sample_count": 2000,
+          "actual_count": 248,
+          "reference_count": 248,
+          "agreement_count": 248,
           "actual_bs": 0.124,
           "actual_e_abs": 0.007369667563737186,
           "actual_e_rel": 0.06350006350009525,
@@ -1807,6 +2100,10 @@
         },
         {
           "label": "chaotic attractor 2",
+          "sample_count": 2000,
+          "actual_count": 207,
+          "reference_count": 207,
+          "agreement_count": 207,
           "actual_bs": 0.1035,
           "actual_e_abs": 0.006811304941052044,
           "actual_e_rel": 0.06950480468569159,
@@ -1817,6 +2114,10 @@
         },
         {
           "label": "unbounded",
+          "sample_count": 2000,
+          "actual_count": 1545,
+          "reference_count": 1545,
+          "agreement_count": 1545,
           "actual_bs": 0.7725,
           "actual_e_abs": 0.009373999946660978,
           "actual_e_rel": 0.025441092565739218,
@@ -1827,5 +2128,12 @@
         }
       ]
     }
-  ]
+  ],
+  "provenance": {
+    "execution_target": "cuda",
+    "device": "NVIDIA GeForce RTX 2080 Ti",
+    "source_commit": "7d81c72f9a3f5cc38392666a1195318d0caaa1fd",
+    "source_tree_modified": false,
+    "generated": "2026-12-21"
+  }
 }

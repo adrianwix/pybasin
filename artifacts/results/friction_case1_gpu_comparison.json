@@ -2,8 +2,8 @@
   "system_name": "friction",
   "case_name": "case1",
   "parameter_value": null,
-  "reference_name": "Stored reference",
-  "uncertainty_sigma_limit": 1.96,
+  "reference_name": "Stored pybasin reference",
+  "uncertainty_sigma_limit": 2.2414027276049464,
   "classification_metrics": {
     "f1_per_class": {
       "FP": 1.0,
@@ -32,6 +32,10 @@
   "attractors": [
     {
       "label": "FP",
+      "sample_count": 4000,
+      "actual_count": 1266,
+      "reference_count": 1266,
+      "agreement_count": 1266,
       "actual_bs": 0.3165,
       "actual_e_abs": 0.007354042255793748,
       "actual_e_rel": 0.028104971365967134,
@@ -42,6 +46,10 @@
     },
     {
       "label": "LC",
+      "sample_count": 4000,
+      "actual_count": 2734,
+      "reference_count": 2734,
+      "agreement_count": 2734,
       "actual_bs": 0.6835,
       "actual_e_abs": 0.007354042255793748,
       "actual_e_rel": 0.019124969220777426,
@@ -50,5 +58,12 @@
       "reference_e_rel": 0.019124969220777426,
       "sampling_uncertainty_z_score": 0.0
     }
-  ]
+  ],
+  "provenance": {
+    "execution_target": "cuda",
+    "device": "NVIDIA GeForce RTX 2080 Ti",
+    "source_commit": "7d81c72f9a3f5cc38392666a1195318d0caaa1fd",
+    "source_tree_modified": false,
+    "generated": "2026-12-21"
+  }
 }

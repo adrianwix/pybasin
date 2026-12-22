@@ -2,16 +2,16 @@
   "system_name": "lorenz",
   "case_name": "case1",
   "parameter_value": null,
-  "reference_name": "Stored reference",
-  "uncertainty_sigma_limit": 1.96,
+  "reference_name": "Stored pybasin reference",
+  "uncertainty_sigma_limit": 2.3939797998185104,
   "classification_metrics": {
     "f1_per_class": {
-      "chaotic attractor 1": 0.998661311914324,
-      "chaotic attractor 2": 0.9985693848354793,
-      "unbounded": 0.9996948428440647
+      "chaotic attractor 1": 1.0,
+      "chaotic attractor 2": 1.0,
+      "unbounded": 1.0
     },
-    "macro_f1": 0.9989751798646226,
-    "matthews_corrcoef": 0.9984011565048171,
+    "macro_f1": 1.0,
+    "matthews_corrcoef": 1.0,
     "labels": [
       "chaotic attractor 1",
       "chaotic attractor 2",
@@ -29,45 +29,64 @@
         0
       ],
       [
-        1,
-        1,
-        3276
+        0,
+        0,
+        3278
       ]
     ],
     "sample_count": 4000,
-    "mismatch_count": 2,
-    "mismatch_rate": 0.0005
+    "mismatch_count": 0,
+    "mismatch_rate": 0.0
   },
   "attractors": [
     {
       "label": "chaotic attractor 1",
-      "actual_bs": 0.0935,
-      "actual_e_abs": 0.00460319861617984,
-      "actual_e_rel": 0.051708768999501914,
+      "sample_count": 4000,
+      "actual_count": 373,
+      "reference_count": 373,
+      "agreement_count": 373,
+      "actual_bs": 0.09325,
+      "actual_e_abs": 0.0045976743441657544,
+      "actual_e_rel": 0.05177803730784977,
       "reference_bs": 0.09325,
       "reference_e_abs": 0.0045976743441657544,
       "reference_e_rel": 0.05177803730784977,
-      "sampling_uncertainty_z_score": 0.0384260633084487
+      "sampling_uncertainty_z_score": 0.0
     },
     {
       "label": "chaotic attractor 2",
-      "actual_bs": 0.0875,
-      "actual_e_abs": 0.0044677665001653785,
-      "actual_e_rel": 0.05345224838248487,
+      "sample_count": 4000,
+      "actual_count": 349,
+      "reference_count": 349,
+      "agreement_count": 349,
+      "actual_bs": 0.08725,
+      "actual_e_abs": 0.004461990517134701,
+      "actual_e_rel": 0.05352877275721892,
       "reference_bs": 0.08725,
       "reference_e_abs": 0.004461990517134701,
       "reference_e_rel": 0.05352877275721892,
-      "sampling_uncertainty_z_score": 0.03959271410725183
+      "sampling_uncertainty_z_score": 0.0
     },
     {
       "label": "unbounded",
-      "actual_bs": 0.819,
-      "actual_e_abs": 0.006087671968823551,
-      "actual_e_rel": 0.017471413945365305,
+      "sample_count": 4000,
+      "actual_count": 3278,
+      "reference_count": 3278,
+      "agreement_count": 3278,
+      "actual_bs": 0.8195,
+      "actual_e_abs": 0.006081113179344715,
+      "actual_e_rel": 0.017466083231604194,
       "reference_bs": 0.8195,
       "reference_e_abs": 0.006081113179344715,
       "reference_e_rel": 0.017466083231604194,
-      "sampling_uncertainty_z_score": 0.05810823922585402
+      "sampling_uncertainty_z_score": 0.0
     }
-  ]
+  ],
+  "provenance": {
+    "execution_target": "cpu",
+    "device": "Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz",
+    "source_commit": "a41b15c4d22e2521113aa2cd1efcf9f901225283",
+    "source_tree_modified": false,
+    "generated": "2026-12-21"
+  }
 }

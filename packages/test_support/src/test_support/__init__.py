@@ -18,6 +18,7 @@ from test_support.metrics import (
     compute_classification_metrics,
     sampling_errors,
 )
+from test_support.provenance import artifact_provenance, source_revision
 
 __all__ = [
     "BasinFractionComparison",
@@ -26,6 +27,7 @@ __all__ = [
     "CPU_AND_GPU_WITH_CUML_TARGETS",
     "ExecutionTarget",
     "FAMILY_ALPHA",
+    "artifact_provenance",
     "assert_basin_fractions_consistent",
     "assert_basin_stability_matches",
     "assert_predictor_used_backend",
@@ -36,4 +38,5 @@ __all__ = [
     "requires_cuda",
     "requires_gpu_and_cuml",
     "sampling_errors",
+    "source_revision",
 ]

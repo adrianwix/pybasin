@@ -70,9 +70,10 @@ Demonstrates unboundedness detection with `event_fn`.
 ## Case 1: Baseline Results
 
 Results below compare the CPU-forced regression run against the same pipeline run end-to-end
-on GPU (sampling, integration via `JaxSolver` with event-based early termination, and
-classification via the GPU-backed `KNeighborsClassifier` with real cuML) -- see
-[`tests/integration/lorenz/test_lorenz_gpu.py`](https://github.com/adrianwix/pybasin/blob/main/tests/integration/lorenz/test_lorenz_gpu.py).
+on an NVIDIA GeForce RTX 2080 Ti GPU (sampling, integration via `JaxSolver` with event-based early termination, and
+classification via the GPU-backed `KNeighborsClassifier` with real cuML). The CPU and GPU
+parameters in [`tests/integration/lorenz/test_lorenz.py`](https://github.com/adrianwix/pybasin/blob/main/tests/integration/lorenz/test_lorenz.py)
+load identical initial conditions through `CsvSampler`.
 
 {{ cpu_gpu_tabs("lorenz_case1", [
     ("Basin Stability", "lorenz_case1_basin_stability.png"),
@@ -95,7 +96,20 @@ classification via the GPU-backed `KNeighborsClassifier` with real cuML) -- see
 
 ## Case 3: Solver rtol Convergence Study
 
-This hyperparameter study demonstrates the effect of ODE solver relative tolerance on basin stability estimation. Coarse tolerances (rtol=1e-3) produce inaccurate results, while finer tolerances converge to consistent values.
+This hyperparameter study reproduces the tolerance study of the bSTAB paper
+(Stender & Hoffmann, 2022): it loosens the solver's relative tolerance on purpose to show
+how attractor detection degrades. Coarse tolerances (rtol=1e-3) produce inaccurate
+results, while finer tolerances converge to consistent values. The stored CPU fractions
+at rtol=1e-3 are 0.0285, 0.023 and 0.9485 for chaotic attractor 1, chaotic attractor 2
+and unbounded, against 0.0785–0.085, 0.0815–0.098 and 0.82–0.8335 for rtol ≤ 1e-5.
+
+At rtol=1e-3 the integration error rather than the initial condition decides which
+attractor a trajectory reaches, so the result depends on rounding. The GPU rerun on an
+NVIDIA GeForce RTX 2080 Ti moved 129 of the 2000 labels between the chaotic attractors
+and "unbounded" (MCC 0.31). The test therefore records the GPU rerun at rtol=1e-3 without
+asserting it, and the GPU table marks that point "not asserted". Every other point of the
+study meets the same checks on the GPU as on the CPU (see the
+[overview](overview.md#acceptance-checks)).
 
 {{ cpu_gpu_tabs("lorenz_case3", [
     ("Basin Stability Variation", "lorenz_case3_basin_stability_variation.png"),
@@ -110,3 +124,7 @@ This hyperparameter study varies the number of initial conditions $N$ from 200 t
     ("Basin Stability Variation", "lorenz_case4_basin_stability_variation.png"),
     ("Bifurcation Diagram", "lorenz_case4_bifurcation_diagram.png"),
 ]) }}
+
+## References
+
+Stender, M., & Hoffmann, N. (2022). bSTAB: an open-source software for computing the basin stability of multi-stable dynamical systems. _Nonlinear Dynamics_, _107_, 1451–1468. https://doi.org/10.1007/s11071-021-06786-5

@@ -85,7 +85,8 @@ Test and measurement code in this repo falls into four categories. Before adding
 or benchmark, decide which category it is - the category determines where the file lives,
 not the other way around.
 
-- **unit / functional** (`packages/<pkg>/tests/`): does one function/class behave
+- **unit / functional** (`packages/<pkg>/tests/`, and root `tests/unit/` for the shared
+  root test drivers): does one function/class behave
   correctly in isolation - shapes, edge cases, error handling, API contracts. No external
   reference implementation, no ground truth file, runs in milliseconds. This is the only
   category tstorch currently has; `packages/tstorch/tests/` mixes unit and accuracy
@@ -131,6 +132,31 @@ which package happens to own the case study's source files:
   case-study ones, not folded into a case study that doesn't naturally cover them. A
   package-level Julia project used by several accuracy/benchmark scripts within the same
   package can be shared instead of each script getting its own.
+
+### CPU and GPU coverage share one parametrized test
+
+A root case-study test that makes the same claim on CPU and GPU belongs in one test body
+with an explicit execution-target parameter (`CPU_AND_GPU_TARGETS` or
+`CPU_AND_GPU_WITH_CUML_TARGETS` from `test_support`). Only the GPU parameter carries the
+`gpu` mark and the availability check, and both parameters have stable `cpu` and `gpu`
+IDs, so `pytest -m gpu` selects the CUDA runs and a machine without CUDA still runs the
+CPU case. Both parameters must read the same stored initial conditions; a test whose
+initial conditions come from a seeded random stream runs on CPU only, because CUDA
+generators produce a different stream for the same seed. The shared drivers in
+`tests/integration/test_helpers.py` own device selection and the acceptance checks
+(`assert_regression_checks`: `regression_atol`, `MIN_MCC` and the paired z-scores), which
+apply unchanged to CPU and GPU reruns. A test never overrides a threshold. The only way to
+relax the GPU checks is a `GpuExemption` declared in that test for the specific parameter
+points where its case explains why GPU labels need not reproduce the stored CPU labels;
+the test's docstring, its case-study page and `docs/case-studies/overview.md` give the
+reason.
+
+Artifact-producing tests pass the execution target through to `ArtifactCollector`. CPU
+outputs keep the publication filenames referenced by the docs; GPU outputs use the `_gpu`
+suffix and cannot overwrite them. Every result JSON records its execution target, device,
+source commit and date. CPU-vs-CUDA kernel self-parity for a predictor is a unit test
+beside that predictor because it validates the kernel rather than the full case-study
+pipeline.
 
 ### Shared test helpers cross the root/package boundary through `packages/test_support`
 

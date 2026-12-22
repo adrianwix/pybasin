@@ -1,5 +1,12 @@
 # Rössler Network
 
+This case is an example: it runs pybasin on the coupled Rössler network that Menck et al.
+(2013) use to illustrate basin stability, and shows the result next to the basin stability
+the paper reports. It is not a validation, because the paper's initial conditions and
+per-trajectory results are not available. The network and the published values are the
+example network in section 2.2.2 of the paper's Supplementary Information, which lists its
+400 edges and its basin stability at 11 coupling strengths.
+
 ## System Description
 
 Network of 100 coupled Rössler oscillators studying synchronization dynamics:
@@ -22,7 +29,7 @@ where $i = 1, \ldots, 100$ and $\mathcal{N}_i$ denotes the neighbors of node $i$
 | Rössler parameter | $b$    | 0.2                   |
 | Rössler parameter | $c$    | 7.0                   |
 | Coupling strength | $K$    | 0.218 (baseline)      |
-| Network topology  | —      | Scale-free, 100 nodes |
+| Network topology  | —      | Watts–Strogatz, 100 nodes, 400 edges |
 
 ### Sampling
 
@@ -37,18 +44,18 @@ where $i = 1, \ldots, 100$ and $\mathcal{N}_i$ denotes the neighbors of node $i$
 | ------------------ | ------------------------------------- |
 | Method             | Dopri5 (Diffrax)                      |
 | Time span          | $[0, 1000]$                           |
-| Steps              | 1000 ($f_s$ = 1 Hz)                   |
+| Saved interval     | $[980, 1000]$                         |
+| Saved points       | 200                                   |
 | Relative tolerance | 1e-03                                 |
 | Absolute tolerance | 1e-06                                 |
 | Event function     | Divergence at $\lvert y \rvert > 400$ |
 
 ### Feature Extraction
 
-Maximum pairwise deviation at final time step:
+Maximum pairwise deviation at the final saved state ($t = 1000$):
 
 - States: all $x_i, y_i, z_i$
 - Formula: $\Delta_x = \max_i(x_i) - \min_i(x_i)$, similarly for $y$, $z$; plus $\Delta_{\text{all}} = \max(\Delta_x, \Delta_y, \Delta_z)$
-- Transient cutoff: $t^* = 950.0$
 
 ### Clustering
 
@@ -63,8 +70,6 @@ The system exhibits three types of behavior:
 - **Synchronized**: All oscillators converge to a common trajectory
 - **Desynchronized**: Oscillators remain coupled but do not synchronize
 - **Unbounded**: Some trajectories diverge to infinity (detected by event function)
-
-Basin stability is computed for non-unbounded states (synchronized + desynchronized).
 
 ## Reproduction Code
 
@@ -82,10 +87,13 @@ Basin stability is computed for non-unbounded states (synchronized + desynchroni
 
 ## Baseline Results (K=0.218)
 
-Note that this case study never forces CPU in the first place (`setup_rossler_network_system`
-already picks GPU whenever CUDA is available), so the GPU tab below is mainly explicit,
-separately-tracked evidence rather than a device-behavior difference -- see
-[`tests/integration/rossler_network/test_rossler_network_gpu.py`](https://github.com/adrianwix/pybasin/blob/main/tests/integration/rossler_network/test_rossler_network_gpu.py).
+[`tests/integration/rossler_network/test_rossler_network.py`](https://github.com/adrianwix/pybasin/blob/main/tests/integration/rossler_network/test_rossler_network.py)
+runs the baseline and the sweep on the CPU target and on an NVIDIA GeForce RTX 2080 Ti GPU.
+Each target draws its own 500 random initial conditions. Menck et al. report the basin
+stability of the synchronous state and count every other initial condition as diverging,
+while pybasin also separates bounded trajectories that do not synchronize, so the tables
+show both pybasin's synchronized fraction and its bounded fraction (synchronized plus
+desynchronized) next to the published value, with no pass/fail verdict.
 
 {{ cpu_gpu_tabs("rossler_network_baseline", [
     ("Basin Stability", "rossler_network_baseline_basin_stability.png"),
@@ -101,4 +109,4 @@ separately-tracked evidence rather than a device-behavior difference -- see
 
 ## References
 
-Menck, P. J., Heitzig, J., Marwan, N., & Kurths, J. (2013). _How basin stability complements the linear-stability paradigm_. Nature Physics, 9(2), 89-92.
+Menck, P. J., Heitzig, J., Marwan, N., & Kurths, J. (2013). _How basin stability complements the linear-stability paradigm_. Nature Physics, 9(2), 89-92. https://doi.org/10.1038/nphys2516. The per-K values are in section 2.2.2 of its Supplementary Information.
