@@ -29,3 +29,10 @@ This runs the Attractors.jl pipeline that
 `packages/pybasin/tests/accuracy/henon_map/test_henon_map.py` compares against and
 writes `packages/pybasin/tests/accuracy/henon_map/ground_truths/henon_map.csv`, with the
 package versions in `henon_map_provenance.json` next to it.
+
+## Grouping benchmark
+
+`packages/pybasin/scripts/run_grouper_benchmarks.sh` times `HistogramClusterer` and
+`PairwiseComparisonClusterer` against Attractors.jl's `group_features` on a feature
+matrix of this map and of the magnetic pendulum. To run this case only, see
+`packages/pybasin/benchmarks/grouping/README.md` (the `henon_map` case).

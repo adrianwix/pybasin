@@ -29,3 +29,7 @@ Compares the complete basin stability estimation workflow between pybasin and MA
 ### [Solver Comparison](solvers.md)
 
 Evaluates different ODE solver backends (JAX/Diffrax, PyTorch/torchdiffeq, SciPy) across CPU and GPU. Shows how JAX achieves near-constant integration time on GPU regardless of sample size.
+
+### [Grouping](grouping.md)
+
+Times only the grouping step: `HistogramClusterer` and `PairwiseComparisonClusterer` against Attractors.jl's `group_features` on the same feature matrices, on CPU at matched thread counts and on CUDA. These numbers come from a different machine than the test hardware above (Intel Core i9-9900K, NVIDIA GeForce RTX 2080 Ti).

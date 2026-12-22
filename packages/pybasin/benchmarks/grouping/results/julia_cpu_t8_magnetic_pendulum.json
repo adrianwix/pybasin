@@ -1,0 +1,434 @@
+{
+  "timing": {
+    "min_samples": 5,
+    "seconds": 2.0,
+    "max_samples": 1000
+  },
+  "points": [
+    {
+      "gc_time_s": 0.0,
+      "allocs": 3,
+      "summary_s": {
+        "median": 4.5998e-5,
+        "n_samples": 1000,
+        "max": 0.000277793,
+        "min": 4.5099e-5,
+        "q25": 4.5599e-5,
+        "q75": 4.8598e-5,
+        "mean": 4.7385725999999994e-5
+      },
+      "labels_match_reference": true,
+      "first_call_s": 0.145458967,
+      "grouper": "histogram_searchsorted",
+      "memory_bytes": 8072,
+      "n": 1000
+    },
+    {
+      "gc_time_s": 0.0,
+      "allocs": 3,
+      "summary_s": {
+        "median": 9.7098e-5,
+        "n_samples": 1000,
+        "max": 0.000251294,
+        "min": 9.3998e-5,
+        "q25": 9.5198e-5,
+        "q75": 9.9497e-5,
+        "mean": 9.838137000000002e-5
+      },
+      "labels_match_reference": true,
+      "first_call_s": 9.9597e-5,
+      "grouper": "histogram_searchsorted",
+      "memory_bytes": 16072,
+      "n": 2000
+    },
+    {
+      "gc_time_s": 0.0,
+      "allocs": 3,
+      "summary_s": {
+        "median": 0.000251693,
+        "n_samples": 1000,
+        "max": 0.000445089,
+        "min": 0.000240794,
+        "q25": 0.00024829374999999995,
+        "q75": 0.000256793,
+        "mean": 0.00025496229099999994
+      },
+      "labels_match_reference": true,
+      "first_call_s": 0.000254993,
+      "grouper": "histogram_searchsorted",
+      "memory_bytes": 40072,
+      "n": 5000
+    },
+    {
+      "gc_time_s": 0.0,
+      "allocs": 3,
+      "summary_s": {
+        "median": 0.000502288,
+        "n_samples": 1000,
+        "max": 0.000869779,
+        "min": 0.000475388,
+        "q25": 0.000487388,
+        "q75": 0.000515687,
+        "mean": 0.000511690919
+      },
+      "labels_match_reference": true,
+      "first_call_s": 0.000511387,
+      "grouper": "histogram_searchsorted",
+      "memory_bytes": 80072,
+      "n": 10000
+    },
+    {
+      "gc_time_s": 0.002568955,
+      "allocs": 3,
+      "summary_s": {
+        "median": 0.0010080325,
+        "n_samples": 1000,
+        "max": 0.002538055,
+        "min": 0.000939083,
+        "q25": 0.000974983,
+        "q75": 0.0010397240000000001,
+        "mean": 0.0010219489160000002
+      },
+      "labels_match_reference": true,
+      "first_call_s": 0.000970876,
+      "grouper": "histogram_searchsorted",
+      "memory_bytes": 160072,
+      "n": 20000
+    },
+    {
+      "gc_time_s": 0.013940359,
+      "allocs": 3,
+      "summary_s": {
+        "median": 0.0024521079999999997,
+        "n_samples": 802,
+        "max": 0.005106212,
+        "min": 0.002269561,
+        "q25": 0.00243065725,
+        "q75": 0.00247958225,
+        "mean": 0.0024895789675810475
+      },
+      "labels_match_reference": true,
+      "first_call_s": 0.002401459,
+      "grouper": "histogram_searchsorted",
+      "memory_bytes": 400072,
+      "n": 50000
+    },
+    {
+      "gc_time_s": 0.012408289,
+      "allocs": 3,
+      "summary_s": {
+        "median": 0.0049464855,
+        "n_samples": 398,
+        "max": 0.00694997,
+        "min": 0.004576948,
+        "q25": 0.004858089,
+        "q75": 0.005149253,
+        "mean": 0.005029332208542712
+      },
+      "labels_match_reference": true,
+      "first_call_s": 0.004975915,
+      "grouper": "histogram_searchsorted",
+      "memory_bytes": 800072,
+      "n": 100000
+    },
+    {
+      "gc_time_s": 0.0,
+      "allocs": 3,
+      "summary_s": {
+        "median": 1.0e-5,
+        "n_samples": 1000,
+        "max": 3.5899e-5,
+        "min": 7.7e-6,
+        "q25": 9.8e-6,
+        "q75": 1.0299e-5,
+        "mean": 1.0214364000000002e-5
+      },
+      "labels_match_reference": true,
+      "first_call_s": 8.7e-6,
+      "grouper": "histogram_arithmetic",
+      "memory_bytes": 8072,
+      "n": 1000
+    },
+    {
+      "gc_time_s": 0.0,
+      "allocs": 3,
+      "summary_s": {
+        "median": 1.5e-5,
+        "n_samples": 1000,
+        "max": 4.5698e-5,
+        "min": 1.44e-5,
+        "q25": 1.4699e-5,
+        "q75": 1.9499e-5,
+        "mean": 1.6935140000000006e-5
+      },
+      "labels_match_reference": true,
+      "first_call_s": 2.2999e-5,
+      "grouper": "histogram_arithmetic",
+      "memory_bytes": 16072,
+      "n": 2000
+    },
+    {
+      "gc_time_s": 0.0,
+      "allocs": 3,
+      "summary_s": {
+        "median": 4.85985e-5,
+        "n_samples": 1000,
+        "max": 0.00029789,
+        "min": 3.6299e-5,
+        "q25": 3.8774e-5,
+        "q75": 4.9999e-5,
+        "mean": 4.743103400000001e-5
+      },
+      "labels_match_reference": true,
+      "first_call_s": 5.0598e-5,
+      "grouper": "histogram_arithmetic",
+      "memory_bytes": 40072,
+      "n": 5000
+    },
+    {
+      "gc_time_s": 0.0,
+      "allocs": 3,
+      "summary_s": {
+        "median": 9.519650000000001e-5,
+        "n_samples": 1000,
+        "max": 0.000320089,
+        "min": 7.2298e-5,
+        "q25": 7.2798e-5,
+        "q75": 9.8097e-5,
+        "mean": 8.810470900000001e-5
+      },
+      "labels_match_reference": true,
+      "first_call_s": 0.000102196,
+      "grouper": "histogram_arithmetic",
+      "memory_bytes": 80072,
+      "n": 10000
+    },
+    {
+      "gc_time_s": 0.001128763,
+      "allocs": 3,
+      "summary_s": {
+        "median": 0.000146297,
+        "n_samples": 1000,
+        "max": 0.001374855,
+        "min": 0.000140995,
+        "q25": 0.000145595,
+        "q75": 0.00014769575,
+        "mean": 0.00015305447800000003
+      },
+      "labels_match_reference": true,
+      "first_call_s": 0.000207293,
+      "grouper": "histogram_arithmetic",
+      "memory_bytes": 160072,
+      "n": 20000
+    },
+    {
+      "gc_time_s": 0.007825959,
+      "allocs": 3,
+      "summary_s": {
+        "median": 0.000365093,
+        "n_samples": 1000,
+        "max": 0.00222736,
+        "min": 0.000344094,
+        "q25": 0.00035919375000000004,
+        "q75": 0.000373693,
+        "mean": 0.000383700934
+      },
+      "labels_match_reference": true,
+      "first_call_s": 0.000370193,
+      "grouper": "histogram_arithmetic",
+      "memory_bytes": 400072,
+      "n": 50000
+    },
+    {
+      "gc_time_s": 0.026632916,
+      "allocs": 3,
+      "summary_s": {
+        "median": 0.000738587,
+        "n_samples": 1000,
+        "max": 0.002878448,
+        "min": 0.000695287,
+        "q25": 0.000728687,
+        "q75": 0.00076461175,
+        "mean": 0.0008130669220000001
+      },
+      "labels_match_reference": true,
+      "first_call_s": 0.000742087,
+      "grouper": "histogram_arithmetic",
+      "memory_bytes": 800072,
+      "n": 100000
+    },
+    {
+      "gc_time_s": 0.0,
+      "allocs": 2007,
+      "summary_s": {
+        "median": 3.8899e-5,
+        "n_samples": 1000,
+        "max": 9.4099e-5,
+        "min": 3.6999e-5,
+        "q25": 3.8199749999999996e-5,
+        "q75": 3.9799e-5,
+        "mean": 3.980228500000002e-5
+      },
+      "labels_match_reference": true,
+      "first_call_s": 0.208614556,
+      "grouper": "pairwise",
+      "memory_bytes": 88232,
+      "n": 1000
+    },
+    {
+      "gc_time_s": 0.011454996,
+      "allocs": 4007,
+      "summary_s": {
+        "median": 7.8699e-5,
+        "n_samples": 1000,
+        "max": 0.011624192,
+        "min": 7.4398e-5,
+        "q25": 7.6899e-5,
+        "q75": 8.7823e-5,
+        "mean": 0.00010032162900000001
+      },
+      "labels_match_reference": true,
+      "first_call_s": 8.0598e-5,
+      "grouper": "pairwise",
+      "memory_bytes": 176232,
+      "n": 2000
+    },
+    {
+      "gc_time_s": 0.038559113,
+      "allocs": 10007,
+      "summary_s": {
+        "median": 0.0001962965,
+        "n_samples": 1000,
+        "max": 0.014462143,
+        "min": 0.000187896,
+        "q25": 0.000192297,
+        "q75": 0.00030252,
+        "mean": 0.00026725693899999994
+      },
+      "labels_match_reference": true,
+      "first_call_s": 0.000218296,
+      "grouper": "pairwise",
+      "memory_bytes": 440232,
+      "n": 5000
+    },
+    {
+      "gc_time_s": 0.061944003,
+      "allocs": 20007,
+      "summary_s": {
+        "median": 0.000394293,
+        "n_samples": 1000,
+        "max": 0.014446644,
+        "min": 0.000370993,
+        "q25": 0.000386293,
+        "q75": 0.00041984275000000006,
+        "mean": 0.000502427696
+      },
+      "labels_match_reference": true,
+      "first_call_s": 0.000430292,
+      "grouper": "pairwise",
+      "memory_bytes": 880232,
+      "n": 10000
+    },
+    {
+      "gc_time_s": 0.112298223,
+      "allocs": 40007,
+      "summary_s": {
+        "median": 0.0007841265,
+        "n_samples": 1000,
+        "max": 0.014887161,
+        "min": 0.000737778,
+        "q25": 0.0007682522500000001,
+        "q75": 0.000819801,
+        "mean": 0.0009417653069999998
+      },
+      "labels_match_reference": true,
+      "first_call_s": 0.000825885,
+      "grouper": "pairwise",
+      "memory_bytes": 1760232,
+      "n": 20000
+    },
+    {
+      "gc_time_s": 0.225624016,
+      "allocs": 100007,
+      "summary_s": {
+        "median": 0.0020294905,
+        "n_samples": 846,
+        "max": 0.017379592,
+        "min": 0.001911045,
+        "q25": 0.001995467,
+        "q75": 0.002093864,
+        "mean": 0.002354897839243499
+      },
+      "labels_match_reference": true,
+      "first_call_s": 0.002183935,
+      "grouper": "pairwise",
+      "memory_bytes": 4400232,
+      "n": 50000
+    },
+    {
+      "gc_time_s": 0.308863619,
+      "allocs": 200007,
+      "summary_s": {
+        "median": 0.003988825,
+        "n_samples": 407,
+        "max": 0.064053403,
+        "min": 0.003776829,
+        "q25": 0.003902877,
+        "q75": 0.0041575725,
+        "mean": 0.00490704574938575
+      },
+      "labels_match_reference": true,
+      "first_call_s": 0.007021796,
+      "grouper": "pairwise",
+      "memory_bytes": 8800232,
+      "n": 100000
+    }
+  ],
+  "case": "magnetic_pendulum",
+  "implementation": "Attractors.jl",
+  "machine": {
+    "julia_threads": 8,
+    "logical_cpus": 16,
+    "cpu": "Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz",
+    "hostname": "DESKTOP-L994MGN",
+    "blas_threads": 8,
+    "os": "Linux x86_64-linux-gnu"
+  },
+  "generated_with": {
+    "julia": "1.12.6",
+    "packages": {
+      "DynamicalSystems": "3.6.7",
+      "StateSpaceSets": "2.5.5",
+      "OrdinaryDiffEq": "6.108.0",
+      "Attractors": "1.38.4",
+      "ComplexityMeasures": "3.9.0",
+      "BenchmarkTools": "1.6.3"
+    }
+  },
+  "features_sha256": "d41d2f333b622c5a282ed39ab641439818b8a1ca37c8df6d315b747fbb7a158f",
+  "threads": 8,
+  "device": "cpu",
+  "case_settings": {
+    "pairwise_threshold": 1.0,
+    "seed": 1234,
+    "histogram_bin_edges": [
+      [
+        -1.5,
+        0.0,
+        1.5
+      ],
+      [
+        -1.5,
+        -0.5,
+        0.5,
+        1.5
+      ]
+    ]
+  },
+  "date_utc": "2026-12-22T09:57:47.429",
+  "git": {
+    "sha": "27465d0d69de349f227981afb5da0e5748220b38",
+    "pybasin_src_tree": "192b0d4c3b160233025d19967861e0834f8d74a1",
+    "dirty": false
+  }
+}

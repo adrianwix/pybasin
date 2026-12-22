@@ -1,0 +1,370 @@
+{
+  "machine": {
+    "hostname": "DESKTOP-L994MGN",
+    "cpu": "Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz",
+    "logical_cpus": 16,
+    "torch_threads": 8,
+    "torch_interop_threads": 8,
+    "os": "Linux 6.18.58.1-microsoft-standard-WSL2",
+    "python": "3.12.3",
+    "torch": "2.13.0+cu130",
+    "numpy": "2.4.6",
+    "gpu": "NVIDIA GeForce RTX 2080 Ti",
+    "cuda": "13.0"
+  },
+  "git": {
+    "sha": "27465d0d69de349f227981afb5da0e5748220b38",
+    "pybasin_src_tree": "192b0d4c3b160233025d19967861e0834f8d74a1",
+    "dirty": false
+  },
+  "date_utc": "2026-12-22T09:55:58+00:00",
+  "implementation": "pybasin",
+  "device": "cuda",
+  "threads": 8,
+  "case": "henon_map",
+  "case_settings": {
+    "seed": 12444,
+    "histogram_bin_edges": [
+      [
+        -10.0,
+        40.0,
+        90.0,
+        140.0,
+        190.0,
+        240.0
+      ],
+      [
+        -10.0,
+        40.0,
+        90.0,
+        140.0,
+        190.0,
+        240.0
+      ]
+    ],
+    "pairwise_threshold": 1.0
+  },
+  "timing": {
+    "seconds": 2.0,
+    "max_samples": 1000,
+    "min_samples": 5
+  },
+  "features_sha256": "c2adaeb17c49588b16772186f4d2be6e2d3a1628a917b3a1460911b00e9fcad2",
+  "points": [
+    {
+      "grouper": "histogram_searchsorted",
+      "n": 1000,
+      "first_call_s": 0.1287873460096307,
+      "summary_s": {
+        "min": 0.000953676993958652,
+        "q25": 0.0010476497554918751,
+        "median": 0.0011047730076825246,
+        "q75": 0.002018675768340472,
+        "max": 0.003404218005016446,
+        "mean": 0.0014809843373659532,
+        "n_samples": 1000
+      },
+      "labels_match_reference": true
+    },
+    {
+      "grouper": "histogram_searchsorted",
+      "n": 2000,
+      "first_call_s": 0.003872405010042712,
+      "summary_s": {
+        "min": 0.0009666839905548841,
+        "q25": 0.0010472582507645711,
+        "median": 0.0010804824996739626,
+        "q75": 0.0011504312496981584,
+        "max": 0.0031322489958256483,
+        "mean": 0.001268196437478764,
+        "n_samples": 1000
+      },
+      "labels_match_reference": true
+    },
+    {
+      "grouper": "histogram_searchsorted",
+      "n": 5000,
+      "first_call_s": 0.0030585250060539693,
+      "summary_s": {
+        "min": 0.0009692849998828024,
+        "q25": 0.0010360332380514592,
+        "median": 0.0010674830118659884,
+        "q75": 0.0017357477481709793,
+        "max": 0.003357947018230334,
+        "mean": 0.0013969437267514876,
+        "n_samples": 1000
+      },
+      "labels_match_reference": true
+    },
+    {
+      "grouper": "histogram_searchsorted",
+      "n": 10000,
+      "first_call_s": 0.0030997240100987256,
+      "summary_s": {
+        "min": 0.000972284993622452,
+        "q25": 0.00104542649933137,
+        "median": 0.0010844729840755463,
+        "q75": 0.0018139300082111731,
+        "max": 0.00312932301312685,
+        "mean": 0.001367580375081161,
+        "n_samples": 1000
+      },
+      "labels_match_reference": true
+    },
+    {
+      "grouper": "histogram_searchsorted",
+      "n": 20000,
+      "first_call_s": 0.0030873249925207347,
+      "summary_s": {
+        "min": 0.0010028760007116944,
+        "q25": 0.0010687232570489869,
+        "median": 0.0010976229968946427,
+        "q75": 0.0011657470022328198,
+        "max": 0.0036907100002281368,
+        "mean": 0.001269309318071464,
+        "n_samples": 1000
+      },
+      "labels_match_reference": true
+    },
+    {
+      "grouper": "histogram_searchsorted",
+      "n": 50000,
+      "first_call_s": 0.0037894069973845035,
+      "summary_s": {
+        "min": 0.0009733769984450191,
+        "q25": 0.001067298995621968,
+        "median": 0.0011038730008294806,
+        "q75": 0.0012209959968458861,
+        "max": 0.004871882003499195,
+        "mean": 0.0013508225347322877,
+        "n_samples": 1000
+      },
+      "labels_match_reference": true
+    },
+    {
+      "grouper": "histogram_searchsorted",
+      "n": 100000,
+      "first_call_s": 0.003928002988686785,
+      "summary_s": {
+        "min": 0.001019283983623609,
+        "q25": 0.0010981070008710958,
+        "median": 0.0011715764994733036,
+        "q75": 0.0018746949863270856,
+        "max": 0.003017950017238036,
+        "mean": 0.001458842299762182,
+        "n_samples": 1000
+      },
+      "labels_match_reference": true
+    },
+    {
+      "grouper": "histogram_arithmetic",
+      "n": 1000,
+      "first_call_s": 0.01838214899180457,
+      "summary_s": {
+        "min": 0.0013541780062951148,
+        "q25": 0.001472151248890441,
+        "median": 0.0015340749960159883,
+        "q75": 0.001823619990318548,
+        "max": 0.004702925012679771,
+        "mean": 0.0018994884666753934,
+        "n_samples": 1000
+      },
+      "labels_match_reference": true
+    },
+    {
+      "grouper": "histogram_arithmetic",
+      "n": 2000,
+      "first_call_s": 0.0018135560094378889,
+      "summary_s": {
+        "min": 0.0013760779984295368,
+        "q25": 0.0014693257544422522,
+        "median": 0.0015519110020250082,
+        "q75": 0.002455292000377085,
+        "max": 0.005016130016883835,
+        "mean": 0.001999805867613759,
+        "n_samples": 1000
+      },
+      "labels_match_reference": true
+    },
+    {
+      "grouper": "histogram_arithmetic",
+      "n": 5000,
+      "first_call_s": 0.0016462589846923947,
+      "summary_s": {
+        "min": 0.0013796529965475202,
+        "q25": 0.0015290479932446033,
+        "median": 0.0016281449934467673,
+        "q75": 0.002476516005117446,
+        "max": 0.0052602229989133775,
+        "mean": 0.0020554660174460604,
+        "n_samples": 973
+      },
+      "labels_match_reference": true
+    },
+    {
+      "grouper": "histogram_arithmetic",
+      "n": 10000,
+      "first_call_s": 0.0015473630046471953,
+      "summary_s": {
+        "min": 0.0013955769827589393,
+        "q25": 0.001507949251390528,
+        "median": 0.001554424496134743,
+        "q75": 0.0016073480001068674,
+        "max": 0.004219430004013702,
+        "mean": 0.0017716759923496284,
+        "n_samples": 1000
+      },
+      "labels_match_reference": true
+    },
+    {
+      "grouper": "histogram_arithmetic",
+      "n": 20000,
+      "first_call_s": 0.0016053610015660524,
+      "summary_s": {
+        "min": 0.0014054759813006967,
+        "q25": 0.0015209749981295317,
+        "median": 0.0015606745146214962,
+        "q75": 0.001637323759496212,
+        "max": 0.003977735002990812,
+        "mean": 0.0018128065422934015,
+        "n_samples": 1000
+      },
+      "labels_match_reference": true
+    },
+    {
+      "grouper": "histogram_arithmetic",
+      "n": 50000,
+      "first_call_s": 0.0017240580054931343,
+      "summary_s": {
+        "min": 0.0013720529968850315,
+        "q25": 0.0014872692481731065,
+        "median": 0.0015254480094881728,
+        "q75": 0.0015881702565820888,
+        "max": 0.004889832023764029,
+        "mean": 0.0017472936523263342,
+        "n_samples": 1000
+      },
+      "labels_match_reference": true
+    },
+    {
+      "grouper": "histogram_arithmetic",
+      "n": 100000,
+      "first_call_s": 0.002011250995565206,
+      "summary_s": {
+        "min": 0.001427473995136097,
+        "q25": 0.0015377480012830347,
+        "median": 0.0016271579952444881,
+        "q75": 0.0018794109928421676,
+        "max": 0.0042800549999810755,
+        "mean": 0.0018079103231430054,
+        "n_samples": 1000
+      },
+      "labels_match_reference": true
+    },
+    {
+      "grouper": "pairwise",
+      "n": 1000,
+      "first_call_s": 0.05872276201262139,
+      "summary_s": {
+        "min": 0.0012287790013942868,
+        "q25": 0.0013009269969188608,
+        "median": 0.0013446265074890107,
+        "q75": 0.001430174997949507,
+        "max": 0.004146227991441265,
+        "mean": 0.0015639109896437731,
+        "n_samples": 1000
+      },
+      "labels_match_reference": true
+    },
+    {
+      "grouper": "pairwise",
+      "n": 2000,
+      "first_call_s": 0.0033741169900167733,
+      "summary_s": {
+        "min": 0.0012213790032546967,
+        "q25": 0.0013281770152389072,
+        "median": 0.0013802259927615523,
+        "q75": 0.002073189003567677,
+        "max": 0.00390523299574852,
+        "mean": 0.0016805967149557547,
+        "n_samples": 1000
+      },
+      "labels_match_reference": true
+    },
+    {
+      "grouper": "pairwise",
+      "n": 5000,
+      "first_call_s": 0.0032429209968540817,
+      "summary_s": {
+        "min": 0.0012897640117444098,
+        "q25": 0.0013768617500318214,
+        "median": 0.0014193255046848208,
+        "q75": 0.0022035637593944557,
+        "max": 0.004305079026380554,
+        "mean": 0.0018367535145080182,
+        "n_samples": 1000
+      },
+      "labels_match_reference": true
+    },
+    {
+      "grouper": "pairwise",
+      "n": 10000,
+      "first_call_s": 0.0031191240123007447,
+      "summary_s": {
+        "min": 0.0011786670074798167,
+        "q25": 0.001275965005334001,
+        "median": 0.001329463004367426,
+        "q75": 0.0014444842454395257,
+        "max": 0.0034267040027771145,
+        "mean": 0.0014888818938925397,
+        "n_samples": 1000
+      },
+      "labels_match_reference": true
+    },
+    {
+      "grouper": "pairwise",
+      "n": 20000,
+      "first_call_s": 0.0030334249895531684,
+      "summary_s": {
+        "min": 0.0011772790167015046,
+        "q25": 0.001285802987695206,
+        "median": 0.001361626505968161,
+        "q75": 0.002031259748036973,
+        "max": 0.004758915980346501,
+        "mean": 0.0016286198463931214,
+        "n_samples": 1000
+      },
+      "labels_match_reference": true
+    },
+    {
+      "grouper": "pairwise",
+      "n": 50000,
+      "first_call_s": 0.003146522998576984,
+      "summary_s": {
+        "min": 0.0016648720193188637,
+        "q25": 0.0017138202529167756,
+        "median": 0.001752770011080429,
+        "q75": 0.0020950639955117367,
+        "max": 0.004293325997423381,
+        "mean": 0.001913142061646795,
+        "n_samples": 1000
+      },
+      "labels_match_reference": true
+    },
+    {
+      "grouper": "pairwise",
+      "n": 100000,
+      "first_call_s": 0.005540864018257707,
+      "summary_s": {
+        "min": 0.003036248992430046,
+        "q25": 0.003119498011074029,
+        "median": 0.003183446009643376,
+        "q75": 0.003724836991750635,
+        "max": 0.00493541598552838,
+        "mean": 0.003364537112872672,
+        "n_samples": 595
+      },
+      "labels_match_reference": true
+    }
+  ]
+}

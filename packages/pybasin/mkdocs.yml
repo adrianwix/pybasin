@@ -73,6 +73,7 @@ nav:
           - Basin Stability Estimator: evaluation/performance/basin-stability-estimator.md
           - End-to-End: evaluation/performance/end-to-end.md
           - Solvers: evaluation/performance/solvers.md
+          - Grouping: evaluation/performance/grouping.md
       - Design Studies:
           - Overview: evaluation/design-studies/index.md
           - Diffrax Batching, Precision, and Devices: evaluation/design-studies/diffrax-batching-precision.ipynb

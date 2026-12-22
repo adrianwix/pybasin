@@ -32,3 +32,10 @@ against and writes
 with the package versions in `magnetic_pendulum_provenance.json` next to it.
 `scripts/generate_julia_ground_truths.sh` regenerates every Julia reference under
 `packages/pybasin/tests/accuracy`.
+
+## Grouping benchmark
+
+`packages/pybasin/scripts/run_grouper_benchmarks.sh` times `HistogramClusterer` and
+`PairwiseComparisonClusterer` against Attractors.jl's `group_features` on a feature
+matrix of this system and of the Hénon map. To run this case only, see
+`packages/pybasin/benchmarks/grouping/README.md` (the `magnetic_pendulum` case).
