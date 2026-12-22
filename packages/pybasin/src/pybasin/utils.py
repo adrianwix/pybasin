@@ -11,13 +11,13 @@ from datetime import datetime
 from json import JSONEncoder
 from pathlib import Path
 from textwrap import dedent
-from typing import Any, cast
+from typing import Any, ClassVar, cast
 
 import numpy as np
 import torch
 
 from pybasin.constants import DEFAULT_STEADY_FRACTION
-from pybasin.protocols import FeatureSelectorProtocol
+from pybasin.protocols import DYNAMICS_METHOD, FeatureSelectorProtocol, TimeDomain
 from pybasin.regions import BallRegion, BoxRegion, Region, SphereSurfaceRegion
 from pybasin.solution import Solution
 
@@ -73,27 +73,32 @@ class DisplayNameMixin:
 
 
 class AutoGetStrMixin:
-    """Mixin that auto-generates a string representation from the ``ode()`` method source code.
+    """Mixin that auto-generates a string representation from the source of the method
+    that defines the dynamics: ``ode()`` for continuous-time systems, ``step()`` for
+    discrete maps (see ``pybasin.protocols.DYNAMICS_METHOD``).
 
-    Requires the class to have ``ode`` (method) and ``params`` attributes.
+    Requires the class to have ``time_domain``, ``params`` and that method.
     """
 
     params: Any
+    time_domain: ClassVar[TimeDomain]
 
     def get_str(self) -> str:
-        """Return a string representation of the ODE system for caching and display.
+        """Return a string representation of the system for caching and display.
 
-        By default, auto-generates from the ``ode()`` method source code
-        (with docstrings stripped). Override this method to provide a custom representation.
+        By default, auto-generates from the source code of the method that defines the
+        dynamics (with docstrings stripped). Override this method to provide a custom
+        representation, and extend it when a constructor argument changes the dynamics.
 
-        :return: A human-readable description of the ODE system and its parameters.
+        :return: A human-readable description of the system and its parameters.
         """
         return self._auto_get_str()
 
     def _auto_get_str(self) -> str:
-        """Auto-generate string representation from ``ode()`` method source code."""
+        """Auto-generate string representation from the dynamics method's source code."""
         try:
-            source = dedent(inspect.getsource(self.ode))  # type: ignore[attr-defined]
+            dynamics = getattr(self, DYNAMICS_METHOD[self.time_domain])
+            source = dedent(inspect.getsource(dynamics))
             tree = ast.parse(source)
             func_def = tree.body[0]
             if isinstance(func_def, ast.FunctionDef) and ast.get_docstring(func_def):

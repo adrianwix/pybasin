@@ -1,15 +1,15 @@
-from abc import ABC, abstractmethod
-from typing import Any, TypeVar, cast
+from abc import abstractmethod
+from typing import ClassVar, TypeVar
 
 import torch
-import torch.nn as nn
 
-from pybasin.utils import AutoGetStrMixin
+from pybasin.protocols import TimeDomain
+from pybasin.solvers.torch_dynamical_system import TorchDynamicalSystem
 
 P = TypeVar("P")
 
 
-class ODESystem[P](AutoGetStrMixin, ABC, nn.Module):
+class ODESystem[P](TorchDynamicalSystem[P]):
     """
     Abstract base class for defining an ODE system.
 
@@ -35,10 +35,7 @@ class ODESystem[P](AutoGetStrMixin, ABC, nn.Module):
     ```
     """
 
-    def __init__(self, params: P) -> None:
-        # Initialize nn.Module
-        super().__init__()  # type: ignore
-        self.params = params
+    time_domain: ClassVar[TimeDomain] = "continuous"
 
     @abstractmethod
     def ode(self, t: torch.Tensor, y: torch.Tensor, p: torch.Tensor) -> torch.Tensor:
@@ -53,17 +50,6 @@ class ODESystem[P](AutoGetStrMixin, ABC, nn.Module):
         :return: The time derivatives with the same leading shape as y.
         """
         pass
-
-    def params_to_array(self) -> torch.Tensor:
-        """
-        Convert ``self.params`` to a flat tensor.
-
-        Values are ordered by the TypedDict field declaration order.
-
-        :return: Flat tensor of shape ``(n_params,)``.
-        """
-        p_dict = cast(dict[str, Any], self.params)
-        return torch.tensor(list(p_dict.values()))
 
     # TODO: review if forward is needed for a solver
     def forward(self, t: torch.Tensor, y: torch.Tensor) -> torch.Tensor:

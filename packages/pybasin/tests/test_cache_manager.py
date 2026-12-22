@@ -1,5 +1,5 @@
 import os
-from typing import Any
+from typing import Any, ClassVar, Literal
 
 import pytest
 import torch
@@ -9,6 +9,8 @@ from pybasin.cache_manager import CacheManager
 
 class StubODESystem:
     """Minimal ODE system stub satisfying ODESystemProtocol."""
+
+    time_domain: ClassVar[Literal["continuous", "discrete"]] = "continuous"
 
     def __init__(self, params: dict[str, float]) -> None:
         self.params = params

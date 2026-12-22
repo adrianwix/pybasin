@@ -30,6 +30,7 @@ from pybasin.protocols import (
 )
 from pybasin.samplers import Sampler
 from pybasin.solution import Solution
+from pybasin.solvers.discrete_map_solver import DiscreteMapSolver
 from pybasin.solvers.torchdiffeq_solver import TorchDiffEqSolver
 from pybasin.step_timer import StepTimer
 from pybasin.study_params import RunConfig, StudyParams
@@ -111,13 +112,14 @@ class BasinStabilityEstimator:
         Initialize the BasinStabilityEstimator.
 
         :param n: Number of initial conditions (samples) to generate.
-        :param ode_system: The ODE system model (ODESystem or JaxODESystem).
+        :param ode_system: The system model (ODESystem, JaxODESystem or DiscreteMapSystem).
         :param sampler: The Sampler object to generate initial conditions.
         :param solver: The Solver object to integrate the ODE system (Solver or JaxSolver).
-                      If None, automatically instantiates JaxSolver for JaxODESystem or
-                      TorchDiffEqSolver for ODESystem with t_span=(0, 1000), t_steps=1000,
-                      t_eval=(850, 1000) (saves only the steady-state window), and device
-                      from sampler.
+                      If None, automatically instantiates DiscreteMapSolver (1000
+                      iterates) for a discrete-time system, and otherwise JaxSolver for
+                      JaxODESystem or TorchDiffEqSolver for ODESystem with
+                      t_span=(0, 1000), t_steps=1000, t_eval=(850, 1000) (saves only the
+                      steady-state window), and device from sampler.
         :param feature_extractor: The FeatureExtractor object to extract features from trajectories.
                                  If None, defaults to DefaultFeatureExtractor (a fixed statistical
                                  feature set computed per state variable), constructed with
@@ -165,6 +167,8 @@ class BasinStabilityEstimator:
 
         if solver is not None:
             self.solver = solver
+        elif ode_system.time_domain == "discrete":
+            self.solver = DiscreteMapSolver(t_steps=1000, device=str(sampler.device))
         elif _jax_available and isinstance(ode_system, JaxODESystem):
             self.solver = JaxSolver(
                 t_span=(0, 1000),
