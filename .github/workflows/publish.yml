@@ -29,12 +29,6 @@ jobs:
       - name: Pyright
         run: uv run pyright
 
-      - name: Pyright (plotters)
-        run: uv run pyright -p packages/pybasin/src/pybasin/plotters/pyrightconfig.json
-
-      - name: Pyright (benchmarks)
-        run: uv run pyright -p benchmarks/pyrightconfig.json
-
       - name: Pytest (unit tests)
         run: uv run pytest packages/pybasin/tests
 

@@ -12,6 +12,7 @@ import ast
 import html
 import importlib.util
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -38,6 +39,11 @@ TSTORCH_FEATURE_SPECS = (
 def _format_bs_with_se(bs: float, se: float) -> str:
     """Format basin stability with standard error."""
     return f"{bs:.5f} ± {se:.5f}"
+
+
+def _format_bs_with_errors(bs: float, e_abs: float, e_rel: float) -> str:
+    """Format basin stability with absolute and relative sampling errors."""
+    return f"{bs:.5f} ± {e_abs:.5f} ({e_rel:.2%} relative)"
 
 
 def _markdown_table_cell(value: str) -> str:
@@ -611,22 +617,49 @@ def cpu_gpu_tabs(
     return f'=== "CPU"\n\n{cpu_block}\n\n=== "GPU"\n\n{gpu_block}'
 
 
+def _format_mcc(value: Any) -> str:
+    """Format an MCC that is NaN when one labeling has a single class."""
+    mcc = float(value)
+    return "n/a" if math.isnan(mcc) else f"{mcc:.4f}"
+
+
+def _format_parameter(param_value: Any) -> str:
+    if param_value is None:
+        return "-"
+    if isinstance(param_value, float):
+        if param_value < 0.01:
+            return f"{param_value:.1e}"
+        return f"{param_value:.4f}".rstrip("0").rstrip(".")
+    return str(param_value)
+
+
+def _render_provenance(data: dict[str, Any]) -> str:
+    """One line naming the execution target, device and source revision of an artifact."""
+    provenance: dict[str, Any] | None = data.get("provenance")
+    if not provenance:
+        return (
+            '!!! warning "Unknown provenance"\n'
+            "    This artifact does not record where it was generated."
+        )
+    commit = str(provenance.get("source_commit", ""))[:12]
+    modified = " with uncommitted changes" if provenance.get("source_tree_modified") else ""
+    return (
+        f"*Generated on {provenance.get('generated', '?')} with the "
+        f"{provenance.get('execution_target', '?')} target on "
+        f"{provenance.get('device', '?')}, from commit `{commit}`{modified}.*"
+    )
+
+
 def comparison_table(case_id: str) -> str:
     """Render a comparison table from a JSON artifact.
 
-    For single-point tests, renders a table with columns:
-    Attractor | pybasin BS ± SE | bSTAB BS ± SE
-
-    For parameter sweep tests, adds a Parameter column first:
-    Parameter | Attractor | pybasin BS ± SE | bSTAB BS ± SE
-
-    For unsupervised tests, adds cluster quality metrics and purity column:
-    Attractor | DBSCAN | Purity | pybasin BS ± SE | bSTAB BS ± SE
-
-    For paper validation tests (no ground truth labels), shows confidence intervals:
-    Attractor | pybasin BS ± SE | Paper BS ± SE | Difference | 95% CI | Status
-
-    Also shows overall MCC in a summary section.
+    Every table starts with the artifact's provenance. Records with paired comparisons
+    against stored labels render the classification summary and a table with the
+    pybasin and reference basin fractions, their sampling errors and the paired z-score
+    against the test's limit; parameter sweeps add a parameter column, and mark the
+    points whose GPU rerun the test records without asserting it, with the test's reason.
+    Unsupervised tests add cluster quality metrics and purity. Records with published values render
+    them in a separate table without a pass/fail verdict.
 
     :param case_id: Case identifier (e.g., "pendulum_case1", "pendulum_case2").
     :return: Markdown table string.
@@ -639,64 +672,45 @@ def comparison_table(case_id: str) -> str:
     with open(json_path) as f:
         data: dict[str, Any] = json.load(f)
 
-    # Detect paper validation case: explicit flag in JSON
-    is_paper_validation = data.get("paper_validation", False)
-    if not is_paper_validation and "parameter_results" in data:
-        param_results: list[dict[str, Any]] = data["parameter_results"]
-        if param_results:
-            is_paper_validation = param_results[0].get("paper_validation", False)
-
-    if is_paper_validation:
-        if "parameter_results" in data:
-            return _render_paper_validation_sweep_table(data)
-        return _render_paper_validation_table(data)
-
-    if "parameter_results" in data:
-        return _render_parameter_sweep_table(data)
-    if "overall_agreement" in data:
-        return _render_unsupervised_table(data)
-    return _render_single_point_table(data)
-
-
-def _render_paper_validation_table(data: dict[str, Any]) -> str:
-    """Render table for paper validation (statistical comparison)."""
-    attractors: list[dict[str, Any]] = data.get("attractors", [])
-
-    if not attractors:
-        return '!!! warning "No Data"\n    No attractor data found in comparison.'
-
-    # Table header
-    table_lines: list[str] = [
-        "| Attractor | pybasin BS ± SE | Paper BS ± SE | Difference | 95% CI | Status |",
-        "|-----------|-----------------|---------------|------------|--------|--------|",
-    ]
-
-    for a in attractors:
-        python_bs: float = a["python_bs"]
-        python_se: float = a["python_se"]
-        matlab_bs: float = a["matlab_bs"]
-        matlab_se: float = a["matlab_se"]
-
-        python_str = _format_bs_with_se(python_bs, python_se)
-        matlab_str = _format_bs_with_se(matlab_bs, matlab_se)
-
-        # Compute difference and 95% confidence interval
-        diff = python_bs - matlab_bs
-        # For 95% confidence, z = 1.96
-        combined_se = (python_se**2 + matlab_se**2) ** 0.5
-        ci_margin = 1.96 * combined_se
-
-        # Check if difference is within CI (difference should contain 0)
-        within_ci = abs(diff) <= ci_margin
-        status = "✓" if within_ci else "✗"
-
-        diff_str = f"{diff:+.4f}"
-        ci_str = f"±{ci_margin:.4f}"
-
-        table_lines.append(
-            f"| {a['label']} | {python_str} | {matlab_str} | {diff_str} | {ci_str} | {status} |"
+    records: list[dict[str, Any]] = data.get("parameter_results", [data])
+    first_record = records[0] if records else data
+    first_attractors = first_record.get("attractors", [])
+    if first_attractors and "agreement_count" not in first_attractors[0]:
+        return (
+            '!!! warning "Artifact requires regeneration"\n'
+            "    This result predates the paired basin-fraction artifact schema. "
+            "Regenerate it on the recorded execution target."
         )
 
+    parts = [_render_provenance(data)]
+    if first_attractors:
+        if "parameter_results" in data:
+            parts.append(_render_parameter_sweep_table(data))
+        elif "overall_agreement" in data:
+            parts.append(_render_unsupervised_table(data))
+        else:
+            parts.append(_render_single_point_table(data))
+    if any(record.get("published") for record in records):
+        parts.append(_render_published_table(data, records))
+    return "\n\n".join(parts)
+
+
+def _render_published_table(data: dict[str, Any], records: list[dict[str, Any]]) -> str:
+    """Render pybasin fractions next to published values, without a verdict."""
+    reference_name = records[0].get("published_reference_name") or "Published"
+    param_name: str = data.get("parameter_name", "Parameter")
+    table_lines: list[str] = [
+        f"| {param_name} | pybasin fraction | pybasin BS (e_abs) | {reference_name} | Difference |",
+        "|---:|---|---|---:|---:|",
+    ]
+    for record in records:
+        param_str = _format_parameter(record.get("parameter_value"))
+        for i, published in enumerate(record.get("published", [])):
+            table_lines.append(
+                f"| {param_str if i == 0 else ''} | {published['quantity']} | "
+                f"{_format_bs_with_se(published['actual_bs'], published['actual_e_abs'])} | "
+                f"{published['published_bs']:.3f} | {published['difference']:+.3f} |"
+            )
     return "\n".join(table_lines)
 
 
@@ -704,31 +718,42 @@ def _render_single_point_table(data: dict[str, Any]) -> str:
     """Render table for single-point comparison."""
     attractors: list[dict[str, Any]] = data.get("attractors", [])
 
-    if not attractors:
-        return '!!! warning "No Data"\n    No attractor data found in comparison.'
+    metrics: dict[str, Any] = data.get("classification_metrics") or {}
+    macro_f1 = float(metrics.get("macro_f1", 0.0))
+    mismatch_count = int(metrics.get("mismatch_count", 0))
+    sample_count = int(metrics.get("sample_count", 0))
+    mismatch_rate = float(metrics.get("mismatch_rate", 0.0))
+    f1_per_class: dict[str, float] = metrics.get("f1_per_class", {})
+    reference_name = data.get("reference_name", "Reference")
+    sigma_limit = float(data["uncertainty_sigma_limit"])
 
-    # Get overall metrics
-    mcc = data.get("matthews_corrcoef", 0.0)
-
-    # Summary metrics
     summary_lines: list[str] = [
         "**Overall Classification Quality:**",
         "",
-        f"- Matthews Correlation Coefficient: {mcc:.4f}",
+        f"- Matthews Correlation Coefficient: {_format_mcc(metrics.get('matthews_corrcoef', 'nan'))}",
+        f"- Macro F1: {macro_f1:.4f}",
+        f"- Paired mismatches: {mismatch_count}/{sample_count} ({mismatch_rate:.2%})",
+        f"- Paired z limit: {sigma_limit:.2f}",
         "",
     ]
 
-    # Attractor table
     table_lines: list[str] = [
-        "| Attractor | pybasin BS ± SE | bSTAB BS ± SE |",
-        "|-----------|-----------------|---------------|",
+        f"| Attractor | F1 | pybasin BS (e_abs, e_rel) | {reference_name} BS (e_abs, e_rel) | z | Status |",
+        "|-----------|---:|----------------------------|------------------------------------|---:|--------|",
     ]
 
     for a in attractors:
-        python_str = _format_bs_with_se(a["python_bs"], a["python_se"])
-        matlab_str = _format_bs_with_se(a["matlab_bs"], a["matlab_se"])
-
-        table_lines.append(f"| {a['label']} | {python_str} | {matlab_str} |")
+        actual_str = _format_bs_with_errors(a["actual_bs"], a["actual_e_abs"], a["actual_e_rel"])
+        reference_str = _format_bs_with_errors(
+            a["reference_bs"], a["reference_e_abs"], a["reference_e_rel"]
+        )
+        z_score = float(a["sampling_uncertainty_z_score"])
+        status = "pass" if z_score <= sigma_limit else "fail"
+        f1 = f1_per_class.get(str(a["label"]), 0.0)
+        table_lines.append(
+            f"| {a['label']} | {f1:.4f} | {actual_str} | {reference_str} | "
+            f"{z_score:.2f} | {status} |"
+        )
 
     return "\n".join(summary_lines + table_lines)
 
@@ -737,15 +762,18 @@ def _render_unsupervised_table(data: dict[str, Any]) -> str:
     """Render table for unsupervised clustering comparison."""
     attractors: list[dict[str, Any]] = data.get("attractors", [])
 
-    if not attractors:
-        return '!!! warning "No Data"\n    No attractor data found in comparison.'
-
-    # Cluster quality metrics summary
     n_found = data.get("n_clusters_found", 0)
     n_expected = data.get("n_clusters_expected", 0)
     agreement = data.get("overall_agreement", 0.0)
     ari = data.get("adjusted_rand_index", 0.0)
-    mcc = data.get("matthews_corrcoef", 0.0)
+    metrics: dict[str, Any] = data.get("classification_metrics") or {}
+    macro_f1 = float(metrics.get("macro_f1", 0.0))
+    mismatch_count = int(metrics.get("mismatch_count", 0))
+    sample_count = int(metrics.get("sample_count", 0))
+    mismatch_rate = float(metrics.get("mismatch_rate", 0.0))
+    f1_per_class: dict[str, float] = metrics.get("f1_per_class", {})
+    reference_name = data.get("reference_name", "Reference")
+    sigma_limit = float(data["uncertainty_sigma_limit"])
 
     summary_lines: list[str] = [
         "**Cluster Quality Metrics:**",
@@ -753,162 +781,128 @@ def _render_unsupervised_table(data: dict[str, Any]) -> str:
         f"- Clusters found: {n_found} (expected: {n_expected})",
         f"- Overall agreement: {agreement:.1%}",
         f"- Adjusted Rand Index: {ari:.4f}",
-        f"- Matthews Correlation Coefficient: {mcc:.4f}",
+        f"- Matthews Correlation Coefficient: {_format_mcc(metrics.get('matthews_corrcoef', 'nan'))}",
+        f"- Macro F1: {macro_f1:.4f}",
+        f"- Paired mismatches: {mismatch_count}/{sample_count} ({mismatch_rate:.2%})",
+        f"- Paired z limit: {sigma_limit:.2f}",
         "",
     ]
 
-    # Attractor table with purity info
     table_lines: list[str] = [
-        "| Attractor | DBSCAN | Purity | pybasin BS ± SE | bSTAB BS ± SE |",
-        "|-----------|--------|--------|-----------------|---------------|",
+        f"| Attractor | DBSCAN | Purity | F1 | pybasin BS (e_abs, e_rel) | {reference_name} BS (e_abs, e_rel) | z | Status |",
+        "|-----------|--------|--------|---:|----------------------------|------------------------------------|---:|--------|",
     ]
 
     for a in attractors:
-        python_str = _format_bs_with_se(a["python_bs"], a["python_se"])
-        matlab_str = _format_bs_with_se(a["matlab_bs"], a["matlab_se"])
+        actual_str = _format_bs_with_errors(a["actual_bs"], a["actual_e_abs"], a["actual_e_rel"])
+        reference_str = _format_bs_with_errors(
+            a["reference_bs"], a["reference_e_abs"], a["reference_e_rel"]
+        )
         dbscan_label = a.get("dbscan_label", "-")
-        purity = a.get("purity", 0.0)
-        purity_str = f"{purity:.1%}"
-
+        purity_str = f"{a.get('purity', 0.0):.1%}"
+        z_score = float(a["sampling_uncertainty_z_score"])
+        status = "pass" if z_score <= sigma_limit else "fail"
+        f1 = f1_per_class.get(str(a["label"]), 0.0)
         table_lines.append(
-            f"| {a['label']} | {dbscan_label} | {purity_str} | {python_str} | {matlab_str} |"
+            f"| {a['label']} | {dbscan_label} | {purity_str} | {f1:.4f} | {actual_str} | "
+            f"{reference_str} | {z_score:.2f} | {status} |"
         )
 
     return "\n".join(summary_lines + table_lines)
-
-
-def _render_paper_validation_sweep_table(data: dict[str, Any]) -> str:
-    """Render table for paper validation parameter sweep as a single consolidated table."""
-    parameter_results: list[dict[str, Any]] = data.get("parameter_results", [])
-
-    if not parameter_results:
-        return '!!! warning "No Data"\n    No parameter data found in comparison.'
-
-    param_name: str = data.get("parameter_name", "Parameter")
-
-    # Build single consolidated table
-    table_lines: list[str] = [
-        f"| {param_name} | Attractor | pybasin BS ± SE | Paper BS ± SE | Difference | 95% CI | Status |",
-        "|-------------|-----------|-----------------|---------------|------------|--------|--------|",
-    ]
-
-    for result in parameter_results:
-        param_value = result.get("parameter_value")
-        if param_value is None:
-            param_str = "-"
-        elif isinstance(param_value, float):
-            if param_value < 0.01:
-                param_str = f"{param_value:.1e}"
-            else:
-                param_str = f"{param_value:.4f}".rstrip("0").rstrip(".")
-        else:
-            param_str = str(param_value)
-
-        attractors: list[dict[str, Any]] = result.get("attractors", [])
-        for i, a in enumerate(attractors):
-            python_bs: float = a["python_bs"]
-            python_se: float = a["python_se"]
-            matlab_bs: float = a["matlab_bs"]
-            matlab_se: float = a["matlab_se"]
-
-            python_str = _format_bs_with_se(python_bs, python_se)
-            matlab_str = _format_bs_with_se(matlab_bs, matlab_se)
-
-            # Compute difference and 95% confidence interval
-            diff = python_bs - matlab_bs
-            combined_se = (python_se**2 + matlab_se**2) ** 0.5
-            ci_margin = 1.96 * combined_se
-
-            within_ci = abs(diff) <= ci_margin
-            status = "✓" if within_ci else "✗"
-
-            diff_str = f"{diff:+.5f}"
-            ci_str = f"±{ci_margin:.5f}"
-
-            if i == 0:
-                table_lines.append(
-                    f"| {param_str} | {a['label']} | {python_str} | {matlab_str} | {diff_str} | {ci_str} | {status} |"
-                )
-            else:
-                table_lines.append(
-                    f"| | {a['label']} | {python_str} | {matlab_str} | {diff_str} | {ci_str} | |"
-                )
-
-    return "\n".join(table_lines)
 
 
 def _render_parameter_sweep_table(data: dict[str, Any]) -> str:
     """Render table for parameter sweep comparison as a single consolidated table."""
     parameter_results: list[dict[str, Any]] = data.get("parameter_results", [])
 
-    if not parameter_results:
-        return '!!! warning "No Data"\n    No parameter data found in comparison.'
-
     param_name: str = data.get("parameter_name", "Parameter")
 
-    # Compute average MCC, excluding trivial cases (single attractor with matching BS)
-    mcc_values_for_avg: list[float] = []
-    excluded_count = 0
-
-    for result in parameter_results:
-        mcc = result.get("matthews_corrcoef", 0.0)
-        attractors = result.get("attractors", [])
-
-        # Check if this is a trivial case: single attractor with matching BS
-        is_trivial = False
-        if len(attractors) == 1:
-            a = attractors[0]
-            if abs(a["python_bs"] - a["matlab_bs"]) < 1e-8:
-                is_trivial = True
-                excluded_count += 1
-
-        if not is_trivial:
-            mcc_values_for_avg.append(mcc)
-
-    # Build header with average
+    mcc_values = [
+        float((result.get("classification_metrics") or {}).get("matthews_corrcoef", "nan"))
+        for result in parameter_results
+    ]
+    asserted_mcc = [
+        mcc
+        for result, mcc in zip(parameter_results, mcc_values, strict=True)
+        if not result.get("gpu_exemption")
+    ]
+    defined_mcc = [mcc for mcc in asserted_mcc if not math.isnan(mcc)]
     header_lines: list[str] = []
-    if mcc_values_for_avg:
-        avg_mcc = sum(mcc_values_for_avg) / len(mcc_values_for_avg)
-        header_lines.append(f"**Average MCC = {avg_mcc:.4f}**")
-        if excluded_count > 0:
+    if defined_mcc:
+        header_lines.append(f"**Average MCC = {sum(defined_mcc) / len(defined_mcc):.4f}**")
+        if len(defined_mcc) < len(asserted_mcc):
             header_lines.append("")
             header_lines.append(
-                "*The average excludes cases where there is only a single attractor and the basin stability "
-                "values are the same since MCC is 0 for single class cases, and would therefore drop the average.*"
+                "*MCC is undefined (n/a) where the labelings differ and one of them has a "
+                "single class; those points are left out of the average.*"
+            )
+        if len(asserted_mcc) < len(mcc_values):
+            header_lines.append("")
+            header_lines.append(
+                "*The average covers the asserted points only; the MCC of each point "
+                "recorded without assertion is in its row.*"
             )
         header_lines.append("")
+    limits = [
+        float(result["uncertainty_sigma_limit"])
+        for result in parameter_results
+        if result.get("uncertainty_sigma_limit") is not None
+    ]
+    sigma_limit = limits[0] if limits else math.inf
+    header_lines.append(
+        f"**Paired z limit:** {sigma_limit:.2f}" if limits else "**Paired z limit:** none"
+    )
+    header_lines.append("")
+    exemptions: dict[str, list[str]] = {}
+    for result in parameter_results:
+        if result.get("gpu_exemption"):
+            exemptions.setdefault(str(result["gpu_exemption"]), []).append(
+                _format_parameter(result.get("parameter_value"))
+            )
+    for reason, points in exemptions.items():
+        header_lines.append(
+            f"*Recorded, not asserted, at {param_name} = {', '.join(points)}: {reason}*"
+        )
+        header_lines.append("")
 
-    # Build single consolidated table
     table_lines: list[str] = [
-        f"| {param_name} | Attractor | pybasin BS ± SE | bSTAB BS ± SE | MCC |",
-        "|-------------|-----------|-----------------|---------------|-----|",
+        f"| {param_name} | Attractor | pybasin BS (e_abs, e_rel) | Reference BS (e_abs, e_rel) | F1 | MCC | z | Status |",
+        "|-------------|-----------|----------------------------|-----------------------------|---:|----:|---:|--------|",
     ]
 
-    for result in parameter_results:
-        param_value = result.get("parameter_value")
-        if param_value is None:
-            param_str = "-"
-        elif isinstance(param_value, float):
-            if param_value < 0.01:
-                param_str = f"{param_value:.1e}"
-            else:
-                param_str = f"{param_value:.4f}".rstrip("0").rstrip(".")
-        else:
-            param_str = str(param_value)
-
-        mcc = result.get("matthews_corrcoef", 0.0)
+    for result, mcc in zip(parameter_results, mcc_values, strict=True):
+        param_str = _format_parameter(result.get("parameter_value"))
+        metrics = result.get("classification_metrics") or {}
+        f1_per_class: dict[str, float] = metrics.get("f1_per_class", {})
         attractors: list[dict[str, Any]] = result.get("attractors", [])
 
+        exempt = bool(result.get("gpu_exemption"))
         for i, a in enumerate(attractors):
-            python_str = _format_bs_with_se(a["python_bs"], a["python_se"])
-            matlab_str = _format_bs_with_se(a["matlab_bs"], a["matlab_se"])
+            actual_str = _format_bs_with_errors(
+                a["actual_bs"], a["actual_e_abs"], a["actual_e_rel"]
+            )
+            reference_str = _format_bs_with_errors(
+                a["reference_bs"], a["reference_e_abs"], a["reference_e_rel"]
+            )
+            f1 = f1_per_class.get(str(a["label"]), 0.0)
+            z_score = float(a["sampling_uncertainty_z_score"])
+            if exempt:
+                status = "not asserted"
+            elif z_score <= sigma_limit:
+                status = "pass"
+            else:
+                status = "fail"
 
             if i == 0:
                 table_lines.append(
-                    f"| {param_str} | {a['label']} | {python_str} | {matlab_str} | {mcc:.4f} |"
+                    f"| {param_str} | {a['label']} | {actual_str} | {reference_str} | "
+                    f"{f1:.4f} | {_format_mcc(mcc)} | {z_score:.2f} | {status} |"
                 )
             else:
-                table_lines.append(f"| | {a['label']} | {python_str} | {matlab_str} | |")
+                table_lines.append(
+                    f"| | {a['label']} | {actual_str} | {reference_str} | {f1:.4f} | | "
+                    f"{z_score:.2f} | {status} |"
+                )
 
     return "\n".join(header_lines + table_lines)
 
