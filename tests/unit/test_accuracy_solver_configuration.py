@@ -97,6 +97,7 @@ def test_rossler_drivers_request_uncached_integration(
         }
     )
     monkeypatch.setattr(test_rossler_network, "setup_rossler_network_system", setup)
+    monkeypatch.setattr(test_rossler_network, "shared_sampler", Mock(return_value=sampler))
 
     with pytest.raises(SolverConfiguredError):
         if runner == "baseline":
