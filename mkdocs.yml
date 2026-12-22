@@ -25,6 +25,7 @@ nav:
   - TSTorch: !ENV [TSTORCH_DOCS_URL, "https://adrianwix.github.io/pybasin/tstorch/"]
   - Case Studies:
       - Overview: case-studies/overview.md
+      - bSTAB Validation: case-studies/bstab-validation.md
       - Pendulum: case-studies/pendulum.md
       - Duffing Oscillator: case-studies/duffing.md
       - Lorenz System: case-studies/lorenz.md

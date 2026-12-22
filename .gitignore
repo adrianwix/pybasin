@@ -138,3 +138,7 @@ packages/tstorch/tests/.cached_tsfresh/
 !artifacts/results/
 !artifacts/case_studies/**/*.pdf
 !artifacts/benchmarks/**/*.png
+
+# bSTAB validation suite: the download cache stays local; the results file is committed
+validation/bstab/.cache/
+!validation/bstab/results/

@@ -1,0 +1,51 @@
+{
+  "repository": "adrianwix/bSTAB-matlab-fork",
+  "branch": "adrian/calculation-results",
+  "commit": "55f7c07da96ac315551995fad2f02b7e25a92088",
+  "files": {
+    "bSTAB-M/case_duffing/main_duffing_results/results.mat": {
+      "sha256": "2cfde8d3aab3c60e1d7c4868da0b2a3607c5dafff1fbcdf26b5a4027eb1a8ab8",
+      "bytes": 579917
+    },
+    "bSTAB-M/case_duffing_unsupervised/main_duffing_unsupervised_results/results.mat": {
+      "sha256": "7bf7497b6e04f305fb2d5fcf7bf0178fba10d790d7d24af9820f78332e5a61fc",
+      "bytes": 118037
+    },
+    "bSTAB-M/case_friction/main_friction_results/results.mat": {
+      "sha256": "44c42ac4fb55e009ce0f1b29d36fec58913c74ac5e4201bc573fb5587ee6c09d",
+      "bytes": 184127
+    },
+    "bSTAB-M/case_friction/main_friction_vStudy_results/results.mat": {
+      "sha256": "ba992179950d403a2755ca53277e718b52a7cc5c9d9966a17069cb83f88889c1",
+      "bytes": 3585191
+    },
+    "bSTAB-M/case_lorenz/main_lorenz_results/results.mat": {
+      "sha256": "b2530bb425fab5caddcae6fbbfd98d9362046a598aea11742830bdc4516f81f3",
+      "bytes": 824208
+    },
+    "bSTAB-M/case_lorenz/main_lorenz_sigmaStudy_results/results.mat": {
+      "sha256": "8a8ca162e9eb100dd95e54fadd9bebe83bfdc79678b3e647ffd3fa339a3ae26c",
+      "bytes": 20730092
+    },
+    "bSTAB-M/case_lorenz/main_lorenz_hyperpTol_results/results.mat": {
+      "sha256": "5a49041949af0464ccad70d0067f574de35dae1d97ee8938a95e10a17a253724",
+      "bytes": 4930047
+    },
+    "bSTAB-M/case_lorenz/main_lorenz_hyperpN_results/results.mat": {
+      "sha256": "b203783a28951fe0a5f95ca5757852dc558f2d5e244276a068bb7e80aad45385",
+      "bytes": 9076614
+    },
+    "bSTAB-M/case_pendulum/main_pendulum_case1_results/results.mat": {
+      "sha256": "fc642bd25f15a2334e535fd8e68f6e3d323adf58747341f24c346b82aa8145f7",
+      "bytes": 368983
+    },
+    "bSTAB-M/case_pendulum/main_pendulum_case2_results/results.mat": {
+      "sha256": "b10eed4dd354b17813e982bd07ce5402609d13288b79598f0a32c9832ee4a4de",
+      "bytes": 7122954
+    },
+    "bSTAB-M/case_pendulum/main_pendulum_hyperparameters_results/results.mat": {
+      "sha256": "d0c93c5a8eb750ab838fe1c84bd8dc63cad0d23bd3a7d6d7ae66a7b56f809843",
+      "bytes": 851245
+    }
+  }
+}
