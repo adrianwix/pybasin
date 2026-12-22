@@ -1,0 +1,32 @@
+{
+  "bin_edges_x": [
+    -1.5,
+    0.0,
+    1.5
+  ],
+  "integrator": {
+    "reltol": 1.0e-9,
+    "algorithm": "Vern9",
+    "OrdinaryDiffEq": "6.108.0",
+    "abstol": 1.0e-9
+  },
+  "final_time": 500.0,
+  "pairwise_threshold": 1.0,
+  "bin_edges_y": [
+    -1.5,
+    -0.5,
+    0.5,
+    1.5
+  ],
+  "seed": 1234,
+  "generated_with": {
+    "julia": "1.12.6",
+    "packages": {
+      "DynamicalSystems": "3.6.7",
+      "StateSpaceSets": "2.5.5",
+      "Attractors": "1.38.4",
+      "ComplexityMeasures": "3.9.0"
+    }
+  },
+  "n": 1000
+}

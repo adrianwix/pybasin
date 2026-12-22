@@ -1,9 +1,7 @@
 {
   "system_name": "magnetic_pendulum",
   "method_name": "pairwise",
-  "execution_target": "cuda",
   "reference_name": "Attractors.jl",
-  "uncertainty_sigma_limit": 1.96,
   "classification_metrics": {
     "f1_per_class": {
       "0": 0.9986754966887417,
@@ -41,16 +39,24 @@
   "attractors": [
     {
       "label": "0",
+      "sample_count": 1000,
+      "actual_count": 378,
+      "reference_count": 377,
+      "agreement_count": 377,
       "actual_bs": 0.378,
       "actual_e_abs": 0.015333492752794452,
       "actual_e_rel": 0.05143444998736397,
       "reference_bs": 0.377,
       "reference_e_abs": 0.01532550162311172,
       "reference_e_rel": 0.051502620262460476,
-      "sampling_uncertainty_z_score": 0.04612719833519425
+      "sampling_uncertainty_z_score": 1.0005003753127737
     },
     {
       "label": "1",
+      "sample_count": 1000,
+      "actual_count": 314,
+      "reference_count": 314,
+      "agreement_count": 314,
       "actual_bs": 0.314,
       "actual_e_abs": 0.01467664811869522,
       "actual_e_rel": 0.05643326479831003,
@@ -61,13 +67,24 @@
     },
     {
       "label": "2",
+      "sample_count": 1000,
+      "actual_count": 308,
+      "reference_count": 309,
+      "agreement_count": 308,
       "actual_bs": 0.308,
       "actual_e_abs": 0.014599178059055242,
       "actual_e_rel": 0.05698028822981897,
       "reference_bs": 0.309,
       "reference_e_abs": 0.014612289348353324,
       "reference_e_rel": 0.05688801239885743,
-      "sampling_uncertainty_z_score": 0.04841295372796924
+      "sampling_uncertainty_z_score": 1.0005003753127737
     }
-  ]
+  ],
+  "provenance": {
+    "execution_target": "cuda",
+    "device": "NVIDIA GeForce RTX 2080 Ti",
+    "source_commit": "991dc5d9248d6ddac309b42ea734d79b25132b6b",
+    "source_tree_modified": false,
+    "generated": "2026-12-22"
+  }
 }

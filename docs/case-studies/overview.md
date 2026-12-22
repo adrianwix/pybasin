@@ -15,9 +15,10 @@ originally matched to the MATLAB bSTAB implementation. Since
 on the CPU with seed 42. A passing test shows that pybasin still produces the stored
 labels; it does not compare pybasin with bSTAB.
 
-The [Hénon map](henon-map.md) is an accuracy test: it compares pybasin's labels with
-labels that Attractors.jl v1.38.4 assigns to the same initial conditions. The Julia
-generator is in the repository and reproduces the stored labels byte for byte.
+The [Hénon map](henon-map.md) and the [magnetic pendulum](magnetic-pendulum.md) are
+accuracy tests: they compare pybasin's labels with labels that Attractors.jl v1.38.4
+assigns to the same initial conditions. The Julia generators are in the repository and
+reproduce the stored labels byte for byte.
 
 The [Rössler network](rossler-network.md) is an example: pybasin's fractions are shown next
 to the basin stability that Menck et al. (2013) report for the same network, without a
@@ -130,10 +131,13 @@ the sampling errors of the estimate itself.
 ### Accuracy Checks Against Attractors.jl
 
 The comparisons with Attractors.jl labels require an MCC of at least 0.98 against the
-reference labels, on the CPU and the GPU; the Hénon map reaches 1.0. Their tables start
-with the same provenance line as the regression tables and show MCC, macro F1, the
-mismatch count, the confusion matrix, per-class F1 and both labelings' basin fractions
-with their sampling errors, for information; no fraction tolerance or z-score is checked.
+reference labels, on the CPU and the GPU; the Hénon map reaches 1.0 and the magnetic
+pendulum 0.9985. In the magnetic pendulum one initial condition of 1,000 settles on a
+different magnet under each of the three integrations measured (Attractors.jl's Vern9,
+pybasin's dopri5 in float32 and in float64). Their tables start with the same provenance
+line as the regression tables and show MCC, macro F1, the mismatch count, the confusion
+matrix, per-class F1 and both labelings' basin fractions with their sampling errors, for
+information; no fraction tolerance or z-score is checked.
 
 ### Reading Comparison Tables
 
@@ -250,6 +254,17 @@ the pipeline and the handling of divergence rather than threshold or bin-edge be
 
 **Files:** `case_studies/henon_map/`
 
+---
+
+### [Magnetic Pendulum](magnetic-pendulum.md)
+
+Three attracting equilibria with fractal-like basin boundaries give an ODE-based
+comparison of the same two grouping methods with an independent Attractors.jl pipeline.
+
+**Reference:** Motter, A. E., Gruiz, M., Károlyi, G., & Tél, T. (2013). Doubly transient chaos: Generic form of chaos in autonomous dissipative systems. _Physical Review Letters_, _111_(19), Article 194101. https://doi.org/10.1103/PhysRevLett.111.194101 (variant with magnets on the unit circle; see the case-study page)
+
+**Files:** `case_studies/magnetic_pendulum/`
+
 ## Running Case Studies
 
 From the project root, individual case studies can be executed as follows:
@@ -275,8 +290,8 @@ uv run pytest tests/integration/
 # Run specific case study test
 uv run pytest tests/integration/duffing/test_duffing.py
 
-# Run the Attractors.jl comparison of the Hénon map
-uv run pytest packages/pybasin/tests/accuracy/henon_map
+# Run the Attractors.jl comparisons
+uv run pytest packages/pybasin/tests/accuracy/{henon_map,magnetic_pendulum}
 ```
 
 ## Generated Artifacts
@@ -295,8 +310,9 @@ uv run pytest tests/integration/ --generate-artifacts
 # Generate artifacts for a specific case study
 uv run pytest tests/integration/duffing/test_duffing.py --generate-artifacts
 
-# Write the accuracy records shown on the Hénon map page
-uv run pytest packages/pybasin/tests/accuracy/henon_map --generate-accuracy-artifacts
+# Write the accuracy records shown on the Hénon map and magnetic pendulum pages
+uv run pytest packages/pybasin/tests/accuracy/{henon_map,magnetic_pendulum} \
+    --generate-accuracy-artifacts
 ```
 
 ## Contributing New Case Studies
