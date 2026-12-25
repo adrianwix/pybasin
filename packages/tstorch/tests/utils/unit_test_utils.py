@@ -260,6 +260,13 @@ class _ExportShim(nn.Module):
         return self._fn(x)
 
 
+def compile_feature(
+    feature: Callable[[Tensor], Tensor], *, dynamic: bool, fullgraph: bool = False
+) -> Callable[[Tensor], Tensor]:
+    """`torch.compile` a constructed feature. Call `torch.compiler.reset()` after use."""
+    return _compile(feature, dynamic=dynamic, fullgraph=fullgraph)
+
+
 def assert_feature_compiles_fullgraph(
     feature_name: str,
     feature_cls: type[Feature[Any]] | type[ParameterlessFeature],
