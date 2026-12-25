@@ -430,7 +430,9 @@ class NumberCwtPeaks(Feature[NumberCwtPeaksParams]):
         cwt = functional.conv1d(padded, wavelet_bank.unsqueeze(1))
 
         window_size = math.ceil(length / 20)
-        half_window, odd = divmod(window_size, 2)
+        # Dynamo traces // and % of a dynamic size, but not divmod.
+        half_window = window_size // 2
+        odd = window_size % 2
         positions = torch.arange(length, device=x.device)
         starts = (positions - half_window).clamp(min=0)
         ends = (positions + half_window + odd).clamp(max=length)
