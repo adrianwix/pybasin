@@ -24,10 +24,6 @@ class AbsoluteSumOfChanges(ParameterlessFeature):
     \]
 
     For a series with fewer than two samples, the sum is empty and returns 0.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self) -> None:
@@ -60,10 +56,6 @@ class MeanAbsChange(ParameterlessFeature):
     \]
 
     For a series with fewer than two samples, the result is NaN.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self) -> None:
@@ -100,10 +92,6 @@ class MeanChange(ParameterlessFeature):
 
     This is algebraically equivalent to the mean of first differences. For a series
     with fewer than two samples, the result is NaN.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self) -> None:
@@ -141,10 +129,6 @@ class MeanSecondDerivativeCentral(ParameterlessFeature):
     \]
 
     For a series with fewer than three samples, the result is NaN.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self) -> None:
@@ -225,8 +209,9 @@ class ChangeQuantiles(Feature[ChangeQuantilesParams]):
             and ``f_agg`` keys.
 
     References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
+        Christ, M., Kempa-Liehr, A. W., & Feindt, M. (2016). Distributed and parallel
+        time series feature extraction for industrial big data applications. arXiv.
+        https://doi.org/10.48550/arXiv.1610.07717
     """
 
     def __init__(self, params: list[ChangeQuantilesParams]) -> None:

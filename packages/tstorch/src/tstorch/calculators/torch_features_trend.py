@@ -141,8 +141,12 @@ class LinearTrend(Feature[LinearTrendParams]):
             omitted. An explicit empty list is rejected.
 
     References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
+        Legendre, A.-M. (1805). Nouvelles méthodes pour la détermination des orbites des
+        comètes. F. Didot.
+
+        Fisher, R. A. (1922). The goodness of fit of regression formulae, and the
+        distribution of regression coefficients. Journal of the Royal Statistical
+        Society, 85(4), 597-612. https://doi.org/10.2307/2341124
     """
 
     def __init__(self, params: list[LinearTrendParams] | None = None) -> None:
@@ -192,8 +196,12 @@ class LinearTrendTimewise(Feature[LinearTrendTimewiseParams]):
             omitted. An explicit empty list is rejected.
 
     References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
+        Legendre, A.-M. (1805). Nouvelles méthodes pour la détermination des orbites des
+        comètes. F. Didot.
+
+        Fisher, R. A. (1922). The goodness of fit of regression formulae, and the
+        distribution of regression coefficients. Journal of the Royal Statistical
+        Society, 85(4), 597-612. https://doi.org/10.2307/2341124
     """
 
     def __init__(self, params: list[LinearTrendTimewiseParams] | None = None) -> None:
@@ -268,8 +276,12 @@ class AggLinearTrend(Feature[AggLinearTrendParams]):
             rejected.
 
     References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
+        Legendre, A.-M. (1805). Nouvelles méthodes pour la détermination des orbites des
+        comètes. F. Didot.
+
+        Fisher, R. A. (1922). The goodness of fit of regression formulae, and the
+        distribution of regression coefficients. Journal of the Royal Statistical
+        Society, 85(4), 597-612. https://doi.org/10.2307/2341124
     """
 
     def __init__(self, params: list[AggLinearTrendParams] | None = None) -> None:
@@ -374,8 +386,14 @@ class ArCoefficient(Feature[ArCoefficientParams]):
             0 through 10 of an AR(10) model when omitted. An explicit empty list is rejected.
 
     References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
+        Yule, G. U. (1927). On a method of investigating periodicities in disturbed
+        series, with special reference to Wolfer's sunspot numbers. Philosophical
+        Transactions of the Royal Society of London. Series A, 226(636-646), 267-298.
+        https://doi.org/10.1098/rsta.1927.0007
+
+        Mann, H. B., & Wald, A. (1943). On the statistical treatment of linear
+        stochastic difference equations. Econometrica, 11(3/4), 173-220.
+        https://doi.org/10.2307/1905674
     """
 
     def __init__(self, params: list[ArCoefficientParams] | None = None) -> None:
@@ -454,8 +472,25 @@ class AugmentedDickeyFuller(Feature[AugmentedDickeyFullerParams]):
             list is rejected.
 
     References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
+        Dickey, D. A., & Fuller, W. A. (1979). Distribution of the estimators for
+        autoregressive time series with a unit root. Journal of the American Statistical
+        Association, 74(366), 427-431. https://doi.org/10.1080/01621459.1979.10482531
+
+        Said, S. E., & Dickey, D. A. (1984). Testing for unit roots in
+        autoregressive-moving average models of unknown order. Biometrika, 71(3),
+        599-607. https://doi.org/10.1093/biomet/71.3.599
+
+        Schwert, G. W. (1989). Tests for unit roots: A Monte Carlo investigation.
+        Journal of Business & Economic Statistics, 7(2), 147-159.
+        https://doi.org/10.1080/07350015.1989.10509723 (default maximum lag)
+
+        Hall, A. (1994). Testing for a unit root in time series with pretest data-based
+        model selection. Journal of Business & Economic Statistics, 12(4), 461-470.
+        https://doi.org/10.1080/07350015.1994.10524568 (lag selection)
+
+        MacKinnon, J. G. (1994). Approximate asymptotic distribution functions for
+        unit-root and cointegration tests. Journal of Business & Economic Statistics,
+        12(2), 167-176. https://doi.org/10.1080/07350015.1994.10510005
     """
 
     def __init__(self, params: list[AugmentedDickeyFullerParams] | None = None) -> None:

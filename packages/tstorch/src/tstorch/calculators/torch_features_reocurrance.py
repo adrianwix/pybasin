@@ -29,10 +29,6 @@ class PercentageOfReoccurringDatapointsToAllDatapoints(ParameterlessFeature):
     Every occurrence of a repeated value contributes to the numerator. NaNs do not count as
     repeated, matching the default NaN-dropping behavior of pandas ``Series.value_counts`` used
     by tsfresh, but they remain part of the denominator. An empty series produces NaN.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self) -> None:
@@ -79,10 +75,6 @@ class PercentageOfReoccurringValuesToAllValues(ParameterlessFeature):
     Each repeated value contributes once to the numerator, regardless of its multiplicity.
     NaNs form one distinct value and count as repeated when at least two are present, matching
     NumPy ``unique`` as used by tsfresh. An empty series produces NaN.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self) -> None:
@@ -128,10 +120,6 @@ class SumOfReoccurringDataPoints(ParameterlessFeature):
     For example, the result for ``[2, 2, 2, 2, 1]`` is 8 because all four occurrences of 2
     contribute. The result is NaN when the input contains any NaN, matching tsfresh's NumPy
     ``unique`` multiplication semantics. An empty series produces zero.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self) -> None:
@@ -171,10 +159,6 @@ class SumOfReoccurringValues(ParameterlessFeature):
     For example, the result for ``[2, 2, 2, 2, 1]`` is 2 because the repeated value contributes
     once. The result is NaN when the input contains any NaN, matching tsfresh's NumPy ``unique``
     multiplication semantics. An empty series produces zero.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self) -> None:
@@ -214,10 +198,6 @@ class RatioValueNumberToTimeSeriesLength(ParameterlessFeature):
     The result is one when every datapoint is unique and below one when values repeat. All NaNs
     form one distinct value, matching NumPy ``unique`` as used by tsfresh. An empty series
     produces NaN.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self) -> None:

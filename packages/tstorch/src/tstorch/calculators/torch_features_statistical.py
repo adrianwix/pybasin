@@ -60,12 +60,7 @@ def _zero_out_fperr(t: Tensor) -> Tensor:
 
 
 class SumValues(ParameterlessFeature):
-    """Sum of all values along the time dimension.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for
-        partial autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
-    """
+    """Sum of all values along the time dimension."""
 
     def __init__(self) -> None:
         pass
@@ -96,10 +91,6 @@ class Median(ParameterlessFeature):
     elements - matching ``numpy.median`` (and tsfresh, which uses it). This differs
     from ``torch.median``, which returns the *lower* of the two middle values for an
     even-length input.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for
-        partial autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self) -> None:
@@ -125,12 +116,7 @@ class Median(ParameterlessFeature):
 
 
 class Mean(ParameterlessFeature):
-    """Mean of the time series along the time dimension.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for
-        partial autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
-    """
+    """Mean of the time series along the time dimension."""
 
     def __init__(self) -> None:
         pass
@@ -155,12 +141,7 @@ class Mean(ParameterlessFeature):
 
 
 class Length(ParameterlessFeature):
-    """Length of the time series (number of timesteps).
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for
-        partial autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
-    """
+    """Length of the time series (number of timesteps)."""
 
     def __init__(self) -> None:
         pass
@@ -186,12 +167,7 @@ class Length(ParameterlessFeature):
 
 
 class StandardDeviation(ParameterlessFeature):
-    """Standard deviation (population, ddof=0) along the time dimension.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for
-        partial autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
-    """
+    """Standard deviation (population, ddof=0) along the time dimension."""
 
     def __init__(self) -> None:
         pass
@@ -216,12 +192,7 @@ class StandardDeviation(ParameterlessFeature):
 
 
 class Variance(ParameterlessFeature):
-    """Variance (population, ddof=0) along the time dimension.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for
-        partial autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
-    """
+    """Variance (population, ddof=0) along the time dimension."""
 
     def __init__(self) -> None:
         pass
@@ -246,12 +217,7 @@ class Variance(ParameterlessFeature):
 
 
 class RootMeanSquare(ParameterlessFeature):
-    """Root mean square value along the time dimension.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for
-        partial autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
-    """
+    """Root mean square value along the time dimension."""
 
     def __init__(self) -> None:
         pass
@@ -276,12 +242,7 @@ class RootMeanSquare(ParameterlessFeature):
 
 
 class Maximum(ParameterlessFeature):
-    """Maximum value along the time dimension.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for
-        partial autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
-    """
+    """Maximum value along the time dimension."""
 
     def __init__(self) -> None:
         pass
@@ -306,12 +267,7 @@ class Maximum(ParameterlessFeature):
 
 
 class AbsoluteMaximum(ParameterlessFeature):
-    """Maximum absolute value along the time dimension.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for
-        partial autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
-    """
+    """Maximum absolute value along the time dimension."""
 
     def __init__(self) -> None:
         pass
@@ -336,12 +292,7 @@ class AbsoluteMaximum(ParameterlessFeature):
 
 
 class Minimum(ParameterlessFeature):
-    """Minimum value along the time dimension.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for
-        partial autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
-    """
+    """Minimum value along the time dimension."""
 
     def __init__(self) -> None:
         pass
@@ -369,10 +320,6 @@ class Delta(ParameterlessFeature):
     """Absolute difference between the maximum and the mean of the time series.
 
     Has no tsfresh equivalent.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for
-        partial autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self) -> None:
@@ -402,10 +349,6 @@ class LogDelta(ParameterlessFeature):
 
     A small epsilon (``1e-10``) is added before taking the log to avoid ``-inf`` when
     the delta is exactly zero. Has no tsfresh equivalent.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for
-        partial autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self) -> None:
@@ -441,10 +384,6 @@ class AbsEnergy(ParameterlessFeature):
     \[
     E = \sum_{i=1}^{T} x_i^2
     \]
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for
-        partial autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self) -> None:
@@ -487,8 +426,9 @@ class Kurtosis(ParameterlessFeature):
     accumulation - is what matches tsfresh's reference values.
 
     References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for
-        partial autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
+        Joanes, D. N., & Gill, C. A. (1998). Comparing measures of sample skewness and
+        kurtosis. Journal of the Royal Statistical Society: Series D (The Statistician),
+        47(1), 183-189. https://doi.org/10.1111/1467-9884.00122
     """
 
     def __init__(self) -> None:
@@ -545,8 +485,9 @@ class Skewness(ParameterlessFeature):
     formula, for the same near-constant-series reason as `Kurtosis` above.
 
     References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for
-        partial autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
+        Joanes, D. N., & Gill, C. A. (1998). Comparing measures of sample skewness and
+        kurtosis. Journal of the Royal Statistical Society: Series D (The Statistician),
+        47(1), 183-189. https://doi.org/10.1111/1467-9884.00122
     """
 
     def __init__(self) -> None:
@@ -619,8 +560,9 @@ class Quantile(Feature[QuantileParams]):
             silently producing a feature with no output columns.
 
     References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for
-        partial autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
+        Hyndman, R. J., & Fan, Y. (1996). Sample quantiles in statistical packages. The
+        American Statistician, 50(4), 361-365.
+        https://doi.org/10.1080/00031305.1996.10473566 (Definition 7)
     """
 
     def __init__(self, params: list[QuantileParams] | None = None) -> None:
@@ -678,8 +620,10 @@ class VariationCoefficient(ParameterlessFeature):
     negative - matching tsfresh exactly.
 
     References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for
-        partial autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
+        Pearson, K. (1896). Mathematical contributions to the theory of evolution. III.
+        Regression, heredity, and panmixia. Philosophical Transactions of the Royal
+        Society of London. Series A, 187, 253-318.
+        https://doi.org/10.1098/rsta.1896.0007
     """
 
     def __init__(self) -> None:
@@ -736,10 +680,6 @@ class MeanNAbsoluteMax(Feature[MeanNAbsoluteMaxParams]):
             key. Defaults to tsfresh's own default (3, 5, and 7) when omitted; an
             explicit empty list is rejected rather than silently producing a feature with
             no output columns.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for
-        partial autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self, params: list[MeanNAbsoluteMaxParams] | None = None) -> None:
@@ -839,10 +779,6 @@ class RatioBeyondRSigma(Feature[RatioBeyondRSigmaParams]):
             to tsfresh's own default (10 thresholds from 0.5 to 10) when omitted; an
             explicit empty list is rejected rather than silently producing a feature with
             no output columns.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for
-        partial autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self, params: list[RatioBeyondRSigmaParams] | None = None) -> None:
@@ -919,8 +855,9 @@ class SymmetryLooking(Feature[SymmetryLookingParams]):
             no output columns.
 
     References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for
-        partial autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
+        Christ, M., Kempa-Liehr, A. W., & Feindt, M. (2016). Distributed and parallel
+        time series feature extraction for industrial big data applications. arXiv.
+        https://doi.org/10.48550/arXiv.1610.07717
     """
 
     def __init__(self, params: list[SymmetryLookingParams] | None = None) -> None:
@@ -965,10 +902,6 @@ class Amplitude(ParameterlessFeature):
     """Peak-to-peak amplitude (max - min) of the time series.
 
     Has no tsfresh equivalent.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for
-        partial autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self) -> None:

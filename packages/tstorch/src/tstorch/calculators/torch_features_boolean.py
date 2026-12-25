@@ -14,10 +14,6 @@ class HasDuplicate(ParameterlessFeature):
     """Whether any value in the time series occurs more than once.
 
     Two elements are considered duplicates when they compare exactly equal.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self) -> None:
@@ -47,12 +43,7 @@ class HasDuplicate(ParameterlessFeature):
 
 
 class HasDuplicateMax(ParameterlessFeature):
-    """Whether the maximum value in the time series occurs more than once.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
-    """
+    """Whether the maximum value in the time series occurs more than once."""
 
     def __init__(self) -> None:
         pass
@@ -78,12 +69,7 @@ class HasDuplicateMax(ParameterlessFeature):
 
 
 class HasDuplicateMin(ParameterlessFeature):
-    """Whether the minimum value in the time series occurs more than once.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
-    """
+    """Whether the minimum value in the time series occurs more than once."""
 
     def __init__(self) -> None:
         pass
@@ -113,10 +99,6 @@ class HasVarianceLargerThanStandardDeviation(ParameterlessFeature):
 
     Evaluated as ``std(x) > 1`` rather than comparing ``std(x)**2`` against
     ``std(x)`` directly. The two are algebraically equivalent for ``std(x) >= 0``.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self) -> None:
@@ -164,8 +146,9 @@ class LargeStandardDeviation(Feature[LargeStandardDeviationParams]):
         params: One dict per requested output, each with an ``r`` key.
 
     References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
+        Christ, M., Kempa-Liehr, A. W., & Feindt, M. (2016). Distributed and parallel
+        time series feature extraction for industrial big data applications. arXiv.
+        https://doi.org/10.48550/arXiv.1610.07717
     """
 
     def __init__(self, params: list[LargeStandardDeviationParams]) -> None:

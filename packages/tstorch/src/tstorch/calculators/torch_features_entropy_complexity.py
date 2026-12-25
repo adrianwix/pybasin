@@ -44,6 +44,10 @@ class PermutationEntropy(Feature[PermutationEntropyParams]):
         params: One dict per requested output. Defaults to tsfresh's dimensions 3-7
             with ``tau=1``. An explicit empty list is rejected.
 
+    References:
+        Bandt, C., & Pompe, B. (2002). Permutation entropy: A natural complexity measure
+        for time series. Physical Review Letters, 88(17), Article 174102.
+        https://doi.org/10.1103/PhysRevLett.88.174102
     """
 
     def __init__(self, params: list[PermutationEntropyParams] | None = None) -> None:
@@ -210,8 +214,9 @@ class BinnedEntropy(Feature[BinnedEntropyParams]):
             explicit empty list is rejected.
 
     References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
+        Shannon, C. E. (1948). A mathematical theory of communication. Bell System
+        Technical Journal, 27(3), 379-423.
+        https://doi.org/10.1002/j.1538-7305.1948.tb01338.x
     """
 
     def __init__(self, params: list[BinnedEntropyParams] | None = None) -> None:
@@ -274,8 +279,14 @@ class FourierEntropy(Feature[FourierEntropyParams]):
             2, 3, 5, 10, and 100. An explicit empty list is rejected.
 
     References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
+        Welch, P. (1967). The use of fast Fourier transform for the estimation of power
+        spectra: A method based on time averaging over short, modified periodograms.
+        IEEE Transactions on Audio and Electroacoustics, 15(2), 70-73.
+        https://doi.org/10.1109/TAU.1967.1161901
+
+        Shannon, C. E. (1948). A mathematical theory of communication. Bell System
+        Technical Journal, 27(3), 379-423.
+        https://doi.org/10.1002/j.1538-7305.1948.tb01338.x
     """
 
     def __init__(self, params: list[FourierEntropyParams] | None = None) -> None:
@@ -362,9 +373,9 @@ class LempelZivComplexity(Feature[LempelZivComplexityParams]):
             2, 3, 5, 10, and 100. An explicit empty list is rejected.
 
     References:
-        Ratsaby, J., & Timashkov, A. (2023). Accelerating the LZ-complexity
-        algorithm. 2023 IEEE 29th International Conference on Parallel and
-        Distributed Systems. https://doi.org/10.1109/ICPADS60453.2023.00038
+        Ziv, J., & Lempel, A. (1978). Compression of individual sequences via
+        variable-rate coding. IEEE Transactions on Information Theory, 24(5), 530-536.
+        https://doi.org/10.1109/TIT.1978.1055934
     """
 
     def __init__(self, params: list[LempelZivComplexityParams] | None = None) -> None:
@@ -461,8 +472,14 @@ class CidCe(Feature[CidCeParams]):
             An explicit empty list is rejected.
 
     References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
+        Batista, G. E. A. P. A., Wang, X., & Keogh, E. J. (2011). A complexity-invariant
+        distance measure for time series. Proceedings of the 2011 SIAM International
+        Conference on Data Mining, 699-710. https://doi.org/10.1137/1.9781611972818.60
+
+        Batista, G. E. A. P. A., Keogh, E. J., Tataw, O. M., & de Souza, V. M. A.
+        (2014). CID: An efficient complexity-invariant distance for time series. Data
+        Mining and Knowledge Discovery, 28(3), 634-669.
+        https://doi.org/10.1007/s10618-013-0312-3
     """
 
     def __init__(self, params: list[CidCeParams] | None = None) -> None:
@@ -539,8 +556,9 @@ class ApproximateEntropy(Feature[ApproximateEntropyParams]):
             is rejected.
 
     References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
+        Pincus, S. M. (1991). Approximate entropy as a measure of system complexity.
+        Proceedings of the National Academy of Sciences, 88(6), 2297-2301.
+        https://doi.org/10.1073/pnas.88.6.2297
     """
 
     def __init__(self, params: list[ApproximateEntropyParams] | None = None) -> None:
@@ -647,8 +665,10 @@ class SampleEntropy(ParameterlessFeature):
     \(0.2\,\operatorname{std}(x)\). A series containing NaN returns NaN.
 
     References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
+        Richman, J. S., & Moorman, J. R. (2000). Physiological time-series analysis
+        using approximate entropy and sample entropy. American Journal of
+        Physiology-Heart and Circulatory Physiology, 278(6), H2039-H2049.
+        https://doi.org/10.1152/ajpheart.2000.278.6.H2039
     """
 
     def __init__(self) -> None:

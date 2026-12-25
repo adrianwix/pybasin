@@ -25,8 +25,12 @@ class BenfordCorrelation(ParameterlessFeature):
     undefined correlation and returns NaN.
 
     References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
+        Newcomb, S. (1881). Note on the frequency of use of the different digits in
+        natural numbers. American Journal of Mathematics, 4(1/4), 39-40.
+        https://doi.org/10.2307/2369148
+
+        Benford, F. (1938). The law of anomalous numbers. Proceedings of the American
+        Philosophical Society, 78, 551-572.
     """
 
     def __init__(self) -> None:
@@ -109,8 +113,9 @@ class C3(Feature[C3Params]):
             and 3. Passing an empty list raises ``ValueError``.
 
     References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
+        Schreiber, T., & Schmitz, A. (1997). Discrimination power of measures for
+        nonlinearity in a time series. Physical Review E, 55(5), 5443-5447.
+        https://doi.org/10.1103/PhysRevE.55.5443
     """
 
     def __init__(self, params: list[C3Params] | None = None) -> None:
@@ -193,10 +198,6 @@ class EnergyRatioByChunks(Feature[EnergyRatioByChunksParams]):
         params: One dict per output, containing ``num_segments`` and ``segment_focus``.
             Defaults to all ten chunks of a ten-segment partition. Passing an empty list
             raises ``ValueError``.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self, params: list[EnergyRatioByChunksParams] | None = None) -> None:
@@ -295,8 +296,9 @@ class TimeReversalAsymmetryStatistic(Feature[TimeReversalAsymmetryStatisticParam
             and 3. Passing an empty list raises ``ValueError``.
 
     References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
+        Ramsey, J. B., & Rothman, P. (1996). Time irreversibility and business cycle
+        asymmetry. Journal of Money, Credit and Banking, 28(1), 1-21.
+        https://doi.org/10.2307/2077963
     """
 
     def __init__(

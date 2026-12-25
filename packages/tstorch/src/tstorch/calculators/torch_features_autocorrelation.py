@@ -87,8 +87,9 @@ class Autocorrelation(Feature[AutocorrelationParams]):
             feature with no output columns.
 
     References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for
-        partial autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
+        Yaglom, A. M. (1987). Correlation theory of stationary and related random
+        functions: Volume I. Basic results (Section 3.17). Springer.
+        https://doi.org/10.1007/978-1-4612-4628-2
     """
 
     def __init__(self, params: list[AutocorrelationParams] | None = None) -> None:
@@ -229,8 +230,13 @@ class PartialAutocorrelation(Feature[PartialAutocorrelationParams]):
             is rejected rather than silently producing a feature with no output columns.
 
     References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for
-        partial autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
+        Levinson, N. (1946). The Wiener (root mean square) error criterion in filter
+        design and prediction. Journal of Mathematics and Physics, 25(1-4), 261-278.
+        https://doi.org/10.1002/sapm1946251261
+
+        Durbin, J. (1960). The fitting of time-series models. Revue de l'Institut
+        International de Statistique / Review of the International Statistical
+        Institute, 28(3), 233-244. https://doi.org/10.2307/1401322
     """
 
     def __init__(self, params: list[PartialAutocorrelationParams] | None = None) -> None:
@@ -378,8 +384,9 @@ class AggAutocorrelation(Feature[AggAutocorrelationParams]):
             columns.
 
     References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for
-        partial autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
+        Yaglom, A. M. (1987). Correlation theory of stationary and related random
+        functions: Volume I. Basic results (Section 3.17). Springer.
+        https://doi.org/10.1007/978-1-4612-4628-2
     """
 
     def __init__(self, params: list[AggAutocorrelationParams] | None = None) -> None:
@@ -558,10 +565,6 @@ class AutocorrelationPeriodicity(Feature[AutocorrelationPeriodicityParams]):
             ``DYNAMICAL_SYSTEM_FEATURES_CONFIG``'s preset (``strength`` and ``period``) when
             omitted; an explicit empty list is rejected rather than silently producing a
             feature with no output columns.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for
-        partial autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self, params: list[AutocorrelationPeriodicityParams] | None = None) -> None:

@@ -177,6 +177,17 @@ def _friedrich_coefficients_all(x: Tensor, m: int = 3) -> Tensor:
 def friedrich_coefficients(x: Tensor, m: int = 3, r: float = 30.0, coeff: int = 0) -> Tensor:
     """Coefficient of polynomial fit to velocity vs position.
 
+    References:
+        Siegert, S., Friedrich, R., & Peinke, J. (1998). Analysis of data sets of
+        stochastic systems. Physics Letters A, 243(5-6), 275-280.
+        https://doi.org/10.1016/S0375-9601(98)00283-7 (drift from conditional mean
+        increments)
+
+        Friedrich, R., Siegert, S., Peinke, J., Lück, St., Siefert, M., Lindemann, M.,
+        Raethjen, J., Deuschl, G., & Pfister, G. (2000). Extracting model equations from
+        experimental data. Physics Letters A, 271(3), 217-222.
+        https://doi.org/10.1016/S0375-9601(00)00334-0
+
     :param x: Input tensor of shape (B, S, T).
     :param m: Polynomial degree.
     :param r: Compatibility parameter matching tsfresh.
@@ -193,6 +204,17 @@ def friedrich_coefficients(x: Tensor, m: int = 3, r: float = 30.0, coeff: int = 
 @torch.no_grad()
 def max_langevin_fixed_point(x: Tensor, r: float = 3, m: int = 30) -> Tensor:
     """Maximum fixed point of the Langevin model.
+
+    References:
+        Siegert, S., Friedrich, R., & Peinke, J. (1998). Analysis of data sets of
+        stochastic systems. Physics Letters A, 243(5-6), 275-280.
+        https://doi.org/10.1016/S0375-9601(98)00283-7 (drift from conditional mean
+        increments)
+
+        Friedrich, R., Siegert, S., Peinke, J., Lück, St., Siefert, M., Lindemann, M.,
+        Raethjen, J., Deuschl, G., & Pfister, G. (2000). Extracting model equations from
+        experimental data. Physics Letters A, 271(3), 217-222.
+        https://doi.org/10.1016/S0375-9601(00)00334-0
 
     :param x: Input tensor of shape (B, S, T).
     :param r: Compatibility parameter matching tsfresh.
