@@ -46,6 +46,25 @@ def test_autocorrelation_matches_tsfresh(canonical_trajectories: BenchmarkSeries
     )
 
 
+@pytest.mark.parametrize("time_steps", [2, 3, 12, 40])
+def test_autocorrelation_fft_path_matches_direct_sum_beyond_the_series(time_steps: int) -> None:
+    x = torch.randn(2, 1, time_steps, generator=torch.Generator().manual_seed(0)).double()
+    many = Autocorrelation([{"lag": lag} for lag in range(140)])(x)
+    few = Autocorrelation([{"lag": lag} for lag in range(16)])(x)
+    torch.testing.assert_close(many[..., :16], few)
+    assert torch.all(many[..., time_steps:] == 0)
+
+
+@pytest.mark.parametrize("time_steps", [2, 3, 12])
+def test_agg_autocorrelation_fft_path_matches_direct_sum_beyond_the_series(time_steps: int) -> None:
+    x = torch.randn(2, 1, time_steps, generator=torch.Generator().manual_seed(0)).double()
+    long_lags: list[AggAutocorrelationParams] = [
+        {"f_agg": f_agg, "maxlag": 140} for f_agg in ("mean", "median", "var")
+    ]
+    short_lags: list[AggAutocorrelationParams] = [{**param, "maxlag": 16} for param in long_lags]
+    torch.testing.assert_close(AggAutocorrelation(long_lags)(x), AggAutocorrelation(short_lags)(x))
+
+
 def test_autocorrelation_compiles_fullgraph(canonical_trajectories: BenchmarkSeriesData) -> None:
     y_bst = next(iter(canonical_trajectories.case_tensors.values()))
     assert_feature_compiles_fullgraph(
