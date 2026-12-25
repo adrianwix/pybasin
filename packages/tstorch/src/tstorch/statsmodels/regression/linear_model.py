@@ -119,14 +119,16 @@ def ols_fit(y: Tensor, design: Tensor) -> tuple[Tensor, Tensor, Tensor]:
         r,
         upper=True,
     ).solution
-    normalized_covariance = torch.cholesky_inverse(r, upper=True)
+    # A triangular solve gives a singular design non-finite errors of its own, where
+    # torch.cholesky_inverse raises for the whole batch.
+    identity = torch.eye(r.shape[-1], dtype=r.dtype, device=r.device).expand_as(r)
+    inverse_r = torch.triangular_solve(identity, r, upper=True).solution
+    normalized_variances = inverse_r.square().sum(dim=-1)
     residuals = y.unsqueeze(-1) - design @ parameters
     residual_sum_squares = residuals.square().sum(dim=-2).squeeze(-1)
     observation_count = design.shape[-2]
     parameter_count = design.shape[-1]
     scale = residual_sum_squares / float(observation_count - parameter_count)
-    standard_errors = torch.sqrt(
-        normalized_covariance.diagonal(dim1=-2, dim2=-1) * scale.unsqueeze(-1)
-    )
+    standard_errors = torch.sqrt(normalized_variances * scale.unsqueeze(-1))
     tvalues = parameters.squeeze(-1) / standard_errors
     return parameters.squeeze(-1), tvalues, residual_sum_squares

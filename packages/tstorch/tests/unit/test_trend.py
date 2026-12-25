@@ -275,6 +275,36 @@ def test_augmented_dickey_fuller_matches_tsfresh(
     )
 
 
+def test_augmented_dickey_fuller_is_nan_only_for_constant_series() -> None:
+    varying = torch.randn(64, generator=torch.Generator().manual_seed(1), dtype=torch.float64)
+    x = torch.stack((
+        varying,
+        torch.full_like(varying, 2.5),
+        torch.zeros_like(varying),
+        varying.flip(0),
+    )).unsqueeze(1)
+    feature = AugmentedDickeyFuller(_ADF_PARAMS)
+    result = feature(x)
+    assert torch.isnan(result[1:3]).all()
+    torch.testing.assert_close(result[[0, 3]], feature(x[[0, 3]]))
+    assert torch.isfinite(result[[0, 3]]).all()
+
+
+@pytest.mark.parametrize(
+    "feature",
+    [ArCoefficient(_AR_COEFFICIENT_PARAMS[:4]), AugmentedDickeyFuller(_ADF_PARAMS)],
+    ids=["ar_coefficient", "augmented_dickey_fuller"],
+)
+def test_series_that_settles_leaves_the_rest_of_the_batch_unchanged(
+    feature: Callable[[Tensor], Tensor],
+) -> None:
+    varying = torch.randn(64, generator=torch.Generator().manual_seed(1), dtype=torch.float64)
+    settled = torch.zeros_like(varying)
+    settled[0] = 1.0
+    x = torch.stack((varying, settled)).unsqueeze(1)
+    torch.testing.assert_close(feature(x)[:1], feature(x[:1]))
+
+
 def test_augmented_dickey_fuller_compiles_fullgraph(
     canonical_trajectories: BenchmarkSeriesData,
 ) -> None:
