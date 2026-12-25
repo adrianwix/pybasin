@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+from collections import Counter
 from collections.abc import Sequence
 from typing import Protocol
 
@@ -107,6 +109,39 @@ def test_permutation_entropy_matches_tsfresh(
         canonical_trajectories,
         PERMUTATION_ENTROPY_PARAMS,
     )
+
+
+def _series_with_equal_neighbours() -> Tensor:
+    levels = torch.randint(0, 3, (4, 1, 400), generator=torch.Generator().manual_seed(0))
+    return levels.to(torch.float64)
+
+
+def test_permutation_entropy_keeps_equal_samples_in_time_order() -> None:
+    x = _series_with_equal_neighbours()
+    params: list[PermutationEntropyParams] = [{"tau": 1, "dimension": d} for d in (3, 5, 7)]
+    expected = torch.empty(4, 1, len(params), dtype=torch.float64)
+    for batch_index in range(x.shape[0]):
+        samples = [float(sample) for sample in x[batch_index, 0]]
+        for param_index, param in enumerate(params):
+            dimension = param["dimension"]
+            windows = [
+                samples[start : start + dimension] for start in range(len(samples) - dimension + 1)
+            ]
+            patterns = Counter(
+                tuple(sorted(range(len(window)), key=window.__getitem__)) for window in windows
+            )
+            expected[batch_index, 0, param_index] = -sum(
+                count / len(windows) * math.log(count / len(windows)) for count in patterns.values()
+            )
+    torch.testing.assert_close(PermutationEntropy(params)(x), expected)
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA is unavailable")
+@pytest.mark.parametrize("dtype", [torch.float32, torch.float64], ids=["float32", "float64"])
+def test_permutation_entropy_cuda_matches_cpu_for_equal_samples(dtype: torch.dtype) -> None:
+    x = _series_with_equal_neighbours().to(dtype)
+    feature = PermutationEntropy()
+    torch.testing.assert_close(feature(x.cuda()).cpu(), feature(x))
 
 
 def test_permutation_entropy_compiles_fullgraph(

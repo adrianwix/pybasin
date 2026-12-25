@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import math
 
+import pytest
 import torch
+from tstorch.calculators.torch_features_statistical import Quantile
 from tstorch.settings import DYNAMICAL_SYSTEM_FEATURES_CONFIG
 from tstorch.torch_feature_extractor import TorchFeatureExtractor
 
@@ -54,3 +56,18 @@ def test_dynamical_system_fc_parameters_distinguishes_fixed_point_from_limit_cyc
     assert torch.all(lc_variance > fp_variance)
     assert torch.all(fp_amplitude < 1e-6)
     assert torch.all(lc_amplitude > 1.0)
+
+
+def test_parametrized_feature_without_params_uses_the_class_defaults() -> None:
+    x = torch.randn(2, 1, 64, generator=torch.Generator().manual_seed(0))
+    extractor = TorchFeatureExtractor(features={"quantile": None}, use_compile=False)
+    features = extractor.extract_features(x)
+    quantile = Quantile()
+    assert extractor.feature_names == [f"state_0__{name}" for name in quantile.names]
+    torch.testing.assert_close(features, quantile(x)[:, 0])
+
+
+def test_parametrized_feature_without_defaults_names_the_missing_params() -> None:
+    extractor = TorchFeatureExtractor(features={"change_quantiles": None}, use_compile=False)
+    with pytest.raises(ValueError, match="change_quantiles has no default parameters"):
+        extractor.extract_features(torch.zeros(1, 1, 16))

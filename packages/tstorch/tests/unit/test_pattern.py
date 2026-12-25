@@ -23,6 +23,7 @@ from ..utils.unit_test_utils import (
     assert_feature_exports_cleanly,
     assert_feature_matches_tsfresh,
     assert_feature_names_are_valid,
+    compile_feature,
 )
 
 FEATURES = {spec.name: spec for spec in DOMAIN_FEATURES["pattern"]}
@@ -188,6 +189,18 @@ def test_number_cwt_peaks_compiles_fullgraph(
     assert_feature_compiles_fullgraph(
         "number_cwt_peaks", NumberCwtPeaks, _NUMBER_CWT_PEAKS_PARAMS[4:5], y_bst
     )
+
+
+def test_number_cwt_peaks_compiles_fullgraph_for_dynamic_sizes() -> None:
+    feature = NumberCwtPeaks([{"n": 1}])
+    compiled = compile_feature(feature, dynamic=True, fullgraph=True)
+    generator = torch.Generator().manual_seed(0)
+    try:
+        for time_steps in (97, 130):
+            x = torch.randn(3, 2, time_steps, generator=generator, dtype=torch.float64)
+            torch.testing.assert_close(compiled(x), feature(x), atol=0.0, rtol=0.0)
+    finally:
+        torch.compiler.reset()
 
 
 def test_number_cwt_peaks_exports_cleanly(

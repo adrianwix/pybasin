@@ -503,13 +503,17 @@ class Kurtosis(ParameterlessFeature):
             Tensor of shape (B, S, 1). NaN when ``T < 4``.
         """
         count = x.shape[2]
+        if count < 4:
+            return torch.full((*x.shape[:2], 1), float("nan"), dtype=x.dtype, device=x.device)
         x64 = x.double()
         mean = x64.sum(dim=2, keepdim=True) / count
         adjusted = x64 - mean
         m2 = _zero_out_fperr((adjusted**2).sum(dim=2, keepdim=True))
         m4 = (adjusted**4).sum(dim=2, keepdim=True)
 
-        adj = 3 * (count - 1) ** 2 / ((count - 2) * (count - 3))
+        # Inductor evaluates a quotient of two dynamic sizes in float32 on CUDA, so each size
+        # divides a float64 tensor.
+        adj = torch.full_like(m2, 3.0) * (count - 1) / (count - 2) * (count - 1) / (count - 3)
         numerator = _zero_out_fperr(count * (count + 1) * (count - 1) * m4)
         denominator = _zero_out_fperr((count - 2) * (count - 3) * m2**2)
 
@@ -517,9 +521,6 @@ class Kurtosis(ParameterlessFeature):
         denominator_safe = torch.where(is_degenerate, torch.ones_like(denominator), denominator)
         result = numerator / denominator_safe - adj
         result = torch.where(is_degenerate, torch.zeros_like(result), result)
-        if count < 4:
-            result = torch.full_like(result, float("nan"))
-
         return result.to(x.dtype)
 
     @property

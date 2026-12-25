@@ -143,6 +143,7 @@ class Autocorrelation(Feature[AutocorrelationParams]):
                 power_spectrum = fft_x.real**2 + fft_x.imag**2
                 autocorr_full = _fft.irfft(power_spectrum, n=n_fft, dim=2)
                 lag_index = torch.tensor(compute_lags, device=x.device, dtype=torch.long)
+                lag_index = lag_index.clamp(max=T - 1)
                 autocov_by_lag = autocorr_full.index_select(dim=2, index=lag_index)
 
             lags_f = torch.tensor(compute_lags, device=x.device, dtype=x.dtype).view(1, 1, L)
@@ -435,7 +436,8 @@ class AggAutocorrelation(Feature[AggAutocorrelationParams]):
             fft_x = _fft.rfft(x_centered, n=n_fft, dim=2)
             power_spectrum = fft_x.real**2 + fft_x.imag**2
             autocorr_full = _fft.irfft(power_spectrum, n=n_fft, dim=2)
-            autocov_by_lag = autocorr_full[..., 1 : global_maxlag + 1]
+            lag_index = torch.arange(1, global_maxlag + 1, device=x.device).clamp(max=T - 1)
+            autocov_by_lag = autocorr_full.index_select(dim=2, index=lag_index)
 
         lags = torch.arange(1, global_maxlag + 1, device=x.device, dtype=x.dtype)
         denom = (T - lags) * (var_full / T)

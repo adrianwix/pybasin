@@ -7,6 +7,7 @@ sections for what each assertion helper records and why.
 from __future__ import annotations
 
 import pytest
+import torch
 from tstorch.calculators.torch_features_statistical import (
     AbsEnergy,
     AbsoluteMaximum,
@@ -35,13 +36,14 @@ from tstorch.calculators.torch_features_statistical import (
     VariationCoefficient,
 )
 
-from ..utils.benchmark_utils import BenchmarkSeriesData
+from ..utils.benchmark_utils import BenchmarkSeriesData, execute_tsfresh_direct
 from ..utils.feature_specs import DOMAIN_FEATURES
 from ..utils.unit_test_utils import (
     assert_feature_compiles_fullgraph,
     assert_feature_exports_cleanly,
     assert_feature_matches_tsfresh,
     assert_feature_names_are_valid,
+    compile_feature,
 )
 
 FEATURES = {spec.name: spec for spec in DOMAIN_FEATURES["statistical"]}
@@ -299,6 +301,26 @@ def test_abs_energy_has_valid_names() -> None:
 
 def test_kurtosis_matches_tsfresh(canonical_trajectories: BenchmarkSeriesData) -> None:
     assert_feature_matches_tsfresh(Kurtosis, FEATURES["kurtosis"], canonical_trajectories)
+
+
+@pytest.mark.parametrize("time_steps", [1, 2, 3, 4, 5])
+def test_kurtosis_of_short_series_matches_tsfresh(time_steps: int) -> None:
+    x = torch.arange(time_steps, dtype=torch.float64).square().view(1, 1, -1)
+    expected = execute_tsfresh_direct(x, FEATURES["kurtosis"])
+    torch.testing.assert_close(
+        Kurtosis()(x), torch.tensor([[expected]], dtype=torch.float64), equal_nan=True
+    )
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA is unavailable")
+def test_kurtosis_compiled_for_dynamic_sizes_keeps_float64_precision_on_cuda() -> None:
+    x = torch.randn(4, 2, 97, generator=torch.Generator().manual_seed(0), dtype=torch.float64)
+    compiled = compile_feature(Kurtosis(), dynamic=True)
+    try:
+        result = compiled(x.cuda()).cpu()
+    finally:
+        torch.compiler.reset()
+    torch.testing.assert_close(result, Kurtosis()(x), atol=1e-13, rtol=1e-13)
 
 
 def test_kurtosis_compiles_fullgraph(canonical_trajectories: BenchmarkSeriesData) -> None:

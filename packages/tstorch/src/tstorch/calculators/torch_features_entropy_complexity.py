@@ -31,7 +31,8 @@ class PermutationEntropy(Feature[PermutationEntropyParams]):
 
     The series is embedded into windows of ``dimension`` consecutive samples whose
     starting positions are separated by ``tau``. Each window is replaced by its rank
-    permutation, and the natural-log entropy is
+    permutation, in which equal samples keep their order in time, and the natural-log
+    entropy is
 
     \[
     H = -\sum_{\pi} p(\pi)\log p(\pi).
@@ -91,7 +92,8 @@ class PermutationEntropy(Feature[PermutationEntropyParams]):
             ~valid_dimensions.view(1, 1, len(self.params), 1, self._max_dimension),
             float("inf"),
         )
-        ranks = embedded.argsort(dim=-1)
+        # An unstable sort orders equal samples differently on each device.
+        ranks = embedded.argsort(dim=-1, stable=True)
 
         powers = dimensions[:, None] - 1 - offsets[None, :]
         multipliers = torch.where(

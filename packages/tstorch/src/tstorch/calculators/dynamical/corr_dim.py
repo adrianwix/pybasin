@@ -22,13 +22,13 @@ def _logarithmic_r(min_r: Tensor, max_r: Tensor, n_rvals: int, device: torch.dev
     :param max_r: Maximum radius value as a scalar tensor.
     :param n_rvals: Number of logarithmically spaced values to generate.
     :param device: Device to create the output tensor on (e.g., 'cpu' or 'cuda').
-    :return: Tensor of shape (n_rvals,) containing logarithmically spaced values
-        from min_r to max_r.
+    :return: Tensor of shape (n_rvals,) of the dtype of ``min_r``, containing
+        logarithmically spaced values from min_r to max_r.
     """
     log_min = torch.log(min_r + 1e-10)
     log_max = torch.log(max_r + 1e-10)
     # Create interpolation weights [0, 1]
-    alphas = torch.linspace(0, 1, n_rvals, device=device)
+    alphas = torch.linspace(0, 1, n_rvals, dtype=min_r.dtype, device=device)
     # Interpolate in log space: log_min + alpha * (log_max - log_min)
     log_vals = log_min + alphas * (log_max - log_min)
     return torch.exp(log_vals)
@@ -55,9 +55,10 @@ def corr_dim_single(
         consecutive elements in the embedding vectors. Default is 1.
     :param n_rvals: Number of radius values to use in the correlation integral computation.
         More values provide better resolution but increase computation time. Default is 50.
-    :return: Correlation dimension as a scalar tensor. This represents the slope of log(C)
-        vs log(r) where C is the correlation sum and r is the radius. Returns NaN if
-        computation fails (e.g., insufficient data or all infinite distances).
+    :return: Correlation dimension as a scalar tensor of the dtype of ``data``. This
+        represents the slope of log(C) vs log(r) where C is the correlation sum and r is the
+        radius. Returns NaN if computation fails (e.g., insufficient data or all infinite
+        distances).
     """
     # Create delay embedding
     orbit = delay_embedding(data, emb_dim, lag)
@@ -77,7 +78,8 @@ def corr_dim_single(
     rvals = _logarithmic_r(min_r, max_r, n_rvals, data.device)
 
     # Vectorized: compare all distances against all radii at once
-    csums = (dists.unsqueeze(0) <= rvals.view(-1, 1, 1)).sum(dim=(1, 2)) / (n * (n - 1))
+    pair_counts = (dists.unsqueeze(0) <= rvals.view(-1, 1, 1)).sum(dim=(1, 2))
+    csums = pair_counts.to(data.dtype) / (n * (n - 1))
 
     # Filter out zero csums and fit line in log-log space
     nonzero_mask = csums > 0
@@ -85,7 +87,7 @@ def corr_dim_single(
     log_c = torch.where(
         nonzero_mask,
         torch.log(csums + 1e-30),
-        torch.tensor(float("nan"), device=data.device),
+        data.new_tensor(float("nan")),
     )
 
     # Linear regression: log(C) = D * log(r) + intercept
@@ -103,7 +105,7 @@ def corr_dim_single(
     slope = torch.where(
         (n_valid >= 2) & (torch.abs(denom) > 1e-10),
         (n_valid * sum_rc - sum_r * sum_c) / denom,
-        torch.tensor(float("nan"), device=data.device),
+        data.new_tensor(float("nan")),
     )
 
     return slope
