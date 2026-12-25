@@ -60,8 +60,9 @@ class FftCoefficient(Feature[FftCoefficientParams]):
             all four attributes. An explicit empty list is rejected.
 
     References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
+        Cooley, J. W., & Tukey, J. W. (1965). An algorithm for the machine calculation
+        of complex Fourier series. Mathematics of Computation, 19(90), 297-301.
+        https://doi.org/10.1090/S0025-5718-1965-0178586-1
     """
 
     def __init__(self, params: list[FftCoefficientParams] | None = None) -> None:
@@ -178,8 +179,10 @@ class FftAggregated(Feature[FftAggregatedParams]):
             to all four supported statistics. An explicit empty list is rejected.
 
     References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
+        Peeters, G., Giordano, B. L., Susini, P., Misdariis, N., & McAdams, S. (2011).
+        The Timbre Toolbox: Extracting audio descriptors from musical signals. The
+        Journal of the Acoustical Society of America, 130(5), 2902-2916.
+        https://doi.org/10.1121/1.3642604
     """
 
     def __init__(self, params: list[FftAggregatedParams] | None = None) -> None:
@@ -268,8 +271,10 @@ class SpktWelchDensity(Feature[SpktWelchDensityParams]):
             coefficients 2, 5, and 8. An explicit empty list is rejected.
 
     References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
+        Welch, P. (1967). The use of fast Fourier transform for the estimation of power
+        spectra: A method based on time averaging over short, modified periodograms.
+        IEEE Transactions on Audio and Electroacoustics, 15(2), 70-73.
+        https://doi.org/10.1109/TAU.1967.1161901
     """
 
     def __init__(self, params: list[SpktWelchDensityParams] | None = None) -> None:
@@ -391,8 +396,12 @@ class CwtCoefficients(Feature[CwtCoefficientsParams]):
             An explicit empty list is rejected.
 
     References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
+        Ricker, N. (1953). The form and laws of propagation of seismic wavelets.
+        Geophysics, 18(1), 10-40. https://doi.org/10.1190/1.1437843
+
+        Grossmann, A., & Morlet, J. (1984). Decomposition of Hardy functions into square
+        integrable wavelets of constant shape. SIAM Journal on Mathematical Analysis,
+        15(4), 723-736. https://doi.org/10.1137/0515056
     """
 
     def __init__(self, params: list[CwtCoefficientsParams] | None = None) -> None:
@@ -479,10 +488,6 @@ class SpectralFrequencyRatio(ParameterlessFeature):
     frequency is the strongest bin at least two indices away, which excludes the
     dominant peak's immediate neighbors. The result is zero for a spectrum without a
     nonzero peak or without an eligible second bin.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self) -> None:

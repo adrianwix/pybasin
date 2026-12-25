@@ -38,10 +38,6 @@ class CountAbove(Feature[CountAboveParams]):
         params: One dict per requested output, each with a ``t`` key. Defaults to
             tsfresh's comprehensive setting, ``[{"t": 0.0}]``, when omitted. An
             explicit empty list is rejected.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self, params: list[CountAboveParams] | None = None) -> None:
@@ -82,10 +78,6 @@ class CountAboveMean(ParameterlessFeature):
 
     Values equal to the mean are not counted. If the mean is NaN, every comparison is
     false and the result is zero, matching tsfresh.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self) -> None:
@@ -139,10 +131,6 @@ class CountBelow(Feature[CountBelowParams]):
         params: One dict per requested output, each with a ``t`` key. Defaults to
             tsfresh's comprehensive setting, ``[{"t": 0.0}]``, when omitted. An
             explicit empty list is rejected.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self, params: list[CountBelowParams] | None = None) -> None:
@@ -183,10 +171,6 @@ class CountBelowMean(ParameterlessFeature):
 
     Values equal to the mean are not counted. If the mean is NaN, every comparison is
     false and the result is zero, matching tsfresh.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self) -> None:
@@ -247,10 +231,6 @@ class CountInRange(Feature[CountInRangeParams]):
         params: One dict per requested output, each with ``min_val`` and ``max_val``
             keys. Defaults to tsfresh's three comprehensive ``range_count`` intervals
             when omitted. An explicit empty list is rejected.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self, params: list[CountInRangeParams] | None = None) -> None:
@@ -325,10 +305,6 @@ class CountValue(Feature[CountValueParams]):
         params: One dict per requested output, each with a ``value`` key. Defaults to
             tsfresh's comprehensive values ``0``, ``1``, and ``-1`` when omitted. An
             explicit empty list is rejected.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self, params: list[CountValueParams] | None = None) -> None:

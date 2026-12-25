@@ -5,9 +5,9 @@ This module provides GPU-accelerated computation of multiple Lyapunov exponents
 using the Eckmann algorithm, vectorized for batch processing.
 
 Reference:
-    J. P. Eckmann, S. O. Kamphorst, D. Ruelle, and S. Ciliberto,
-    "Liapunov exponents from time series," Physical Review A,
-    vol. 34, no. 6, pp. 4971-4979, 1986.
+    Eckmann, J.-P., Kamphorst, S. O., Ruelle, D., & Ciliberto, S. (1986). Liapunov
+    exponents from time series. Physical Review A, 34(6), 4971-4979.
+    https://doi.org/10.1103/PhysRevA.34.4971
 """
 
 import torch

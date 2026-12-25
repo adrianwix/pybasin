@@ -30,10 +30,6 @@ class LongestStrikeAboveMean(ParameterlessFeature):
 
     Samples equal to the mean break a run. Empty and constant series return zero,
     matching tsfresh.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self) -> None:
@@ -64,10 +60,6 @@ class LongestStrikeBelowMean(ParameterlessFeature):
 
     Samples equal to the mean break a run. Empty and constant series return zero,
     matching tsfresh.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self) -> None:
@@ -122,10 +114,6 @@ class NumberCrossingM(Feature[NumberCrossingMParams]):
         params: One dict per requested output, each with an ``m`` key. Defaults to
             tsfresh's comprehensive levels ``0``, ``-1``, and ``1`` when omitted.
             An explicit empty list is rejected.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self, params: list[NumberCrossingMParams] | None = None) -> None:
@@ -375,6 +363,10 @@ class NumberCwtPeaks(Feature[NumberCwtPeaksParams]):
             Defaults to tsfresh's comprehensive values ``1`` and ``5`` when omitted.
             An explicit empty list or non-positive value is rejected.
 
+    References:
+        Du, P., Kibbe, W. A., & Lin, S. M. (2006). Improved peak detection in mass
+        spectrum by incorporating continuous wavelet transform-based pattern matching.
+        Bioinformatics, 22(17), 2059-2065. https://doi.org/10.1093/bioinformatics/btl355
     """
 
     def __init__(self, params: list[NumberCwtPeaksParams] | None = None) -> None:
@@ -502,10 +494,6 @@ class NumberPeaks(Feature[NumberPeaksParams]):
             Defaults to tsfresh's comprehensive supports ``1``, ``3``, ``5``, ``10``,
             and ``50`` when omitted. An explicit empty list or non-positive support is
             rejected.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self, params: list[NumberPeaksParams] | None = None) -> None:

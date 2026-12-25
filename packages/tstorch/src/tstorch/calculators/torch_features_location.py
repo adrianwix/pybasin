@@ -16,10 +16,6 @@ class FirstLocationOfMaximum(ParameterlessFeature):
     For a series of length \(T\), this returns \(i / T\), where \(i\) is the
     zero-based index of the first maximum. Ties therefore resolve to the earliest
     maximum. An empty series returns NaN.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self) -> None:
@@ -54,10 +50,6 @@ class FirstLocationOfMinimum(ParameterlessFeature):
     For a series of length \(T\), this returns \(i / T\), where \(i\) is the
     zero-based index of the first minimum. Ties therefore resolve to the earliest
     minimum. An empty series returns NaN.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self) -> None:
@@ -93,10 +85,6 @@ class LastLocationOfMaximum(ParameterlessFeature):
     zero-based index of the first maximum in the reversed series. This is
     \((i + 1) / T\) for the zero-based index \(i\) of the last maximum in the
     original series. An empty series returns NaN.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self) -> None:
@@ -132,10 +120,6 @@ class LastLocationOfMinimum(ParameterlessFeature):
     zero-based index of the first minimum in the reversed series. This is
     \((i + 1) / T\) for the zero-based index \(i\) of the last minimum in the
     original series. An empty series returns NaN.
-
-    References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
     """
 
     def __init__(self) -> None:
@@ -199,8 +183,9 @@ class IndexMassQuantile(Feature[IndexMassQuantileParams]):
             An explicit empty list is rejected.
 
     References:
-        Doe, J., Smith, A., & Example, R. (2026). A placeholder reference for partial
-        autocorrelation recursions. Journal of Example Time Series, 1(1), 1-10.
+        Christ, M., Kempa-Liehr, A. W., & Feindt, M. (2016). Distributed and parallel
+        time series feature extraction for industrial big data applications. arXiv.
+        https://doi.org/10.48550/arXiv.1610.07717
     """
 
     def __init__(self, params: list[IndexMassQuantileParams] | None = None) -> None:

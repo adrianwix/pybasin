@@ -16,6 +16,11 @@ def mackinnonp(test_statistic: Tensor) -> Tensor:
 
     Returns:
         Approximate p-value with the same shape as ``test_statistic``.
+
+    References:
+        MacKinnon, J. G. (1994). Approximate asymptotic distribution functions for
+        unit-root and cointegration tests. Journal of Business & Economic Statistics,
+        12(2), 167-176. https://doi.org/10.1080/07350015.1994.10510005
     """
     small = 2.1659 + 1.4412 * test_statistic + 0.038269 * test_statistic.square()
     large = (

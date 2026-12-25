@@ -5,10 +5,9 @@ This module provides GPU-accelerated computation of the largest Lyapunov exponen
 using the Rosenstein algorithm, vectorized for batch processing.
 
 Reference:
-    M. T. Rosenstein, J. J. Collins, and C. J. De Luca,
-    "A practical method for calculating largest Lyapunov exponents from
-    small data sets," Physica D: Nonlinear Phenomena, vol. 65, no. 1,
-    pp. 117-134, 1993.
+    Rosenstein, M. T., Collins, J. J., & De Luca, C. J. (1993). A practical method for
+    calculating largest Lyapunov exponents from small data sets. Physica D: Nonlinear
+    Phenomena, 65(1-2), 117-134. https://doi.org/10.1016/0167-2789(93)90009-P
 """
 
 import torch

@@ -5,8 +5,8 @@ This module provides GPU-accelerated computation of correlation dimension
 using the Grassberger-Procaccia algorithm, vectorized for batch processing.
 
 Reference:
-    P. Grassberger and I. Procaccia, "Characterization of strange
-    attractors," Physical review letters, vol. 50, no. 5, p. 346, 1983.
+    Grassberger, P., & Procaccia, I. (1983). Characterization of strange attractors.
+    Physical Review Letters, 50(5), 346-349. https://doi.org/10.1103/PhysRevLett.50.346
 """
 
 import torch

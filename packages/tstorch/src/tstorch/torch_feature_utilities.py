@@ -12,6 +12,11 @@ def delay_embedding(data: Tensor, emb_dim: int, lag: int = 1) -> Tensor:
     Constructs a matrix of delayed vectors from a 1D time series, useful for phase space
     reconstruction in dynamical systems analysis.
 
+    References:
+        Takens, F. (1981). Detecting strange attractors in turbulence. In D. Rand &
+        L.-S. Young (Eds.), Dynamical Systems and Turbulence, Warwick 1980 (pp.
+        366-381). Springer. https://doi.org/10.1007/BFb0091924
+
     :param data: Time series tensor. Can be:
         - 1D: shape (T,) where T is the number of time points
         - Higher dimensional: shape (..., T) where leading dimensions are preserved
