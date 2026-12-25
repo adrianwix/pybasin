@@ -7,7 +7,10 @@ import math
 import pytest
 import torch
 from torch import Tensor
-from tstorch.calculators.torch_features_dynamical import correlation_dimension
+from tstorch.calculators.torch_features_dynamical import (
+    correlation_dimension,
+    max_langevin_fixed_point,
+)
 
 
 def _reference_correlation_dimension(series: Tensor, emb_dim: int, n_rvals: int) -> Tensor:
@@ -38,4 +41,11 @@ def test_correlation_dimension_computes_in_the_input_dtype(
         expected.view(2, 1, 1).to(dtype),
         atol=tolerance,
         rtol=tolerance,
+    )
+
+
+def test_max_langevin_fixed_point_defaults_to_a_cubic_model() -> None:
+    x = torch.randn(2, 1, 200, generator=torch.Generator().manual_seed(0), dtype=torch.float64)
+    torch.testing.assert_close(
+        max_langevin_fixed_point(x), max_langevin_fixed_point(x, r=30.0, m=3), equal_nan=True
     )

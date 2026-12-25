@@ -191,7 +191,7 @@ def friedrich_coefficients(x: Tensor, m: int = 3, r: float = 30.0, coeff: int = 
 
 
 @torch.no_grad()
-def max_langevin_fixed_point(x: Tensor, r: float = 3, m: int = 30) -> Tensor:
+def max_langevin_fixed_point(x: Tensor, r: float = 30.0, m: int = 3) -> Tensor:
     """Maximum fixed point of the Langevin model.
 
     :param x: Input tensor of shape (B, S, T).
