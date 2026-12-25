@@ -19,13 +19,15 @@ nothing for a caller to supply instead.
 """
 
 from collections.abc import Callable, Hashable, Mapping
-from typing import Any, NamedTuple
+from typing import Any, NamedTuple, cast
 
 import torch
 from torch import Tensor
 
 from tstorch.feature_factory import (
+    Feature,
     construct_feature,
+    default_params,
     is_parameterless,
     param_key,
 )
@@ -108,6 +110,8 @@ def resolve_feature_plan(
         :func:`normalize_features_config`, and already restricted to states that are
         actually configured (a skipped state has no entry).
     :param num_states: Total number of states in the target tensor's ``S`` axis.
+    :raises ValueError: If a parametrized feature is configured with ``None`` and its class
+        has no default params, or a parameter-free feature is configured with params.
     """
     unique_params_by_feature: dict[str, list[dict[str, Any]]] = {}
     seen_keys_by_feature: dict[str, set[Hashable]] = {}
@@ -125,7 +129,11 @@ def resolve_feature_plan(
                     raise ValueError(f"{feature_name} takes no parameters; got {param_list}")
                 entries: list[dict[str, Any]] = [{}]
             else:
-                entries = param_list if param_list is not None else [{}]
+                entries = (
+                    param_list
+                    if param_list is not None
+                    else default_params(feature_name, cast(type[Feature[Any]], feature_cls))
+                )
             for params in entries:
                 key = param_key(params)
                 seen_keys = seen_keys_by_feature.setdefault(feature_name, set())

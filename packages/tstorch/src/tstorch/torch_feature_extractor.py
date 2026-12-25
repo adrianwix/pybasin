@@ -75,8 +75,8 @@ class TorchFeatureExtractor:
         a raw BST tensor directly.
     :param features: Default feature configuration to apply to all states. ``"minimal"`` uses the
         tsfresh Minimal-equivalent 10 features, an ``FeaturesConfig``-shaped mapping
-        (``{name: None}`` for parameter-free, ``{name: [params, ...]}`` for parametrized) uses
-        exactly that, and ``None`` skips states not configured in ``features_per_state``.
+        (``{name: None}`` for parameter-free features and for the class defaults of a parametrized
+        one, ``{name: [params, ...]}`` for explicit params) uses exactly that, and ``None`` skips states not configured in ``features_per_state``.
     :param features_per_state: Optional mapping from state index to feature configuration. Values
         override ``features`` for that state. Use ``None`` to skip a state.
     :param use_compile: Whether to wrap the composed kernel with ``torch.compile``.

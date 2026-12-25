@@ -3,6 +3,7 @@
 
 from abc import ABC, abstractmethod
 from collections.abc import Callable, Hashable, Mapping, Sequence
+from inspect import Parameter, signature
 from typing import Any, NamedTuple, cast
 
 from torch import Tensor
@@ -60,6 +61,8 @@ class Feature[ParamsT: Mapping[str, object]](ABC):
     base class's signature.
     """
 
+    params: list[ParamsT]
+
     @abstractmethod
     def __init__(self, params: list[ParamsT]) -> None: ...
 
@@ -107,6 +110,22 @@ def is_parameterless(feature_cls: type) -> bool:
     with a `params` list (`Feature[ParamsT]`) - the dispatch signal `TorchFeatureExtractor`
     and the shared test utilities use to construct a `SUPPORTED_FEATURES` entry correctly."""
     return issubclass(feature_cls, ParameterlessFeature)
+
+
+def default_params(
+    feature_name: str,
+    feature_cls: type[Feature[Any]],
+) -> list[dict[str, Any]]:
+    """The params `feature_cls` uses when constructed without any.
+
+    Raises:
+        ValueError: If `feature_cls` requires explicit params.
+    """
+    if signature(feature_cls).parameters["params"].default is Parameter.empty:
+        raise ValueError(
+            f"{feature_name} has no default parameters; configure it with a list of param dicts."
+        )
+    return list(cast(Callable[[], Feature[Any]], feature_cls)().params)
 
 
 def construct_feature(
