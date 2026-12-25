@@ -367,7 +367,8 @@ class ArCoefficient(Feature[ArCoefficientParams]):
     The conditional maximum-likelihood model is
     \(x_t = \varphi_0 + \sum_{i=1}^{k}\varphi_i x_{t-i} + \varepsilon_t\).
     ``coeff=0`` selects the intercept and ``coeff=i`` selects lag coefficient \(i\).
-    A coefficient above the fitted order is NaN.
+    A coefficient above the fitted order is NaN. A constant series gets the coefficients of
+    least norm among its exact fits.
 
     Args:
         params: One dict per requested model order and coefficient. Defaults to coefficients

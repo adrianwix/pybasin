@@ -197,6 +197,19 @@ def assert_feature_matches_tsfresh(
         )
 
 
+def tsfresh_combiner_values(
+    spec: FeatureSpec,
+    y_bst: Tensor,
+    params: Sequence[Mapping[str, Any]],
+) -> Tensor:
+    """tsfresh's values for a combiner calculator, as a (B, S, len(params)) tensor of the
+    dtype of `y_bst`."""
+    combiner_spec = replace(spec, tsfresh_param=[dict(param) for param in params])
+    rows = execute_tsfresh_direct(y_bst, combiner_spec)
+    values = [[float(value) for _, value in row] for row in rows]
+    return torch.tensor(values, dtype=y_bst.dtype).view(*y_bst.shape[:2], len(params))
+
+
 def assert_feature_names_are_valid(
     feature_name: str,
     feature_cls: type[Feature[Any]] | type[ParameterlessFeature],
