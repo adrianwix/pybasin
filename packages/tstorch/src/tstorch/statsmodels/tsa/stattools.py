@@ -36,13 +36,19 @@ def _adf_design(x: Tensor, lag: int) -> tuple[Tensor, Tensor]:
 def adfuller(x: Tensor, autolag: Autolag = "AIC") -> Tensor:
     """Run a batched constant-regression augmented Dickey-Fuller test.
 
+    The level and lagged differences of a smooth series are nearly collinear, so the
+    regressions run in float64 for every input dtype.
+
     Args:
         x: Tensor whose final axis contains observations.
         autolag: Lag-selection method.
 
     Returns:
-        Tensor with final-axis columns ``teststat``, ``pvalue``, and ``usedlag``.
+        Tensor of the dtype of ``x`` with final-axis columns ``teststat``, ``pvalue``, and
+        ``usedlag``.
     """
+    input_dtype = x.dtype
+    x = x.double()
     time_steps = x.shape[-1]
     max_lag = min(
         time_steps // 2 - 2,
@@ -108,4 +114,4 @@ def adfuller(x: Tensor, autolag: Autolag = "AIC") -> Tensor:
     pvalue = torch.where(constant, torch.full_like(pvalue, float("nan")), pvalue)
     used_lag = selected_lag.to(x.dtype)
     used_lag = torch.where(constant, torch.full_like(used_lag, float("nan")), used_lag)
-    return torch.stack((test_statistic, pvalue, used_lag), dim=-1)
+    return torch.stack((test_statistic, pvalue, used_lag), dim=-1).to(input_dtype)

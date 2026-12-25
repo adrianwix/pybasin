@@ -306,6 +306,11 @@ def test_series_that_settles_leaves_the_rest_of_the_batch_unchanged(
     torch.testing.assert_close(feature(x)[:1], feature(x[:1]))
 
 
+def _smooth_series() -> Tensor:
+    t = torch.linspace(0.0, 60.0, 1000)
+    return (torch.exp(-0.03 * t) * torch.cos(t)).view(1, 1, -1)
+
+
 _DEVICES = [
     "cpu",
     pytest.param(
@@ -313,6 +318,18 @@ _DEVICES = [
         marks=pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA is unavailable"),
     ),
 ]
+
+
+@pytest.mark.parametrize("device", _DEVICES)
+def test_ar_coefficient_float32_matches_tsfresh_for_smooth_series(device: str) -> None:
+    x = _smooth_series()
+    torch.testing.assert_close(
+        ArCoefficient(_AR_COEFFICIENT_PARAMS)(x.to(device)).cpu(),
+        tsfresh_combiner_values(FEATURES["ar_coefficient"], x, _AR_COEFFICIENT_PARAMS),
+        atol=1e-4,
+        rtol=1e-4,
+        equal_nan=True,
+    )
 
 
 @pytest.mark.parametrize("device", _DEVICES)
@@ -328,6 +345,17 @@ def test_ar_coefficient_of_constant_series_matches_tsfresh(dtype: torch.dtype, d
         atol=1e-6,
         rtol=1e-6,
         equal_nan=True,
+    )
+
+
+@pytest.mark.parametrize("device", _DEVICES)
+def test_augmented_dickey_fuller_float32_matches_tsfresh_for_smooth_series(device: str) -> None:
+    x = _smooth_series()
+    torch.testing.assert_close(
+        AugmentedDickeyFuller(_ADF_PARAMS)(x.to(device)).cpu(),
+        tsfresh_combiner_values(FEATURES["augmented_dickey_fuller"], x, _ADF_PARAMS),
+        atol=1e-4,
+        rtol=1e-4,
     )
 
 
